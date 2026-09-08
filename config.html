@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D0A0B">
+<title>İdarəetmə Paneli — Dəvətnamə</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+<div class="admin-wrap">
+
+  <header class="admin-header">
+    <div class="admin-seal" aria-hidden="true">
+      <svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg"><path d="M20 33 C11 26 4.5 21 4.5 13.5 4.5 8.6 8.2 6 11.9 6 c3.4 0 6.2 1.9 8.1 4.6 C21.9 7.9 24.7 6 28.1 6 31.8 6 35.5 8.6 35.5 13.5 35.5 21 29 26 20 33 Z" fill="#C9A24B"/></svg>
+    </div>
+    <h1>Dəvətnamə İdarəetməsi</h1>
+    <p class="admin-sub">Məlumatları redaktə edin, yadda saxlayın və qonaqlara paylaşım linklərini göndərin</p>
+  </header>
+
+  <section class="admin-card">
+    <h2 class="card-title">Məlumatlar</h2>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="fGroom">Qızın adı (solda)</label>
+        <input type="text" id="fGroom" placeholder="İlkin">
+      </div>
+      <div class="field">
+        <label for="fBride">Gəlinin adı (sağda)</label>
+        <input type="text" id="fBride" placeholder="Anaxanım">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fSubtitle">Dəvət cümləsi</label>
+      <input type="text" id="fSubtitle" placeholder="Sizi ömrümüzün ən özəl gününə dəvət edirik!">
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="fDate">Toy tarixi</label>
+        <input type="date" id="fDate" min="2025-01-01">
+      </div>
+      <div class="field">
+        <label for="fTime">Toy saatı</label>
+        <input type="time" id="fTime" value="18:00">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label for="fVenue">Məkan adı</label>
+        <input type="text" id="fVenue" placeholder="Everest Hall">
+      </div>
+      <div class="field">
+        <label for="fCity">Şəhər</label>
+        <input type="text" id="fCity" placeholder="Bakı">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fMaps">Google Maps linki</label>
+      <input type="url" id="fMaps" placeholder="https://maps.app.goo.gl/...">
+    </div>
+
+    <div class="field">
+      <label for="fMusic">Musiqi linki (mp3)</label>
+      <input type="url" id="fMusic" placeholder="https://... .mp3">
+      <p class="hint">Əgər musiqi yüklənməsə, avtomatik ehtiyat musiqi çalacaq.</p>
+    </div>
+
+    <div class="field">
+      <label for="fPhoto">Cütlük fotosu linki</label>
+      <input type="url" id="fPhoto" placeholder="https://images.unsplash.com/...">
+    </div>
+  </section>
+
+  <section class="admin-card">
+    <h2 class="card-title">Paylaşım linkləri</h2>
+    <p class="hint">Yadda saxladıqdan sonra linklər avtomatik yenilənir. Hər link yalnız öz animasiyasını açır.</p>
+
+    <div class="share-row">
+      <div class="share-meta">
+        <span class="share-ico">✉️</span>
+        <div><strong>Link A — Zərf</strong><small>Mum möhürlü zərf animasiyası</small></div>
+      </div>
+      <div class="share-actions">
+        <input type="text" id="linkEnvelope" readonly>
+        <button type="button" class="btn-copy" data-target="linkEnvelope">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <div class="share-meta">
+        <span class="share-ico">🚗</span>
+        <div><strong>Link B — Maşın</strong><small>Gecə maşını animasiyası</small></div>
+      </div>
+      <div class="share-actions">
+        <input type="text" id="linkCar" readonly>
+        <button type="button" class="btn-copy" data-target="linkCar">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="share-row">
+      <div class="share-meta">
+        <span class="share-ico">🎭</span>
+        <div><strong>Link C — Pərdə</strong><small>Məxmər pərdə animasiyası</small></div>
+      </div>
+      <div class="share-actions">
+        <input type="text" id="linkCurtain" readonly>
+        <button type="button" class="btn-copy" data-target="linkCurtain">Kopyala</button>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:18px">
+      <button type="button" id="btnPreview" class="btn-ghost">👁 Baxış</button>
+      <button type="button" id="btnReset" class="btn-danger">Sıfırla</button>
+    </div>
+  </section>
+
+  <p class="admin-note">Dəyişikliklər bu cihazda saxlanılır və paylaşım linklərinin içinə yazılır.</p>
+</div>
+
+<div id="toast" role="status"><span id="toastMsg"></span></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
