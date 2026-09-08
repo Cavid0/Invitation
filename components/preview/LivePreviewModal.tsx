@@ -14,7 +14,7 @@ export const DEMO_DATA_BASE = {
   bride: 'Gəlin',
   dateISO: '2026-10-11',
   time: '18:00',
-  venueName: 'Everest Hall',
+  venueName: 'Toy Zalı',
   lat: 40.409264,
   lng: 49.867092,
   placeQuery: 'Bakı',
@@ -25,14 +25,15 @@ interface LivePreviewModalProps {
   design: DesignId;
   opening?: OpeningId;
   lang: 'az' | 'en';
+  withOpening?: boolean;
   onClose: () => void;
   onSelect: () => void;
 }
 
-export default function LivePreviewModal({ design, opening: initialOpening, lang, onClose, onSelect }: LivePreviewModalProps) {
+export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, onClose, onSelect }: LivePreviewModalProps) {
   const t = tr(lang);
   const [opening, setOpening] = useState<OpeningId>(initialOpening ?? 'envelope');
-  const [phase, setPhase] = useState<'opening' | 'invite'>('opening');
+  const [phase, setPhase] = useState<'opening' | 'invite'>(withOpening && initialOpening ? 'opening' : 'invite');
 
   useEffect(() => {
     document.body.classList.add('locked');
@@ -55,20 +56,20 @@ export default function LivePreviewModal({ design, opening: initialOpening, lang
         <button className="lpm-close" type="button" onClick={onClose} aria-label="Close">✕</button>
       </div>
 
-      {phase === 'opening' ? (
-        <PhoneFrame className="lpm-phone">
-          <OpeningStage data={data} onDone={() => setPhase('invite')} />
-        </PhoneFrame>
-      ) : (
-        <PhoneFrame className="lpm-phone">
+      <PhoneFrame className="lpm-phone">
+        {phase === 'opening' ? (
+          <div className="lpm-screen lpm-stage-host">
+            <OpeningStage data={data} onDone={() => setPhase('invite')} />
+          </div>
+        ) : (
           <div className="lpm-screen">
             <InviteView data={data} preview />
           </div>
-        </PhoneFrame>
-      )}
+        )}
+      </PhoneFrame>
 
       <div className="lpm-actions">
-        {phase === 'invite' && (
+        {withOpening && (
           <div className="lpm-replay-row">
             {(['envelope', 'curtain', 'gift', 'door'] as OpeningId[]).map((id) => (
               <button

@@ -149,8 +149,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   rings: {
     local: '/bg/rings.jpg',
-    remote: 'https://images.pexels.com/photos/11591916/pexels-photo-11591916.jpeg?auto=compress&cs=tinysrgb&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(28,20,8,0.74), rgba(28,20,8,0.56) 45%, rgba(28,20,8,0.8))'
+    remote: 'https://images.unsplash.com/photo-1628926379972-9843ad139a8c?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(252,250,245,0.86), rgba(252,250,245,0.72) 45%, rgba(252,250,245,0.9))'
   },
   glow: {
     local: '/bg/glow.jpg',
@@ -159,8 +159,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   goldrose: {
     local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1526045612212-70caf35c14df?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(60,40,26,0.62), rgba(60,40,26,0.44) 45%, rgba(60,40,26,0.7))'
+    remote: 'https://images.unsplash.com/photo-1565992137571-461729476973?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(251,245,236,0.84), rgba(251,245,236,0.68) 45%, rgba(251,245,236,0.88))'
   },
   lilac: {
     local: '/bg/lilac.jpg',
@@ -169,8 +169,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   photobg: {
     local: '/bg/photobg.jpg',
-    remote: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(24,18,14,0.7), rgba(24,18,14,0.52) 45%, rgba(24,18,14,0.78))'
+    remote: 'https://images.unsplash.com/photo-1707333514156-d42751dca70d?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(245,241,232,0.86), rgba(245,241,232,0.72) 45%, rgba(245,241,232,0.9))'
   }
 };
 

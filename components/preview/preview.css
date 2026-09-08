@@ -1,125 +1,37 @@
-.phone {
-  margin: 0;
-  width: 100%;
-  max-width: 250px;
-  border-radius: 34px;
-  padding: 9px;
-  background: linear-gradient(160deg, #3A352F, #191512 55%, #2A241D);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 240, 200, 0.22),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.6),
-    0 20px 34px rgba(0, 0, 0, 0.45),
-    0 4px 10px rgba(0, 0, 0, 0.3);
-  position: relative;
-}
-.phone::before,
-.phone::after {
-  content: '';
-  position: absolute;
-  right: -2px;
-  width: 2.5px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #4A443C, #241F19);
-}
-.phone::before { top: 22%; height: 12%; }
-.phone::after { top: 38%; height: 8%; }
-
-.phone-screen {
-  position: relative;
-  border-radius: 26px;
-  overflow: hidden;
-  aspect-ratio: 9 / 19;
-  background: #FAF7F2;
-}
-@supports not (aspect-ratio: 9 / 19) {
-  .phone-screen { height: 470px; }
-}
-.phone-notch {
-  position: absolute;
-  top: 7px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 34%;
-  height: 13px;
-  border-radius: 999px;
-  background: #17130F;
-  z-index: 5;
-}
-.phone-home {
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 30%;
-  height: 3.5px;
-  border-radius: 999px;
-  background: rgba(120, 110, 95, 0.5);
-  z-index: 5;
-}
-.phone-label { display: none; }
-
-.mini-invite {
+.dp-screen {
   position: absolute;
   inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--paper);
   color: var(--ink);
-  overflow: hidden;
+  scrollbar-width: none;
 }
-.mini-body {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  text-align: center;
-  padding: 18px 14px 22px;
-}
-.mini-eyebrow {
-  font-size: 0.42rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
-  opacity: 0.85;
-}
-.mini-names { font-size: 1.5rem; line-height: 1.1; }
-.mini-names.cool { font-family: var(--font-script); color: var(--gold-deep); }
-.mini-names.flat { font-family: var(--font-script); color: var(--gold-deep); }
-.mini-names.modern {
-  font-family: var(--font-modern);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  font-size: 1.05rem;
-  color: var(--ink);
-}
-.emblem {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.emblem svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
-}
-.emblem-sm { width: 74px; }
-.emblem-md { width: clamp(150px, 44vw, 190px); }
-.emblem-flat { flex-direction: column; gap: 10px; }
-.emblem-mono {
-  font-family: var(--font-modern);
-  font-size: 1.5rem;
-  letter-spacing: 0.22em;
-  color: var(--gold-deep);
-  font-weight: 500;
-}
-.emblem-md.emblem-flat .emblem-mono { font-size: 2.3rem; }
-.emblem-rule {
-  width: 64px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-}
-.mini-date { font-size: 0.58rem; font-weight: 600; color: var(--ink); }
-.mini-venue { font-size: 0.55rem; color: var(--ink-soft); }
+.dp-screen::-webkit-scrollbar { display: none; }
+.dp-screen .invite { position: relative; min-height: 100%; }
+.dp-screen .invite-main { padding: 30px 14px 60px; gap: 22px; }
+.dp-screen .inv-names { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+.dp-screen .inv-eyebrow { font-size: 0.5rem; margin-bottom: 8px; }
+.dp-screen .inv-subtitle { font-size: 0.66rem; margin-top: 7px; }
+.dp-screen .ornament { width: min(130px, 52vw); margin-top: 12px; }
+.dp-screen .emblem-md { width: clamp(96px, 30vw, 120px); }
+.dp-screen .countdown-card { padding: 14px 8px 15px; border-radius: 14px; }
+.dp-screen .cd-title { font-size: 1.05rem; margin-bottom: 10px; }
+.dp-screen .cd-grid { gap: 5px; }
+.dp-screen .cd-cell { padding: 7px 2px 6px; border-radius: 10px; }
+.dp-screen .cd-num { font-size: 1.05rem; }
+.dp-screen .cd-label { font-size: 0.44rem; margin-top: 3px; }
+.dp-screen .venue-card { padding: 16px 12px; border-radius: 14px; }
+.dp-screen .venue-title { font-size: 1.15rem; }
+.dp-screen .venue-date { font-size: 0.72rem; }
+.dp-screen .venue-place { font-size: 0.62rem; }
+.dp-screen .venue-divider { margin: 10px auto; }
+.dp-screen .venue-row { font-size: 0.6rem; gap: 6px; margin-top: 6px; }
+.dp-screen .venue-row svg { width: 12px; height: 12px; }
+.dp-screen .btn-map { margin-top: 12px; min-height: 38px; padding: 8px 18px; font-size: 0.62rem; }
+.dp-screen .inv-footer { font-size: 0.6rem; }
+.dp-screen .inv-footer .amp { font-size: 1rem; }
+.dp-screen .inv-footer-date { font-size: 0.5rem; }
+.dp-screen #musicBtn { display: none; }

@@ -26,6 +26,17 @@
 .lpm-phone { max-width: min(72vw, 320px); width: auto; }
 .lpm-phone .phone-screen { aspect-ratio: 9 / 19; width: auto; height: min(72vh, 660px); }
 .lpm-screen { position: absolute; inset: 0; overflow: hidden; }
+.lpm-stage-host { border-radius: inherit; }
+.lpm-stage-host .stage { position: absolute; inset: 0; }
+.lpm-stage-host .scene-env, .lpm-stage-host .scene-curtain, .lpm-stage-host .scene-gift, .lpm-stage-host .scene-door {
+  position: absolute;
+  inset: 0;
+}
+.lpm-stage-host .env-wrap { width: 88%; }
+.lpm-stage-host .env-seal { width: 54px; height: 52px; }
+.lpm-stage-host .gift-wrap { width: 74%; padding-bottom: 0; }
+.lpm-stage-host .door-frame { width: 62%; height: 84%; }
+.lpm-stage-host .hint-pill { font-size: 0.62rem; padding: 7px 14px; bottom: 14px; }
 .lpm-screen .invite.is-preview { position: absolute; inset: 0; }
 
 .lpm-actions { display: flex; flex-direction: column; gap: 10px; width: min(88vw, 420px); }

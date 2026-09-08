@@ -62,6 +62,7 @@ function OpeningsPageInner() {
         <LivePreviewModal
           design={design}
           opening={preview}
+          withOpening
           lang={lang}
           onClose={() => setPreview(null)}
           onSelect={() => router.push(`/create?design=${design}&opening=${preview}`)}

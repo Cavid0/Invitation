@@ -71,11 +71,23 @@
 .env-wrap { width: min(94vw, 106vh); aspect-ratio: 10 / 7; transform-style: preserve-3d; filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55)); }
 .envelope { position: absolute; inset: 0; transform-style: preserve-3d; }
 .env-back {
-  position: absolute; inset: 0; border-radius: 6px;
+  position: absolute; inset: 0; border-radius: 7px;
   background:
     radial-gradient(ellipse 130% 100% at 50% 50%, rgba(120, 96, 60, 0.16), rgba(60, 44, 28, 0.05) 55%, rgba(30, 20, 12, 0) 100%),
-    linear-gradient(165deg, #F1E9DA, #E7DCC8);
-  box-shadow: inset 0 0 26px rgba(96, 72, 44, 0.28), inset 0 0 0 1px rgba(201, 162, 75, 0.45);
+    linear-gradient(165deg, #F2EBDC 0%, #EAE0CC 55%, #E0D3BC 100%);
+  box-shadow:
+    inset 0 0 26px rgba(96, 72, 44, 0.3),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.5),
+    inset 0 -3px 8px rgba(88, 64, 36, 0.22),
+    inset 0 2px 3px rgba(255, 250, 238, 0.7);
+}
+/* paper edge (thickness) */
+.env-back::after {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 7px;
+  border: 1.5px solid rgba(122, 94, 52, 0.35);
+  pointer-events: none;
 }
 .env-card {
   position: absolute; left: 4.5%; right: 4.5%; top: 5%; bottom: 7%;
@@ -110,7 +122,18 @@
     linear-gradient(115deg, rgba(122, 96, 58, 0.16) 0%, rgba(122, 96, 58, 0) 34%),
     linear-gradient(245deg, rgba(122, 96, 58, 0.16) 0%, rgba(122, 96, 58, 0) 34%),
     linear-gradient(178deg, #FAF5ED 0%, #F6EFE1 55%, #EFE5D2 100%);
-  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.55), inset 0 -10px 22px rgba(110, 84, 50, 0.12);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.6),
+    inset 0 -12px 24px rgba(110, 84, 50, 0.14),
+    inset 3px 0 10px rgba(110, 84, 50, 0.08),
+    inset -3px 0 10px rgba(110, 84, 50, 0.08);
+}
+.env-front::before {
+  content: '';
+  position: absolute; inset: 0;
+  clip-path: polygon(0 0, 50% 46%, 100% 0);
+  background: linear-gradient(180deg, rgba(255, 252, 244, 0.65), rgba(255, 252, 244, 0) 46%);
+  pointer-events: none;
 }
 .env-front::after {
   content: ''; position: absolute; inset: 0;
@@ -162,7 +185,18 @@
   background: radial-gradient(ellipse at center, rgba(255, 238, 228, 0.42), rgba(255, 238, 228, 0) 72%);
   filter: blur(1px);
 }
-.env-seal svg { position: absolute; inset: 22% 24% 20% 24%; width: 52%; height: 58%; filter: drop-shadow(0 -1px 0 rgba(58, 8, 20, 0.7)) drop-shadow(0 1px 1px rgba(255, 226, 180, 0.28)); }
+.env-seal svg { position: absolute; inset: 22% 24% 20% 24%; width: 52%; height: 58%; filter: drop-shadow(0 -1px 0 rgba(58, 8, 20, 0.75)) drop-shadow(0 1px 1px rgba(255, 226, 180, 0.3)); }
+/* wax blob edges */
+.env-seal .seal-half {
+  display: block;
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px rgba(58, 8, 20, 0.12);
+  opacity: 0;
+}
+.seal-half.l { clip-path: polygon(0 0, 52% 0, 48% 100%, 0 100%); }
+.seal-half.r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%); }
 .env-seal .seal-half { display: none; }
 .env-seal.pulse { animation: sealPulse 2.3s ease-in-out infinite; }
 @keyframes sealPulse {
@@ -208,10 +242,22 @@
 .velvet .sheen {
   position: absolute; inset: 0;
   background:
-    radial-gradient(ellipse 60% 34% at 50% 4%, rgba(255, 214, 190, 0.16), rgba(255, 214, 190, 0) 70%),
-    radial-gradient(ellipse 44% 26% at 46% 34%, rgba(255, 226, 200, 0.08), rgba(255, 226, 200, 0) 72%),
-    linear-gradient(180deg, rgba(255, 240, 230, 0.05), rgba(255, 240, 230, 0) 30%);
+    radial-gradient(ellipse 60% 34% at 50% 4%, rgba(255, 214, 190, 0.18), rgba(255, 214, 190, 0) 70%),
+    radial-gradient(ellipse 44% 26% at 46% 34%, rgba(255, 226, 200, 0.1), rgba(255, 226, 200, 0) 72%),
+    linear-gradient(180deg, rgba(255, 240, 230, 0.07), rgba(255, 240, 230, 0) 30%),
+    linear-gradient(90deg, rgba(20, 2, 6, 0.35), rgba(20, 2, 6, 0) 22%, rgba(255, 214, 190, 0.06) 46%, rgba(20, 2, 6, 0) 78%, rgba(20, 2, 6, 0.35) 100%);
   mix-blend-mode: soft-light;
+}
+/* velvet bottom pooling: curtain gathers on floor */
+.curtain::after {
+  content: '';
+  position: absolute;
+  left: 4%; right: 4%; bottom: -1.2%;
+  height: 6%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 72%);
+  filter: blur(5px);
+  z-index: 2;
 }
 .velvet .valance {
   position: absolute; top: 0; left: 0; right: 0; height: 9.5%;
@@ -495,6 +541,19 @@
   inset: 0;
   background: repeating-linear-gradient(90deg, rgba(120, 80, 20, 0.1) 0 2px, rgba(0, 0, 0, 0) 2px 40px);
 }
+.light-rays {
+  position: absolute;
+  inset: -4% -18%;
+  background:
+    linear-gradient(100deg, rgba(255, 236, 190, 0.28) 8%, rgba(255, 236, 190, 0) 26%),
+    linear-gradient(80deg, rgba(255, 236, 190, 0.24) 8%, rgba(255, 236, 190, 0) 26%),
+    linear-gradient(92deg, rgba(255, 240, 200, 0.2) 6%, rgba(255, 240, 200, 0) 22%);
+  filter: blur(3px);
+  opacity: 0;
+  transition: opacity 1.6s ease 0.9s;
+  transform-origin: 50% 90%;
+}
+.scene-door.open .light-rays { opacity: 1; }
 .door-leaf {
   position: absolute;
   top: 0; bottom: 0; width: 50%;
@@ -512,10 +571,15 @@
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 24%),
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 2px, rgba(0, 0, 0, 0) 2px 21%),
-    linear-gradient(168deg, #4A2F1B 0%, #3A2413 55%, #2B1A0D 100%);
-  box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.3), inset 0 2px 4px rgba(255, 230, 180, 0.14), inset -10px 0 24px rgba(0, 0, 0, 0.35);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 24%),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 2px, rgba(0, 0, 0, 0) 2px 9%),
+    repeating-linear-gradient(90deg, rgba(255, 226, 180, 0.045) 0 3px, rgba(0, 0, 0, 0) 3px 14%),
+    linear-gradient(168deg, #4E321D 0%, #3C2514 52%, #2B1A0D 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 162, 75, 0.32),
+    inset 0 2px 4px rgba(255, 230, 180, 0.15),
+    inset -12px 0 26px rgba(0, 0, 0, 0.4),
+    inset 4px 0 10px rgba(255, 226, 180, 0.06);
 }
 .door-leaf.r::before { box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.3), inset 0 2px 4px rgba(255, 230, 180, 0.14), inset 10px 0 24px rgba(0, 0, 0, 0.35); }
 .door-panel {
@@ -527,30 +591,40 @@
 }
 .door-panel.p1 { top: 7%; height: 34%; }
 .door-panel.p2 { top: 47%; height: 40%; border-radius: 4px; }
-.door-knob {
+.door-handle {
   position: absolute;
-  top: 50%;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #F2E0AE, #C9A24B 55%, #8F6D26 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 244, 210, 0.7);
+  top: 49.5%;
+  width: 40px;
+  height: 22px;
   z-index: 3;
 }
-.door-knob.l { right: 10%; }
-.door-knob.r { left: 10%; }
-.door-knob.l::after, .door-knob.r::after {
+.door-handle::before {
   content: '';
   position: absolute;
   top: 50%;
+  width: 12px;
+  height: 12px;
   transform: translateY(-50%);
-  width: 24px;
-  height: 3px;
-  background: linear-gradient(90deg, rgba(201, 162, 75, 0.5), rgba(201, 162, 75, 0.15));
-  border-radius: 2px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #F2E0AE, #C9A24B 55%, #8F6D26 100%);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 244, 210, 0.75);
 }
-.door-knob.l::after { right: -26px; }
-.door-knob.r::after { left: -26px; transform: translateY(-50%) scaleX(-1); }
+.door-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 3.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #E4C57F, #B08A3E 80%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.door-handle.l { right: 6.5%; }
+.door-handle.l::before { left: 0; }
+.door-handle.l::after { left: 8px; }
+.door-handle.r { left: 6.5%; }
+.door-handle.r::before { right: 0; }
+.door-handle.r::after { right: 8px; }
 .door-crown {
   position: absolute;
   top: -9.5%; left: 50%;
