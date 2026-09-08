@@ -24,16 +24,20 @@ export default function OpeningDoor({ spark, onDone }: { spark: React.MutableRef
         <div className="door-arch" />
         <div className="door-light">
           <div className="light-rays" />
+          <i className="ray-dust r1" aria-hidden="true" />
+          <i className="ray-dust r2" aria-hidden="true" />
+          <i className="ray-dust r3" aria-hidden="true" />
+          <i className="ray-dust r4" aria-hidden="true" />
         </div>
         <div className="door-leaf l">
           <div className="door-panel p1" />
           <div className="door-panel p2" />
-          <div className="door-handle l" />
+          <div className="door-handle l"><i aria-hidden="true" /></div>
         </div>
         <div className="door-leaf r">
           <div className="door-panel p1" />
           <div className="door-panel p2" />
-          <div className="door-handle r" />
+          <div className="door-handle r"><i aria-hidden="true" /></div>
         </div>
         <div className="door-crown">
           <svg viewBox="0 0 120 22" aria-hidden="true">

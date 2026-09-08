@@ -82,6 +82,22 @@
     inset 0 -3px 8px rgba(88, 64, 36, 0.22),
     inset 0 2px 3px rgba(255, 250, 238, 0.7);
 }
+.env-sheen-sweep {
+  position: absolute;
+  inset: -20% -60%;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(104deg, rgba(255, 250, 235, 0) 38%, rgba(255, 250, 235, 0.24) 50%, rgba(255, 250, 235, 0) 62%);
+  transform: translateX(-70%) rotate(6deg);
+  mix-blend-mode: screen;
+}
+.scene-env.open .env-sheen-sweep { animation: envSweep 1.5s cubic-bezier(0.4, 0, 0.3, 1) 0.55s forwards; }
+@keyframes envSweep {
+  0% { transform: translateX(-70%) rotate(6deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateX(70%) rotate(6deg); opacity: 0; }
+}
+
 /* paper edge (thickness) */
 .env-back::after {
   content: '';
@@ -191,17 +207,34 @@
   filter: blur(1px);
 }
 .env-seal svg { position: absolute; inset: 22% 24% 20% 24%; width: 52%; height: 58%; filter: drop-shadow(0 -1px 0 rgba(58, 8, 20, 0.75)) drop-shadow(0 1px 1px rgba(255, 226, 180, 0.3)); }
-/* wax blob edges */
+/* wax blob edges + physics halves */
 .env-seal .seal-half {
   display: block;
   position: absolute; inset: 0;
   border-radius: inherit;
-  background: transparent;
-  box-shadow: inset 0 0 0 2px rgba(58, 8, 20, 0.12);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(226, 150, 160, 0.9), rgba(130, 38, 58, 0.94) 42%, rgba(76, 17, 32, 0.96) 100%);
   opacity: 0;
 }
-.seal-half.l { clip-path: polygon(0 0, 52% 0, 48% 100%, 0 100%); }
-.seal-half.r { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%); }
+.seal-half::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  clip-path: polygon(0 0, 52% 0, 48% 100%, 0 100%);
+}
+.seal-half.l { animation: sealFallL 0.95s cubic-bezier(0.3, 0.1, 0.7, 1) 0.42s forwards; }
+.seal-half.r { animation: sealFallR 0.95s cubic-bezier(0.3, 0.1, 0.7, 1) 0.46s forwards; }
+.seal-half.l::before { clip-path: polygon(0 0, 52% 0, 48% 100%, 0 100%); }
+.seal-half.r::before { clip-path: polygon(52% 0, 100% 0, 100% 100%, 48% 100%); }
+@keyframes sealFallL {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(-52%, 160%) rotate(-64deg); }
+}
+@keyframes sealFallR {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  100% { opacity: 0; transform: translate(56%, 165%) rotate(58deg); }
+}
 .env-seal .seal-half { display: none; }
 .env-seal.pulse { animation: sealPulse 2.3s ease-in-out infinite; }
 @keyframes sealPulse {
@@ -244,11 +277,32 @@
 .velvet {
   position: absolute; inset: 0; overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(30, 2, 8, 0.45), rgba(30, 2, 8, 0) 26%, rgba(255, 214, 190, 0.08) 48%, rgba(30, 2, 8, 0) 74%, rgba(30, 2, 8, 0.45) 100%),
+    linear-gradient(90deg, rgba(24, 2, 7, 0.52), rgba(24, 2, 7, 0) 26%, rgba(255, 214, 190, 0.1) 48%, rgba(24, 2, 7, 0) 74%, rgba(24, 2, 7, 0.52) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.34) 100%),
     url('/openings/curtain_velvet_texture.jpg');
-  background-size: 100% 100%, cover;
+  background-size: 100% 100%, 100% 100%, cover;
   background-color: #581825;
   box-shadow: 0 0 44px rgba(0, 0, 0, 0.6);
+}
+.velvet .fold-svg { opacity: 0.62; mix-blend-mode: multiply; }
+/* velvet dust motes */
+.curtain .dust {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 226, 180, 0.55);
+  filter: blur(0.5px);
+  opacity: 0;
+  animation: dustDrift 7s ease-in-out infinite;
+}
+.curtain .dust:nth-child(1) { left: 32%; top: 46%; animation-delay: 0.4s; }
+.curtain .dust:nth-child(2) { left: 55%; top: 30%; animation-delay: 1.6s; }
+.curtain .dust:nth-child(3) { left: 42%; top: 62%; animation-delay: 2.8s; }
+.curtain .dust:nth-child(4) { left: 64%; top: 55%; animation-delay: 3.9s; }
+@keyframes dustDrift {
+  0% { opacity: 0; transform: translateY(14px); }
+  35% { opacity: 0.85; }
+  100% { opacity: 0; transform: translateY(-26px) translateX(8px); }
 }
 .fold-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .curtain.right .fold-svg { transform: scaleX(-1); }
@@ -268,9 +322,20 @@
   left: 4%; right: 4%; bottom: -1.2%;
   height: 6%;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0) 72%);
-  filter: blur(5px);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0) 72%);
+  filter: blur(6px);
   z-index: 2;
+}
+.curtain::before {
+  content: '';
+  position: absolute;
+  left: 10%; right: 10%; bottom: 0;
+  height: 5.5%;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.42) 78%);
+  filter: blur(2px);
+  z-index: 2;
+  pointer-events: none;
 }
 .velvet .valance {
   position: absolute; top: 0; left: 0; right: 0; height: 9.5%;
@@ -292,8 +357,18 @@
 }
 .curtain.left .fringe { right: -7px; border-radius: 0 3px 3px 0; }
 .curtain.right .fringe { left: -7px; border-radius: 3px 0 0 3px; }
-.scene-curtain.open .curtain.left { transform: translateX(-106%) rotateY(7deg); }
-.scene-curtain.open .curtain.right { transform: translateX(106%) rotateY(-7deg); }
+.scene-curtain.open .curtain.left { animation: curtainL 2.6s cubic-bezier(0.6, 0.02, 0.28, 1) 0.4s forwards; }
+.scene-curtain.open .curtain.right { animation: curtainR 2.6s cubic-bezier(0.6, 0.02, 0.28, 1) 0.4s forwards; }
+@keyframes curtainL {
+  0% { transform: translateX(0) rotateY(0); }
+  74% { transform: translateX(-110%) rotateY(8deg); }
+  100% { transform: translateX(-106%) rotateY(7deg); }
+}
+@keyframes curtainR {
+  0% { transform: translateX(0) rotateY(0); }
+  74% { transform: translateX(110%) rotateY(-8deg); }
+  100% { transform: translateX(106%) rotateY(-7deg); }
+}
 .curtain-glow {
   position: absolute; inset: 0; z-index: 5;
   background: radial-gradient(ellipse 70% 55% at 50% 46%, rgba(255, 218, 150, 0.34), rgba(255, 218, 150, 0.08) 52%, rgba(255, 218, 150, 0) 76%);
@@ -301,6 +376,33 @@
   transition: opacity 1.9s ease 0.55s;
   pointer-events: none;
 }
+.light-cone {
+  position: absolute;
+  top: -6%; bottom: 34%;
+  width: 34%;
+  background: linear-gradient(180deg, rgba(255, 232, 180, 0.3), rgba(255, 232, 180, 0.04) 72%, rgba(255, 232, 180, 0));
+  clip-path: polygon(34% 0, 66% 0, 100% 100%, 0 100%);
+  filter: blur(7px);
+  opacity: 0;
+  transform-origin: 50% 0%;
+  pointer-events: none;
+}
+.light-cone.cl { left: 24%; transform: rotate(-9deg); }
+.light-cone.cr { right: 24%; transform: rotate(9deg); }
+.light-cone::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(255, 240, 205, 0.35), rgba(255, 240, 205, 0));
+  clip-path: polygon(44% 0, 56% 0, 82% 100%, 18% 100%);
+  animation: coneFlicker 4.2s ease-in-out infinite;
+}
+@keyframes coneFlicker {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+.scene-curtain.open .light-cone { opacity: 1; transition: opacity 2.1s ease 0.75s; }
+.scene-curtain.open .curtain-glow.fade-back ~ .light-cone, .scene-curtain.open .light-cone { }
+.scene-curtain.open .light-cone.dim { opacity: 0; transition: opacity 0.9s ease 0.5s; }
 .scene-curtain.open .curtain-glow { opacity: 1; }
 .scene-curtain.open .curtain-glow.fade-back { opacity: 0; transition: opacity 0.9s ease 0.5s; }
 .tassel {
@@ -384,7 +486,7 @@
   position: absolute; inset: 0;
   border-radius: 5px;
   background: linear-gradient(178deg, #FFFEFA 0%, #FBF6EA 60%, #F4ECDC 100%);
-  box-shadow: 0 4px 18px rgba(60, 42, 20, 0.3), inset 0 0 30px rgba(190, 160, 100, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 4px 18px rgba(60, 42, 20, 0.3), inset 0 0 30px rgba(190, 160, 100, 0.14);
   display: flex; align-items: center; justify-content: center;
 }
 .gift-card-frame {
@@ -414,7 +516,9 @@
   border-radius: 7px 7px 9px 9px;
   background:
     linear-gradient(180deg, rgba(255, 240, 210, 0.1), rgba(255, 240, 210, 0) 16%),
-    linear-gradient(160deg, #33281A 0%, #241B10 52%, #17110A 100%);
+    linear-gradient(160deg, rgba(51, 40, 26, 0.86) 0%, rgba(36, 27, 16, 0.88) 52%, rgba(23, 17, 10, 0.9) 100%),
+    url('/openings/gift_satin_texture.jpg');
+  background-size: 100% 100%, 100% 100%, cover;
   box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.38);
   overflow: hidden;
   z-index: 2;
@@ -459,7 +563,9 @@
   border-radius: 5px;
   background:
     linear-gradient(180deg, rgba(255, 240, 210, 0.16), rgba(255, 240, 210, 0) 34%),
-    linear-gradient(170deg, #3D301C 0%, #2C2214 58%, #1D150A 100%);
+    linear-gradient(170deg, rgba(61, 48, 28, 0.88) 0%, rgba(44, 34, 20, 0.9) 58%, rgba(29, 21, 10, 0.92) 100%),
+    url('/openings/gift_satin_texture.jpg');
+  background-size: 100% 100%, 100% 100%, cover;
   box-shadow: 0 7px 12px rgba(46, 28, 10, 0.35), inset 0 0 0 1px rgba(201, 162, 75, 0.42);
   transform-origin: 62% 100%;
   transition: transform 1.25s cubic-bezier(0.5, -0.15, 0.32, 1.15) 0.55s;
@@ -472,8 +578,67 @@
   bottom: -22%;
   height: 26%;
   border-radius: 4px;
-  background: linear-gradient(180deg, #4A3A22 0%, #33271A 55%, #241B10 100%);
-  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 232, 180, 0.2);
+  background: linear-gradient(180deg, #5A4830 0%, #3D301C 45%, #241B10 100%);
+  box-shadow: inset 0 -3px 6px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 232, 180, 0.3);
+}
+/* shimmer sweep across box when opening */
+.gift-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 7px 7px 9px 9px;
+}
+.gift-shimmer::before {
+  content: '';
+  position: absolute;
+  top: -12%; bottom: -12%;
+  left: -70%;
+  width: 46%;
+  background: linear-gradient(100deg, rgba(255, 244, 214, 0) 20%, rgba(255, 244, 214, 0.28) 50%, rgba(255, 244, 214, 0) 80%);
+  transform: skewX(-16deg);
+  mix-blend-mode: screen;
+}
+.scene-gift.open .gift-shimmer::before { animation: giftShine 1.35s ease-in-out 0.15s forwards; }
+@keyframes giftShine {
+  0% { left: -70%; opacity: 0; }
+  16% { opacity: 1; }
+  100% { left: 130%; opacity: 0; }
+}
+/* volumetric cone rising from box */
+.gift-cone {
+  position: absolute;
+  left: 50%; bottom: 46%;
+  width: 58%;
+  height: 66%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, rgba(255, 236, 180, 0.02), rgba(255, 236, 180, 0.22) 74%, rgba(255, 236, 180, 0.4));
+  clip-path: polygon(6% 100%, 94% 100%, 74% 0, 26% 0);
+  filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.scene-gift.open .gift-cone { opacity: 1; transition: opacity 1.4s ease 1s; }
+/* gold dust rising */
+.gift-dust {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, 0.95), rgba(217, 188, 122, 0.4) 70%, rgba(217, 188, 122, 0));
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.gift-dust.d1 { left: 44%; bottom: 52%; animation: dustRise 2.4s ease-out 1.1s infinite; }
+.gift-dust.d2 { left: 55%; bottom: 50%; animation: dustRise 2.8s ease-out 1.5s infinite; }
+.gift-dust.d3 { left: 48%; bottom: 54%; animation: dustRise 2.2s ease-out 1.9s infinite; width: 3px; height: 3px; }
+.gift-dust.d4 { left: 60%; bottom: 51%; animation: dustRise 3s ease-out 2.2s infinite; width: 3px; height: 3px; }
+@keyframes dustRise {
+  0% { opacity: 0; transform: translateY(0) translateX(0); }
+  22% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-120px) translateX(14px); }
 }
 .gift-lid-ribbon {
   position: absolute;
@@ -558,15 +723,40 @@
   position: absolute;
   inset: -4% -18%;
   background:
-    linear-gradient(100deg, rgba(255, 236, 190, 0.28) 8%, rgba(255, 236, 190, 0) 26%),
-    linear-gradient(80deg, rgba(255, 236, 190, 0.24) 8%, rgba(255, 236, 190, 0) 26%),
-    linear-gradient(92deg, rgba(255, 240, 200, 0.2) 6%, rgba(255, 240, 200, 0) 22%);
+    linear-gradient(100deg, rgba(255, 236, 190, 0.3) 8%, rgba(255, 236, 190, 0) 26%),
+    linear-gradient(80deg, rgba(255, 236, 190, 0.26) 8%, rgba(255, 236, 190, 0) 26%),
+    linear-gradient(92deg, rgba(255, 240, 200, 0.22) 6%, rgba(255, 240, 200, 0) 22%);
   filter: blur(3px);
   opacity: 0;
   transition: opacity 1.6s ease 0.9s;
   transform-origin: 50% 90%;
+  animation: rayFlicker 3.8s ease-in-out infinite;
+}
+@keyframes rayFlicker {
+  0%, 100% { filter: blur(3px) brightness(1); }
+  42% { filter: blur(3.5px) brightness(1.12); }
+  68% { filter: blur(2.8px) brightness(0.96); }
 }
 .scene-door.open .light-rays { opacity: 1; }
+.ray-dust {
+  position: absolute;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 240, 200, 0.75);
+  filter: blur(0.5px);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.ray-dust.r1 { left: 42%; top: 46%; animation: rayDust 5.2s ease-in-out 1.3s infinite; }
+.ray-dust.r2 { left: 50%; top: 38%; animation: rayDust 6s ease-in-out 1.9s infinite; }
+.ray-dust.r3 { left: 57%; top: 52%; animation: rayDust 5.6s ease-in-out 2.5s infinite; width: 2px; height: 2px; }
+.ray-dust.r4 { left: 47%; top: 58%; animation: rayDust 6.4s ease-in-out 3.1s infinite; width: 2px; height: 2px; }
+@keyframes rayDust {
+  0% { opacity: 0; transform: translateY(20px) translateX(-4px); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-34px) translateX(10px); }
+}
 .door-leaf {
   position: absolute;
   top: 0; bottom: 0; width: 50%;
@@ -600,9 +790,22 @@
 .door-panel {
   position: absolute;
   left: 12%; right: 12%;
-  border: 1px solid rgba(201, 162, 75, 0.35);
+  border: 1px solid rgba(201, 162, 75, 0.4);
   border-radius: 60px 60px 4px 4px;
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 232, 180, 0.16),
+    inset 2px 0 3px rgba(255, 232, 180, 0.08),
+    inset -2px -2px 5px rgba(0, 0, 0, 0.5),
+    inset 0 0 12px rgba(0, 0, 0, 0.34),
+    0 1px 0 rgba(255, 232, 180, 0.1);
+}
+.door-panel::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px solid rgba(201, 162, 75, 0.18);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 .door-panel.p1 { top: 7%; height: 34%; }
 .door-panel.p2 { top: 47%; height: 40%; border-radius: 4px; }
@@ -621,8 +824,11 @@
   height: 12px;
   transform: translateY(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #F2E0AE, #C9A24B 55%, #8F6D26 100%);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(255, 244, 210, 0.75);
+  background: radial-gradient(circle at 32% 26%, #FFF6DA, #E4C57F 24%, #C9A24B 52%, #8F6D26 88%);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.55),
+    inset 0 1px 2px rgba(255, 244, 210, 0.85),
+    inset -1px -1px 2px rgba(70, 48, 12, 0.7);
 }
 .door-handle::after {
   content: '';
@@ -631,8 +837,19 @@
   width: 26px;
   height: 3.5px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #E4C57F, #B08A3E 80%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, #FFF6DA 0%, #E4C57F 36%, #B08A3E 78%, #8F6D26 100%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1px rgba(255, 250, 230, 0.8);
+}
+.door-handle i {
+  position: absolute;
+  top: 44%;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 250, 230, 0.85), rgba(255, 250, 230, 0));
+  border-radius: 1px;
+  pointer-events: none;
 }
 .door-handle.l { right: 6.5%; }
 .door-handle.l::before { left: 0; }

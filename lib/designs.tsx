@@ -159,7 +159,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   goldrose: {
     local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1647028343861-42175a2c34df?auto=format&fit=crop&w=1600&q=80',
+    remote: 'https://images.unsplash.com/photo-1590931303249-fa88833766fc?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(8,14,26,0.8), rgba(8,14,26,0.62) 45%, rgba(8,14,26,0.84))'
   },
   lilac: {

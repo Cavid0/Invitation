@@ -33,6 +33,12 @@ export default function OpeningGift({ spark, onDone }: { spark: React.MutableRef
           </div>
         </div>
         <div className="gift-inner-glow" />
+        <div className="gift-cone" aria-hidden="true" />
+        <i className="gift-dust d1" aria-hidden="true" />
+        <i className="gift-dust d2" aria-hidden="true" />
+        <i className="gift-dust d3" aria-hidden="true" />
+        <i className="gift-dust d4" aria-hidden="true" />
+        <div className="gift-shimmer" aria-hidden="true" />
         <div className="gift-box">
           <div className="gift-box-side l" />
           <div className="gift-box-side r" />

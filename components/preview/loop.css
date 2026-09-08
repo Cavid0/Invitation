@@ -35,6 +35,21 @@
   box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.5);
   z-index: 2;
 }
+.lp-env-face::after {
+  content: '';
+  position: absolute;
+  top: -10%; bottom: -10%;
+  left: -60%; width: 44%;
+  background: linear-gradient(100deg, rgba(255, 250, 235, 0) 20%, rgba(255, 250, 235, 0.3) 50%, rgba(255, 250, 235, 0) 80%);
+  transform: skewX(-14deg);
+  mix-blend-mode: screen;
+  animation: lpSweep 4.2s ease-in-out infinite;
+}
+@keyframes lpSweep {
+  0%, 40% { left: -60%; opacity: 0; }
+  50% { opacity: 1; }
+  68%, 100% { left: 130%; opacity: 0; }
+}
 .lp-env-flap {
   position: absolute;
   left: 0; right: 0; top: 0;
@@ -77,9 +92,9 @@
   top: 0; bottom: 0;
   width: 52%;
   background:
-    linear-gradient(90deg, rgba(0,0,0,0.35), rgba(0,0,0,0) 30%),
-    repeating-linear-gradient(90deg, rgba(122, 22, 40, 0.5) 0 8%, rgba(62, 8, 18, 0.9) 12% 20%, rgba(140, 32, 50, 0.55) 26% 34%),
-    #6E1B2B;
+    linear-gradient(90deg, rgba(20, 2, 6, 0.5), rgba(20, 2, 6, 0) 34%, rgba(20, 2, 6, 0.5) 100%),
+    url('/openings/curtain_velvet_texture.jpg');
+  background-size: 100% 100%, cover;
   animation: lpCurtain 4.6s cubic-bezier(0.66, 0.02, 0.28, 1) infinite;
 }
 .lp-c-panel.l { left: 0; border-radius: 0 8px 8px 0; }
@@ -115,7 +130,9 @@
   border-radius: 5px;
   background:
     linear-gradient(180deg, rgba(255, 240, 210, 0.12), rgba(255, 240, 210, 0) 18%),
-    linear-gradient(160deg, #33281A, #1A130A);
+    linear-gradient(160deg, rgba(51, 40, 26, 0.86), rgba(26, 19, 10, 0.9)),
+    url('/openings/gift_satin_texture.jpg');
+  background-size: 100% 100%, 100% 100%, cover;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(201, 162, 75, 0.4);
 }
 .lp-g-box::before {
@@ -131,7 +148,10 @@
   bottom: 34%;
   height: 9%;
   border-radius: 3px;
-  background: linear-gradient(170deg, #3D301C, #241B10);
+  background:
+    linear-gradient(170deg, rgba(61, 48, 28, 0.88), rgba(36, 27, 16, 0.92)),
+    url('/openings/gift_satin_texture.jpg');
+  background-size: 100% 100%, cover;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(201, 162, 75, 0.4);
   animation: lpLid 4.4s cubic-bezier(0.5, -0.15, 0.32, 1.15) infinite;
   z-index: 3;
@@ -190,7 +210,11 @@
   background:
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 2px, rgba(0, 0, 0, 0) 2px 18%),
     linear-gradient(168deg, #4E321D, #2B1A0D);
-  box-shadow: inset 0 0 0 1px rgba(201, 162, 75, 0.35), 0 8px 18px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 232, 180, 0.18),
+    inset -2px -2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1px rgba(201, 162, 75, 0.35),
+    0 8px 18px rgba(0, 0, 0, 0.5);
   animation: lpDoorL 4.8s cubic-bezier(0.6, 0.02, 0.26, 1) infinite;
 }
 .lp-door-leaf.l { left: 16%; border-radius: 60px 4px 4px 0; transform-origin: 0% 50%; }

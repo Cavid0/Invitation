@@ -18,12 +18,15 @@ export default function OpeningCurtain({ spark, onDone }: { spark: React.Mutable
     tassel.classList.add('rise');
     setTimeout(() => scene.classList.add('open'), 240);
     setTimeout(() => scene.querySelector('.curtain-glow')?.classList.add('fade-back'), 2340);
+    setTimeout(() => scene.querySelectorAll('.light-cone').forEach((el) => el.classList.add('dim')), 2340);
     setTimeout(onDone, CURTAIN_DURATION);
   };
 
   return (
     <div className="scene scene-curtain" onClick={(e) => open({ x: e.clientX, y: e.clientY })}>
       <div className="curtain-glow" />
+      <div className="light-cone cl" aria-hidden="true" />
+      <div className="light-cone cr" aria-hidden="true" />
       {(['left', 'right'] as const).map((side) => (
         <div key={side} className={`curtain ${side}`}>
           <div className="velvet">
@@ -43,6 +46,10 @@ export default function OpeningCurtain({ spark, onDone }: { spark: React.Mutable
             </svg>
             <div className="sheen" />
             <div className="valance" />
+            <i className="dust" aria-hidden="true" />
+            <i className="dust" aria-hidden="true" />
+            <i className="dust" aria-hidden="true" />
+            <i className="dust" aria-hidden="true" />
           </div>
           <div className="fringe" />
         </div>
