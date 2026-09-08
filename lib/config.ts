@@ -125,9 +125,11 @@ export function formatEventDate(dateISO: string, time: string, lang: Lang): stri
 
 export function parseGoogleMapsUrl(url: string): { lat: number; lng: number } | null {
   try {
+    const d3 = url.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+    if (d3) return { lat: parseFloat(d3[1]), lng: parseFloat(d3[2]) };
     const m = url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
     if (m) return { lat: parseFloat(m[1]), lng: parseFloat(m[2]) };
-    const q = url.match(/[?&]q=(-?\d+\.\d+),(-?\d+\.\d+)/);
+    const q = url.match(/[?&](?:q|query|destination|center|ll)=(-?\d+\.\d+),(-?\d+\.\d+)/);
     if (q) return { lat: parseFloat(q[1]), lng: parseFloat(q[2]) };
     return null;
   } catch {

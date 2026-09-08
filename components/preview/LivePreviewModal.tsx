@@ -26,14 +26,18 @@ interface LivePreviewModalProps {
   opening?: OpeningId;
   lang: 'az' | 'en';
   withOpening?: boolean;
+  lat?: number;
+  lng?: number;
+  venueName?: string;
   onClose: () => void;
   onSelect: () => void;
 }
 
-export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, onClose, onSelect }: LivePreviewModalProps) {
+export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, lat, lng, venueName, onClose, onSelect }: LivePreviewModalProps) {
   const t = tr(lang);
   const [opening, setOpening] = useState<OpeningId>(initialOpening ?? 'envelope');
   const [phase, setPhase] = useState<'opening' | 'invite'>(withOpening && initialOpening ? 'opening' : 'invite');
+  const [cameFromOpening, setCameFromOpening] = useState(false);
 
   useEffect(() => {
     document.body.classList.add('locked');
@@ -48,7 +52,14 @@ export default function LivePreviewModal({ design, opening: initialOpening, lang
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const data: WeddingData = { ...DEMO_DATA_BASE, opening, design, lang };
+  const data: WeddingData = {
+    ...DEMO_DATA_BASE,
+    ...(typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : {}),
+    ...(venueName ? { venueName } : {}),
+    opening,
+    design,
+    lang
+  };
 
   return (
     <div className="lpm-overlay" role="dialog" aria-modal="true">
@@ -59,11 +70,11 @@ export default function LivePreviewModal({ design, opening: initialOpening, lang
       <PhoneFrame className="lpm-phone">
         {phase === 'opening' ? (
           <div className="lpm-screen lpm-stage-host">
-            <OpeningStage data={data} onDone={() => setPhase('invite')} />
+            <OpeningStage data={data} onDone={() => { setCameFromOpening(true); setPhase('invite'); }} />
           </div>
         ) : (
           <div className="lpm-screen">
-            <InviteView data={data} preview />
+            <InviteView data={data} preview enter={cameFromOpening} />
           </div>
         )}
       </PhoneFrame>

@@ -4,6 +4,15 @@ import type { ParticleSystem } from './particles';
 
 const CURTAIN_DURATION = 3900;
 
+const GRAD_LEFT = [
+  ['0', '#2A070F'], ['0.16', '#6E1B2B'], ['0.32', '#47101B'], ['0.52', '#86283A'],
+  ['0.72', '#5C1626'], ['0.88', '#7C2136'], ['1', '#8E2C42']
+];
+const GRAD_RIGHT = [
+  ['0', '#8E2C42'], ['0.12', '#7C2136'], ['0.3', '#5C1626'], ['0.5', '#86283A'],
+  ['0.68', '#47101B'], ['0.84', '#6E1B2B'], ['1', '#2A070F']
+];
+
 export default function OpeningCurtain({ spark, onDone }: { spark: React.MutableRefObject<ParticleSystem | null>; onDone: () => void }) {
   const open = (pt?: { x: number; y: number }) => {
     const scene = document.querySelector('.scene-curtain');
@@ -33,27 +42,22 @@ export default function OpeningCurtain({ spark, onDone }: { spark: React.Mutable
             <svg className="fold-svg" viewBox="0 0 200 400" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id={`fd-${side}`} x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stopColor="#3A0A14" />
-                  <stop offset="0.18" stopColor="#7E2233" />
-                  <stop offset="0.34" stopColor="#4A101C" />
-                  <stop offset="0.52" stopColor="#8A2A3C" />
-                  <stop offset="0.7" stopColor="#52121D" />
-                  <stop offset="0.86" stopColor="#6E1B2B" />
-                  <stop offset="1" stopColor="#2E0810" />
+                  {(side === 'left' ? GRAD_LEFT : GRAD_RIGHT).map(([o, c]) => (
+                    <stop key={o} offset={o} stopColor={c} />
+                  ))}
                 </linearGradient>
               </defs>
               <rect width="200" height="400" fill={`url(#fd-${side})`} />
             </svg>
             <div className="sheen" />
-            <div className="valance" />
             <i className="dust" aria-hidden="true" />
             <i className="dust" aria-hidden="true" />
             <i className="dust" aria-hidden="true" />
             <i className="dust" aria-hidden="true" />
           </div>
-          <div className="fringe" />
         </div>
       ))}
+      <div className="valance" aria-hidden="true" />
       <div className="tassel">
         <div className="cord c1" />
         <div className="cord c2" />

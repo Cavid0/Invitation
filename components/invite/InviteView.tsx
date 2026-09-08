@@ -15,9 +15,10 @@ import MapEmbed from './MapEmbed';
 interface InviteViewProps {
   data: WeddingData;
   preview?: boolean;
+  enter?: boolean;
 }
 
-export default function InviteView({ data, preview = false }: InviteViewProps) {
+export default function InviteView({ data, preview = false, enter = false }: InviteViewProps) {
   const t = tr(data.lang);
   const names = `${data.groom} & ${data.bride}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${data.lat.toFixed(6)},${data.lng.toFixed(6)}`;
@@ -73,7 +74,7 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
   return (
     <div
       ref={rootRef}
-      className={`invite ${preview ? 'is-preview' : ''}`}
+      className={`invite ${preview ? 'is-preview' : ''} ${enter ? 'invite-enter' : ''}`}
       data-design={data.design}
       style={vars}
     >

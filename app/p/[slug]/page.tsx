@@ -37,7 +37,7 @@ function InvitationExperience({ data }: { data: WeddingData }) {
   const [stageDone, setStageDone] = useState(false);
 
   return stageDone ? (
-    <InviteView data={data} />
+    <InviteView data={data} enter />
   ) : (
     <OpeningStage data={data} onDone={() => setStageDone(true)} />
   );

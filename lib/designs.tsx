@@ -174,6 +174,14 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   }
 };
 
+const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'deco'];
+
+export function designWash(id: DesignId): string {
+  return DARK_PAPER_DESIGNS.includes(id)
+    ? 'linear-gradient(180deg, rgba(26, 20, 14, 0.99), rgba(15, 11, 8, 0.99))'
+    : 'linear-gradient(180deg, rgba(248, 242, 231, 0.99), rgba(238, 228, 209, 0.99))';
+}
+
 export const DESIGN_FONT: Record<DesignId, DesignDef['fontClass']> = {
   modern: 'modern',
   glow: 'cool',

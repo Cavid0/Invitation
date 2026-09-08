@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { WeddingData } from '@/lib/config';
 import { tr } from '@/lib/i18n';
+import { designWash } from '@/lib/designs';
 import { initParticles } from './particles';
 import type { ParticleSystem } from './particles';
 import OpeningEnvelope from './OpeningEnvelope';
@@ -57,7 +58,11 @@ export default function OpeningStage({ data, onDone }: { data: WeddingData; onDo
   }, [data.opening, monogram]);
 
   return (
-    <div ref={stageRef} className={`stage ${leaving ? 'leaving' : ''}`}>
+    <div
+      ref={stageRef}
+      className={`stage ${leaving ? 'leaving' : ''}`}
+      style={{ '--stage-wash': designWash(data.design) } as React.CSSProperties}
+    >
       {scene}
       {!leaving && <div className="hint-pill">{t.openHintTap}</div>}
       <canvas ref={fxRef} className="fx" />

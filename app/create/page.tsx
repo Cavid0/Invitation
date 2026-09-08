@@ -4,13 +4,12 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import 'leaflet/dist/leaflet.css';
 import DesignPreview from '@/components/preview/DesignPreview';
-import OpeningLoop from '@/components/preview/OpeningLoop';
 import LivePreviewModal from '@/components/preview/LivePreviewModal';
 import {
   DEFAULT_MUSIC,
   OPENING_IDS, DESIGN_IDS,
   WeddingData, OpeningId, DesignId,
-  slugify, buildShareLink
+  slugify, buildShareLink, parseGoogleMapsUrl
 } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 
@@ -100,6 +99,20 @@ function BuilderPage() {
 
   function searchAddress(q: string) {
     if (!q.trim()) return;
+    const pasted = parseGoogleMapsUrl(q);
+    if (pasted) {
+      const { lat: pla, lng: pln } = pasted;
+      setLat(pla); setLng(pln);
+      markerRef.current?.setLatLng([pla, pln]);
+      mapRef.current?.setView([pla, pln], 16);
+      fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=az&lat=${pla}&lon=${pln}`)
+        .then((r) => r.json())
+        .then((j) => {
+          if (j && j.display_name) setPlaceQuery(j.display_name.split(',').slice(0, 3).join(', '));
+        })
+        .catch(() => {});
+      return;
+    }
     fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`)
       .then((r) => r.json())
       .then((arr) => {
@@ -118,6 +131,40 @@ function BuilderPage() {
     [groom, bride]
   );
   const finalSlug = slugTouched ? slugify(slug) : autoSlug;
+
+const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
+  envelope: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="6" width="18" height="13" rx="1.5" />
+      <path d="M3.5 7 12 13.5 20.5 7" />
+      <circle cx="12" cy="15.2" r="1.9" fill="currentColor" stroke="none" opacity="0.85" />
+    </svg>
+  ),
+  curtain: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 5h18" />
+      <path d="M5 5c0 6-1 10-2 14h6c-1-4-2-8-2-14" />
+      <path d="M19 5c0 6 1 10 2 14h-6c1-4 2-8 2-14" />
+      <path d="M12 5v14" strokeDasharray="2 2.4" />
+    </svg>
+  ),
+  gift: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="4" y="10" width="16" height="10" rx="1.2" />
+      <rect x="3" y="6.5" width="18" height="3.5" rx="1" />
+      <path d="M12 6.5V20" />
+      <path d="M12 6.5C9 6.5 7 5 8.5 3.5S12 5 12 6.5Zm0 0c3 0 5-1.5 3.5-3S12 5 12 6.5Z" />
+    </svg>
+  ),
+  door: (
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 21V6.5L12 3l8 3.5V21" />
+      <path d="M4 21h16" />
+      <path d="M8 8.5v9" strokeDasharray="1.6 2.2" />
+      <circle cx="14.6" cy="12.6" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  )
+};
 
   const data: WeddingData = {
     groom: groom.trim(), bride: bride.trim(),
@@ -240,7 +287,7 @@ function BuilderPage() {
                 className={`opening-card ${opening === id ? 'on' : ''}`}
                 onClick={() => setOpening(id)}
               >
-                <span className="opening-loop-frame"><OpeningLoop opening={id} /></span>
+                <span className="opening-ico" aria-hidden="true">{OPENING_ICONS[id]}</span>
                 <span className="opening-card-name">{t[`opening_${id}` as keyof typeof t] as string}</span>
               </button>
             ))}
@@ -302,6 +349,9 @@ function BuilderPage() {
           opening={opening}
           withOpening
           lang={lang}
+          lat={lat}
+          lng={lng}
+          venueName={venueName.trim() || undefined}
           onClose={() => setTestOpen(false)}
           onSelect={() => setTestOpen(false)}
         />
