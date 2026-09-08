@@ -1,22 +1,5 @@
-import type { ComponentType } from 'react';
-
 type Vars = Record<string, string>;
 import type { DesignId } from './config';
-
-export interface DesignArtProps {
-  photoUrl: string;
-}
-
-export interface DesignDef {
-  id: DesignId;
-  nameAZ: string;
-  nameEN: string;
-  badgeAZ: string;
-  badgeEN: string;
-  tokens: Vars;
-  fontClass: 'cool' | 'flat' | 'modern';
-  Backdrop: ComponentType<DesignArtProps>;
-}
 
 export const DESIGN_TOKENS: Record<DesignId, Vars> = {
   modern: {
@@ -273,7 +256,7 @@ export function designWash(id: DesignId): string {
     : 'linear-gradient(180deg, rgba(248, 242, 231, 0.99), rgba(238, 228, 209, 0.99))';
 }
 
-export const DESIGN_FONT: Record<DesignId, DesignDef['fontClass']> = {
+export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern'> = {
   modern: 'modern',
   glow: 'cool',
   gold: 'cool',

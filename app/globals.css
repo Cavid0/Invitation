@@ -746,18 +746,6 @@ a { color: inherit; }
 }
 
 /* create: locked design + opening row */
-.locked-design {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border: 1px solid rgba(217, 188, 122, 0.2);
-  border-radius: 14px;
-  background: rgba(217, 188, 122, 0.05);
-  padding: 12px 14px;
-}
-.locked-design .phone { max-width: 96px; border-radius: 18px; padding: 4px; }
-.locked-design .phone-screen { border-radius: 14px; }
-.locked-info { display: flex; flex-direction: column; gap: 6px; }
 .locked-name { font-family: var(--font-serif); font-size: 1rem; color: #E8D5A3; }
 .locked-lock {
   display: inline-flex;

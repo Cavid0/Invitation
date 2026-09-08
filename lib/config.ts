@@ -71,27 +71,11 @@ export function slugify(input: string): string {
     .slice(0, 40);
 }
 
-function b64EncodeUTF8(str: string): string {
-  const bytes = new TextEncoder().encode(str);
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return btoa(binary);
-}
-
 function b64DecodeUTF8(str: string): string {
   const binary = atob(str);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new TextDecoder().decode(bytes);
-}
-
-export function encodeData(data: WeddingData): string {
-  const minimal: Partial<WeddingData> = { ...data };
-  const keys = Object.keys(minimal) as (keyof WeddingData)[];
-  keys.forEach((k) => {
-    if (minimal[k] === DEFAULT_DATA[k]) delete minimal[k];
-  });
-  return b64EncodeUTF8(JSON.stringify(minimal));
 }
 
 export function decodeData(hash: string): WeddingData | null {
