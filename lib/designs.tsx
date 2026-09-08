@@ -199,8 +199,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   deco: {
     local: '/bg/deco.jpg',
-    remote: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(16,12,7,0.78), rgba(16,12,7,0.62) 45%, rgba(16,12,7,0.84))'
+    remote: 'https://images.unsplash.com/photo-1651305554385-121f78c12bca?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(18,13,7,0.76), rgba(18,13,7,0.58) 45%, rgba(18,13,7,0.8))'
   },
   glow: {
     local: '/bg/glow.jpg',
@@ -240,8 +240,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   royal: {
     local: '/bg/royal.jpg',
-    remote: 'https://images.unsplash.com/photo-1646171734439-b9be0b2a4eba?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(24, 17, 6, 0.78), rgba(24, 17, 6, 0.62) 45%, rgba(24, 17, 6, 0.84))'
+    remote: 'https://images.unsplash.com/photo-1516565349308-c76fe36a115c?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(26, 10, 8, 0.78), rgba(26, 10, 8, 0.6) 45%, rgba(26, 10, 8, 0.84))'
   },
   garden: {
     local: '/bg/garden.jpg',
@@ -255,8 +255,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   champagne: {
     local: '/bg/champagne.jpg',
-    remote: 'https://images.unsplash.com/photo-1786521875230-406eca1e2b73?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(250, 246, 238, 0.82), rgba(250, 246, 238, 0.7) 45%, rgba(250, 246, 238, 0.86))'
+    remote: 'https://images.unsplash.com/photo-1780432478362-96fac052084a?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(252, 248, 240, 0.8), rgba(252, 248, 240, 0.66) 45%, rgba(252, 248, 240, 0.84))'
   },
   boho: {
     local: '/bg/boho.jpg',
