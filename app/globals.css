@@ -460,3 +460,116 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .reveal { transition: none; opacity: 1; transform: none; }
 }
+
+/* ============ CATALOG ============ */
+.catalog { min-height: 100dvh; }
+.catalog-count {
+  margin-top: -8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(217, 188, 122, 0.6);
+}
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 26px;
+  margin-top: 34px;
+}
+.tcard {
+  border: 1px solid rgba(217, 188, 122, 0.22);
+  border-radius: 20px;
+  background: linear-gradient(175deg, rgba(35, 26, 22, 0.85), rgba(18, 13, 12, 0.9));
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.tcard-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tcard-name { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 500; color: #E8D5A3; }
+.tcard-badge {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0D0A0B;
+  background: linear-gradient(120deg, #C9A24B, #E8D5A3);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.tcard-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tcard-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.tcard-btn:hover { transform: translateY(-1px); }
+.tcard-btn.ghost {
+  border: 1px solid rgba(217, 188, 122, 0.4);
+  background: transparent;
+  color: #D9BC7A;
+}
+.tcard-btn.solid {
+  border: none;
+  background: linear-gradient(120deg, #C9A24B, #E8D5A3);
+  color: #17110B;
+}
+
+/* ============ CREATE: pickers ============ */
+.back-link {
+  background: none;
+  border: none;
+  color: #D9BC7A;
+  font-family: var(--font-serif);
+  font-size: 0.86rem;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.design-scroll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+.design-card {
+  border: 1.5px solid rgba(217, 188, 122, 0.22);
+  border-radius: 16px;
+  background: rgba(217, 188, 122, 0.04);
+  padding: 10px 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.design-card.on {
+  border-color: #E8D5A3;
+  background: rgba(217, 188, 122, 0.12);
+}
+.design-card-name {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  color: #E8D5A3;
+}
+.design-card .phone { transform: scale(0.92); }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(217, 188, 122, 0.25);
+  background: rgba(217, 188, 122, 0.05);
+  color: #D9BC7A;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.chip.on { border-color: #E8D5A3; background: rgba(217, 188, 122, 0.16); color: #F2E0AE; }
+.chip .open-ico { display: inline-flex; }

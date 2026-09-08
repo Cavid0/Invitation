@@ -1,5 +1,15 @@
 export type OpeningId = 'envelope' | 'car' | 'curtain' | 'gift' | 'door';
-export type DesignId = 'classic' | 'burgundy' | 'beige' | 'botanical' | 'night';
+export type DesignId =
+  | 'modern'
+  | 'glow'
+  | 'gold'
+  | 'burgundy'
+  | 'lilac'
+  | 'goldrose'
+  | 'rings'
+  | 'photobg'
+  | 'emerald'
+  | 'deco';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -19,7 +29,10 @@ export interface WeddingData {
 }
 
 export const OPENING_IDS: OpeningId[] = ['envelope', 'car', 'curtain', 'gift', 'door'];
-export const DESIGN_IDS: DesignId[] = ['classic', 'burgundy', 'beige', 'botanical', 'night'];
+export const DESIGN_IDS: DesignId[] = [
+  'modern', 'glow', 'gold', 'burgundy', 'lilac',
+  'goldrose', 'rings', 'photobg', 'emerald', 'deco'
+];
 
 export const DEFAULT_DATA: WeddingData = {
   groom: '',
@@ -33,7 +46,7 @@ export const DEFAULT_DATA: WeddingData = {
   photoUrl: '',
   musicUrl: '',
   opening: 'envelope',
-  design: 'classic',
+  design: 'modern',
   lang: 'az'
 };
 

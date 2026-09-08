@@ -1,0 +1,44 @@
+.lpm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    radial-gradient(ellipse 130% 70% at 50% -8%, rgba(107, 26, 40, 0.35), rgba(13, 10, 11, 0) 60%),
+    #0D0A0B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+}
+.lpm-top { position: absolute; top: 16px; right: 16px; z-index: 5; }
+.lpm-close {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(217, 188, 122, 0.4);
+  background: rgba(217, 188, 122, 0.1);
+  color: #E8D5A3;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.lpm-phone { max-width: min(72vw, 320px); width: auto; }
+.lpm-phone .phone-screen { aspect-ratio: 9 / 19; width: auto; height: min(72vh, 660px); }
+.lpm-screen { position: absolute; inset: 0; overflow: hidden; }
+.lpm-screen .invite.is-preview { position: absolute; inset: 0; }
+
+.lpm-actions { display: flex; flex-direction: column; gap: 10px; width: min(88vw, 420px); }
+.lpm-replay-row { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; }
+.lpm-open-chip {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 188, 122, 0.35);
+  background: rgba(217, 188, 122, 0.07);
+  color: #D9BC7A;
+  font-family: var(--font-serif);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.lpm-open-chip.on { border-color: #E8D5A3; background: rgba(217, 188, 122, 0.2); color: #F2E0AE; }

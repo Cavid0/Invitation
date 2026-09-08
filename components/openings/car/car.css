@@ -1,0 +1,219 @@
+.scene-car2 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky-top, #1A0E14) 0%, #2A1620 34%, #4A2430 52%, #8A4535 63%, #C77A44 68%, #232025 69%, #1B191E 100%);
+  touch-action: pan-y;
+}
+.car-world { position: absolute; inset: 0; }
+
+.car-sky { position: absolute; inset: 0 0 31% 0; }
+.car-sun {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: 90px;
+  height: 90px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD9A0 0%, #E88A5A 55%, rgba(232, 138, 90, 0) 74%);
+  filter: blur(1px);
+  animation: sunPulse 5s ease-in-out infinite;
+}
+@keyframes sunPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+  50% { transform: translateX(-50%) scale(1.06); opacity: 1; }
+}
+.car-clouds { position: absolute; inset: 0; width: 100%; height: 100%; }
+.car-birds {
+  position: absolute;
+  top: 18%;
+  left: 20%;
+  width: 120px;
+  animation: birdsDrift 14s linear infinite;
+}
+@keyframes birdsDrift {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(70vw); }
+}
+
+.car-layer { position: absolute; left: 0; right: 0; width: 100%; }
+.car-hills { top: 44%; height: 12%; }
+.car-treeline { top: 52.5%; height: 8%; }
+
+.car-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 60%;
+  bottom: 0;
+  perspective: 260px;
+  perspective-origin: 50% 0%;
+  overflow: hidden;
+}
+.road-side-l, .road-side-r {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22%;
+  background: linear-gradient(180deg, #101812, #16241A 60%, #1A281C);
+}
+.road-side-l { left: 0; box-shadow: inset -14px 0 22px rgba(0, 0, 0, 0.4); }
+.road-side-r { right: 0; box-shadow: inset 14px 0 22px rgba(0, 0, 0, 0.4); }
+
+.car-road-plane {
+  position: absolute;
+  left: 19%;
+  right: 19%;
+  top: 0;
+  bottom: 0;
+  transform-origin: 50% 0%;
+  transform: rotateX(56deg);
+  background: linear-gradient(180deg, #16141A, var(--asphalt, #232025) 30%, #1B191E);
+}
+.road-tex {
+  position: absolute;
+  inset: -200% 0 0 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.02) 0 2px, rgba(0, 0, 0, 0) 2px 5px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 3px, rgba(0, 0, 0, 0) 3px 60px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0 3px, rgba(0, 0, 0, 0) 3px 60px);
+  background-size: auto, 100% 100%, 100% 100%;
+  background-position: 0 0, 6% 0, 94% 0;
+}
+.road-dashes {
+  position: absolute;
+  left: 50%;
+  top: -200%;
+  bottom: 0;
+  width: 2.4%;
+  transform: translateX(-50%);
+  background-image: linear-gradient(180deg, rgba(233, 214, 170, 0.85) 0 60px, rgba(0, 0, 0, 0) 60px 150px);
+  background-size: 100% 150px;
+  background-repeat: repeat-y;
+  filter: drop-shadow(0 0 6px rgba(233, 214, 170, 0.3));
+}
+.road-edge {
+  position: absolute;
+  top: -200%;
+  bottom: 0;
+  width: 1.6%;
+  background-image: linear-gradient(180deg, rgba(233, 214, 170, 0.5) 0 44px, rgba(0, 0, 0, 0) 44px 110px);
+  background-size: 100% 110px;
+  background-repeat: repeat-y;
+}
+.road-edge-l { left: 4%; }
+.road-edge-r { right: 4%; }
+
+.car-roadside { position: absolute; inset: 0; overflow: hidden; }
+.rs-pair {
+  position: absolute;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  transform-origin: 50% 100%;
+}
+.rs-left { margin-left: calc(-50vw - 20px); }
+.rs-right { margin-left: calc(50vw - 120px); flex-direction: row-reverse; }
+.rs-tree { width: 64px; height: 118px; }
+.rs-lamp { width: 26px; height: 130px; opacity: 0.95; }
+.rs-grass { width: 80px; height: 54px; margin-left: 6px; }
+.rs-right .rs-grass { margin-left: 0; margin-right: 6px; }
+.grass-blade { animation: grassSway 2.6s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes grassSway {
+  from { transform: rotate(-2.4deg); }
+  to { transform: rotate(2.6deg); }
+}
+
+.car-gate {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  width: min(78vw, 400px);
+  transform: translateX(-50%) scale(0.4);
+  transform-origin: 50% 80%;
+  opacity: 0;
+  transition: transform 2.4s cubic-bezier(0.2, 0.7, 0.3, 1), opacity 1.6s ease;
+  z-index: 3;
+}
+.car-gate.show { transform: translateX(-50%) scale(1); opacity: 1; }
+.gate-light { animation: gateBlink 1.6s ease-in-out infinite; }
+@keyframes gateBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.car-actor {
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: min(74vw, 340px);
+  transform: translateX(-50%);
+  z-index: 4;
+  filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.5));
+}
+.pcar svg { width: 100%; height: auto; display: block; }
+.pcar-body-sway { animation: bodySway 2.2s ease-in-out infinite; transform-origin: 50% 60%; }
+@keyframes bodySway {
+  0%, 100% { transform: rotate(0.2deg) translateY(0); }
+  25% { transform: rotate(-0.35deg) translateY(-1.4px); }
+  50% { transform: rotate(0.15deg) translateY(0.6px); }
+  75% { transform: rotate(0.4deg) translateY(-1.2px); }
+}
+.pcar-wheel-spin { animation: wheelSpin 0.65s linear infinite; }
+@keyframes wheelSpin {
+  from { transform: rotate(0deg) scaleY(0.92); }
+  to { transform: rotate(360deg) scaleY(0.92); }
+}
+
+.car-hud {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.car-hud-bar {
+  width: 130px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(233, 214, 170, 0.2);
+  overflow: hidden;
+  display: block;
+}
+.car-hud-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #C9A24B, #F2E0AE);
+  border-radius: 3px;
+  transition: width 0.2s linear;
+}
+.car-hud-txt {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(233, 214, 170, 0.75);
+}
+
+.car-arrive-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: radial-gradient(ellipse at 50% 42%, rgba(255, 226, 170, 0.55), rgba(255, 226, 170, 0) 62%);
+  animation: arriveFlash 2.4s ease forwards;
+}
+@keyframes arriveFlash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcar-body-sway, .pcar-wheel-spin, .grass-blade, .car-sun, .car-birds, .gate-light { animation: none; }
+}
