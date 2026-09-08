@@ -74,7 +74,8 @@
   position: absolute; inset: 0; border-radius: 7px;
   background:
     radial-gradient(ellipse 130% 100% at 50% 50%, rgba(120, 96, 60, 0.16), rgba(60, 44, 28, 0.05) 55%, rgba(30, 20, 12, 0) 100%),
-    linear-gradient(165deg, #F2EBDC 0%, #EAE0CC 55%, #E0D3BC 100%);
+    linear-gradient(165deg, rgba(242, 235, 220, 0.92) 0%, rgba(234, 224, 204, 0.92) 55%, rgba(224, 211, 188, 0.92) 100%), url('/openings/envelope_paper_texture.jpg');
+  background-size: 100% 100%, cover;
   box-shadow:
     inset 0 0 26px rgba(96, 72, 44, 0.3),
     inset 0 0 0 1px rgba(201, 162, 75, 0.5),
@@ -121,7 +122,9 @@
     linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 18%),
     linear-gradient(115deg, rgba(122, 96, 58, 0.16) 0%, rgba(122, 96, 58, 0) 34%),
     linear-gradient(245deg, rgba(122, 96, 58, 0.16) 0%, rgba(122, 96, 58, 0) 34%),
-    linear-gradient(178deg, #FAF5ED 0%, #F6EFE1 55%, #EFE5D2 100%);
+    linear-gradient(178deg, rgba(250, 245, 237, 0.94) 0%, rgba(246, 239, 225, 0.94) 55%, rgba(239, 229, 210, 0.94) 100%),
+    url('/openings/envelope_paper_texture.jpg');
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, cover;
   box-shadow:
     inset 0 2px 3px rgba(255, 255, 255, 0.6),
     inset 0 -12px 24px rgba(110, 84, 50, 0.14),
@@ -152,7 +155,9 @@
 .flap-front {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 30%),
-    linear-gradient(168deg, #FAF5ED 20%, #F1E9DA 78%, #E7DCC8 100%);
+    linear-gradient(168deg, rgba(250, 245, 237, 0.94) 20%, rgba(241, 233, 218, 0.94) 78%, rgba(231, 220, 200, 0.94) 100%),
+    url('/openings/envelope_paper_texture.jpg');
+  background-size: 100% 100%, 100% 100%, cover;
   box-shadow: inset 0 -8px 14px -6px rgba(105, 80, 46, 0.35);
 }
 .flap-back {
@@ -236,7 +241,15 @@
 }
 .curtain.left { left: 0; transform-origin: 0% 50%; border-radius: 0 10px 10px 0; }
 .curtain.right { right: 0; transform-origin: 100% 50%; border-radius: 10px 0 0 10px; }
-.velvet { position: absolute; inset: 0; overflow: hidden; background: #52121D; box-shadow: 0 0 44px rgba(0, 0, 0, 0.6); }
+.velvet {
+  position: absolute; inset: 0; overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(30, 2, 8, 0.45), rgba(30, 2, 8, 0) 26%, rgba(255, 214, 190, 0.08) 48%, rgba(30, 2, 8, 0) 74%, rgba(30, 2, 8, 0.45) 100%),
+    url('/openings/curtain_velvet_texture.jpg');
+  background-size: 100% 100%, cover;
+  background-color: #581825;
+  box-shadow: 0 0 44px rgba(0, 0, 0, 0.6);
+}
 .fold-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .curtain.right .fold-svg { transform: scaleX(-1); }
 .velvet .sheen {
@@ -574,7 +587,9 @@
     linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 24%),
     repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.2) 0 2px, rgba(0, 0, 0, 0) 2px 9%),
     repeating-linear-gradient(90deg, rgba(255, 226, 180, 0.045) 0 3px, rgba(0, 0, 0, 0) 3px 14%),
-    linear-gradient(168deg, #4E321D 0%, #3C2514 52%, #2B1A0D 100%);
+    linear-gradient(168deg, rgba(78, 50, 29, 0.88) 0%, rgba(60, 37, 20, 0.88) 52%, rgba(43, 26, 13, 0.9) 100%),
+    url('/openings/luxury_wood_door.jpg');
+  background-size: 100% 100%, 100% 100%, 100% 100%, cover;
   box-shadow:
     inset 0 0 0 1px rgba(201, 162, 75, 0.32),
     inset 0 2px 4px rgba(255, 230, 180, 0.15),

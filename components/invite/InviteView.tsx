@@ -10,6 +10,7 @@ import DesignEmblem from '@/components/designs/DesignEmblem';
 import Hearts from './Hearts';
 import Countdown from './Countdown';
 import MusicToggle from './MusicToggle';
+import RsvpForm from './RsvpForm';
 
 interface InviteViewProps {
   data: WeddingData;
@@ -118,6 +119,8 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
             📍 {t.mapsBtn}
           </a>
         </section>
+
+        <RsvpForm data={data} names={names} />
 
         <footer className="inv-footer reveal">
           <p>{t.footerLine}</p>
