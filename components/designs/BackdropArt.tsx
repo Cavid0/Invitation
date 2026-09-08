@@ -189,6 +189,7 @@ export default function BackdropArt({ design }: { design: DesignId }) {
         src={stage === 'local' ? bg.local : bg.remote}
         alt=""
         draggable={false}
+        loading="lazy"
         onError={() => setStage(stage === 'local' ? 'remote' : 'svg')}
       />
       <div className="design-veil" style={{ background: bg.veil }} />

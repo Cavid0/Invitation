@@ -1,3 +1,5 @@
+import './phone.css';
+
 import type { ReactNode } from 'react';
 
 export default function PhoneFrame({
