@@ -70,14 +70,14 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--accent': '#9A8FBF'
   },
   goldrose: {
-    '--paper': '#FBF5EC',
-    '--paper-card': '#FFFCF5',
-    '--ink': '#5A4632',
-    '--ink-soft': '#A08A6E',
-    '--gold': '#C08A3E',
-    '--gold-deep': '#96681F',
-    '--gold-line': 'rgba(192, 138, 62, 0.35)',
-    '--accent': '#C08A3E'
+    '--paper': '#0C1524',
+    '--paper-card': '#12203A',
+    '--ink': '#E7EDF6',
+    '--ink-soft': '#9FB0C7',
+    '--gold': '#D9BC7A',
+    '--gold-deep': '#EAD9A0',
+    '--gold-line': 'rgba(217, 188, 122, 0.32)',
+    '--accent': '#D9BC7A'
   },
   rings: {
     '--paper': '#FCFAF5',
@@ -129,8 +129,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   modern: {
     local: '/bg/modern.jpg',
-    remote: 'https://images.unsplash.com/photo-1533158307587-828f0a76ef46?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(250,249,245,0.88), rgba(250,249,245,0.8) 50%, rgba(250,249,245,0.9))'
+    remote: 'https://images.unsplash.com/photo-1566041510394-cf7c8fe21800?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(251,250,247,0.9), rgba(251,250,247,0.82) 50%, rgba(251,250,247,0.92))'
   },
   emerald: {
     local: '/bg/emerald.jpg',
@@ -159,8 +159,8 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   goldrose: {
     local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1564640227760-db286729bf83?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(247,248,252,0.86), rgba(247,248,252,0.7) 45%, rgba(247,248,252,0.88))'
+    remote: 'https://images.unsplash.com/photo-1647028343861-42175a2c34df?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(8,14,26,0.8), rgba(8,14,26,0.62) 45%, rgba(8,14,26,0.84))'
   },
   lilac: {
     local: '/bg/lilac.jpg',

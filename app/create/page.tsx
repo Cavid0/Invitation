@@ -63,8 +63,8 @@ function BuilderPage() {
       const L = await import('leaflet');
       if (cancelled || !mapEl.current || mapRef.current) return;
       map = L.map(mapEl.current, { center: [lat, lng], zoom: 12, zoomControl: false });
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap', maxZoom: 19
+    L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=az&x={x}&y={y}&z={z}', {
+      attribution: '© Google', maxZoom: 20, subdomains: ['0', '1', '2', '3']
     }).addTo(map);
     markerRef.current = L.marker([lat, lng], { icon: await getPinIcon(), draggable: true }).addTo(map);
     markerRef.current.on('dragend', () => {
