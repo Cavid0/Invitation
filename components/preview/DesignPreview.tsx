@@ -7,8 +7,8 @@ import InviteView from '@/components/invite/InviteView';
 import PhoneFrame from '@/components/shared/PhoneFrame';
 import './preview.css';
 
-export default function DesignPreview({ design }: { design: DesignId }) {
-  const data: WeddingData = { ...DEMO_DATA_BASE, opening: 'envelope', design, lang: 'az' };
+export default function DesignPreview({ design, live }: { design: DesignId; live?: Partial<WeddingData> }) {
+  const data: WeddingData = { ...DEMO_DATA_BASE, ...live, opening: 'envelope', design, lang: 'az' };
 
   return (
     <PhoneFrame>

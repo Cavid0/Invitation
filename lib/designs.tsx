@@ -118,6 +118,66 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold-deep': '#E6D5A4',
     '--gold-line': 'rgba(201, 162, 75, 0.4)',
     '--accent': '#C9A24B'
+  },
+  teatro: {
+    '--paper': '#2A0E12',
+    '--paper-card': 'rgba(20, 7, 11, 0.72)',
+    '--ink': '#F5E9E0',
+    '--ink-soft': '#C9A9A0',
+    '--gold': '#D9BC7A',
+    '--gold-deep': '#EAD9A0',
+    '--gold-line': 'rgba(217, 188, 122, 0.32)',
+    '--accent': '#C4455E'
+  },
+  royal: {
+    '--paper': '#211708',
+    '--paper-card': 'rgba(26, 19, 9, 0.72)',
+    '--ink': '#F3EAD8',
+    '--ink-soft': '#C0B291',
+    '--gold': '#D9BC7A',
+    '--gold-deep': '#EAD9A0',
+    '--gold-line': 'rgba(217, 188, 122, 0.34)',
+    '--accent': '#D9BC7A'
+  },
+  garden: {
+    '--paper': '#FBF9F2',
+    '--paper-card': '#FFFFFF',
+    '--ink': '#33402F',
+    '--ink-soft': '#7A8570',
+    '--gold': '#8A9A5B',
+    '--gold-deep': '#A7B87A',
+    '--gold-line': 'rgba(138, 154, 91, 0.3)',
+    '--accent': '#6E8B3D'
+  },
+  beach: {
+    '--paper': '#FBFAF6',
+    '--paper-card': '#FFFFFF',
+    '--ink': '#26414E',
+    '--ink-soft': '#6E8794',
+    '--gold': '#2C6E8F',
+    '--gold-deep': '#4A8FB0',
+    '--gold-line': 'rgba(44, 110, 143, 0.28)',
+    '--accent': '#2C6E8F'
+  },
+  champagne: {
+    '--paper': '#FAF6EE',
+    '--paper-card': '#FFFFFF',
+    '--ink': '#5C5040',
+    '--ink-soft': '#94897A',
+    '--gold': '#B49B66',
+    '--gold-deep': '#C9B27E',
+    '--gold-line': 'rgba(180, 155, 102, 0.3)',
+    '--accent': '#B49B66'
+  },
+  boho: {
+    '--paper': '#FAF3EA',
+    '--paper-card': '#FFFFFF',
+    '--ink': '#4A3A2E',
+    '--ink-soft': '#96826E',
+    '--gold': '#B5714F',
+    '--gold-deep': '#C98A64',
+    '--gold-line': 'rgba(181, 113, 79, 0.28)',
+    '--accent': '#B5714F'
   }
 };
 
@@ -142,39 +202,70 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(16,12,7,0.78), rgba(16,12,7,0.62) 45%, rgba(16,12,7,0.84))'
   },
-  burgundy: {
-    local: '/bg/burgundy.jpg',
-    remote: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(30,6,10,0.76), rgba(30,6,10,0.58) 45%, rgba(30,6,10,0.8))'
-  },
-  rings: {
-    local: '/bg/rings.jpg',
-    remote: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(252,250,245,0.86), rgba(252,250,245,0.72) 45%, rgba(252,250,245,0.9))'
-  },
   glow: {
     local: '/bg/glow.jpg',
     remote: 'https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(46,28,10,0.68), rgba(46,28,10,0.5) 45%, rgba(46,28,10,0.74))'
   },
-  goldrose: {
-    local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1590931303249-fa88833766fc?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(8,14,26,0.8), rgba(8,14,26,0.62) 45%, rgba(8,14,26,0.84))'
+  burgundy: {
+    local: '/bg/burgundy.jpg',
+    remote: 'https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(46,28,10,0.68), rgba(46,28,10,0.5) 45%, rgba(46,28,10,0.74))'
   },
   lilac: {
     local: '/bg/lilac.jpg',
     remote: 'https://images.unsplash.com/photo-1589186118523-34c03029a4b3?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(250,248,250,0.85), rgba(250,248,250,0.76) 50%, rgba(250,248,250,0.88))'
   },
+  goldrose: {
+    local: '/bg/goldrose.jpg',
+    remote: 'https://images.unsplash.com/photo-1590931303249-fa88833766fc?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(8,14,26,0.8), rgba(8,14,26,0.62) 45%, rgba(8,14,26,0.84))'
+  },
+  rings: {
+    local: '/bg/rings.jpg',
+    remote: 'https://images.unsplash.com/photo-1628926379972-1e4de3f0e95a?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(252,250,245,0.82), rgba(252,250,245,0.68) 45%, rgba(252,250,245,0.86))'
+  },
   photobg: {
     local: '/bg/photobg.jpg',
     remote: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(245,241,232,0.86), rgba(245,241,232,0.72) 45%, rgba(245,241,232,0.9))'
+  },
+
+  teatro: {
+    local: '/bg/teatro.jpg',
+    remote: 'https://images.unsplash.com/photo-1764936394584-c4a66ac31e00?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(24, 5, 9, 0.74), rgba(24, 5, 9, 0.6) 45%, rgba(24, 5, 9, 0.8))'
+  },
+  royal: {
+    local: '/bg/royal.jpg',
+    remote: 'https://images.unsplash.com/photo-1646171734439-b9be0b2a4eba?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(24, 17, 6, 0.78), rgba(24, 17, 6, 0.62) 45%, rgba(24, 17, 6, 0.84))'
+  },
+  garden: {
+    local: '/bg/garden.jpg',
+    remote: 'https://images.unsplash.com/photo-1781438150201-50aae7557825?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(250, 249, 242, 0.72), rgba(250, 249, 242, 0.58) 45%, rgba(250, 249, 242, 0.78))'
+  },
+  beach: {
+    local: '/bg/beach.jpg',
+    remote: 'https://images.unsplash.com/photo-1518022525094-218670c9b745?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(251, 250, 246, 0.68), rgba(251, 250, 246, 0.54) 45%, rgba(251, 250, 246, 0.76))'
+  },
+  champagne: {
+    local: '/bg/champagne.jpg',
+    remote: 'https://images.unsplash.com/photo-1786521875230-406eca1e2b73?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(250, 246, 238, 0.82), rgba(250, 246, 238, 0.7) 45%, rgba(250, 246, 238, 0.86))'
+  },
+  boho: {
+    local: '/bg/boho.jpg',
+    remote: 'https://images.unsplash.com/photo-1649615644692-b26f39484243?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(250, 243, 234, 0.74), rgba(250, 243, 234, 0.6) 45%, rgba(250, 243, 234, 0.78))'
   }
 };
 
-const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'deco'];
+const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'deco', 'teatro', 'royal'];
 
 export function designWash(id: DesignId): string {
   return DARK_PAPER_DESIGNS.includes(id)
@@ -192,5 +283,11 @@ export const DESIGN_FONT: Record<DesignId, DesignDef['fontClass']> = {
   rings: 'cool',
   photobg: 'cool',
   emerald: 'cool',
-  deco: 'modern'
+  deco: 'modern',
+  teatro: 'cool',
+  royal: 'cool',
+  garden: 'flat',
+  beach: 'flat',
+  champagne: 'modern',
+  boho: 'flat'
 };

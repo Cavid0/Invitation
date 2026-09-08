@@ -9,7 +9,13 @@ export type DesignId =
   | 'rings'
   | 'photobg'
   | 'emerald'
-  | 'deco';
+  | 'deco'
+  | 'teatro'
+  | 'royal'
+  | 'garden'
+  | 'beach'
+  | 'champagne'
+  | 'boho';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -90,7 +96,17 @@ export function encodeData(data: WeddingData): string {
 export function decodeData(hash: string): WeddingData | null {
   try {
     if (!hash.startsWith('c=')) return null;
-    const obj = JSON.parse(b64DecodeUTF8(decodeURIComponent(hash.slice(2))));
+    const raw = decodeURIComponent(hash.slice(2));
+    try {
+      const decoded = b64urlDecodeUTF8(raw);
+      if (decoded.includes('|')) {
+        const compact = parsePipe(decoded.split('|'));
+        if (compact) return compact;
+      }
+    } catch {
+      // not compact format — fall through to legacy JSON
+    }
+    const obj = JSON.parse(b64DecodeUTF8(raw));
     if (!obj || typeof obj !== 'object') return null;
     const merged: WeddingData = { ...DEFAULT_DATA, ...obj };
     if ((merged.opening as string) === 'car') merged.opening = 'envelope';
@@ -102,7 +118,61 @@ export function decodeData(hash: string): WeddingData | null {
 }
 
 export function buildShareLink(origin: string, slug: string, data: WeddingData): string {
-  return `${origin}/p/${slug}#c=${encodeURIComponent(encodeData(data))}`;
+  return `${origin}/p/${slug}#c=${encodeCompact(data)}`;
+}
+
+// ---- compact pipe format: groom|bride|date|time|venue|lat|lng|place|music|opening|design|lang
+function b64urlEncodeUTF8(str: string): string {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function b64urlDecodeUTF8(str: string): string {
+  let s = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  const binary = atob(s);
+  const bytes = Uint8Array.from(binary, (ch) => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+export function encodeCompact(d: WeddingData): string {
+  const parts = [
+    d.groom,
+    d.bride,
+    d.dateISO,
+    d.time === DEFAULT_DATA.time ? '' : d.time,
+    d.venueName,
+    d.lat.toFixed(5),
+    d.lng.toFixed(5),
+    d.placeQuery,
+    d.musicUrl === DEFAULT_MUSIC ? '' : d.musicUrl.replace(/^https?:\/\//, ''),
+    d.opening === DEFAULT_DATA.opening ? '' : d.opening,
+    d.design === DEFAULT_DATA.design ? '' : d.design,
+    d.lang === DEFAULT_DATA.lang ? '' : d.lang
+  ];
+  return b64urlEncodeUTF8(parts.join('|'));
+}
+
+function parsePipe(p: string[]): WeddingData | null {
+  try {
+    if (p.length < 12) return null;
+    const lat = parseFloat(p[5]);
+    const lng = parseFloat(p[6]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    return {
+      groom: p[0], bride: p[1], dateISO: p[2],
+      time: p[3] || DEFAULT_DATA.time,
+      venueName: p[4], lat, lng, placeQuery: p[7],
+      musicUrl: p[8] ? (/^https?:/.test(p[8]) ? p[8] : `https://${p[8]}`) : DEFAULT_MUSIC,
+      opening: (OPENING_IDS as string[]).includes(p[9]) ? (p[9] as OpeningId) : DEFAULT_DATA.opening,
+      design: ((DESIGN_IDS as string[]).includes(p[10]) ? p[10] : DEFAULT_DATA.design) as DesignId,
+      lang: p[11] === 'en' ? 'en' : 'az'
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function formatEventDate(dateISO: string, time: string, lang: Lang): string {

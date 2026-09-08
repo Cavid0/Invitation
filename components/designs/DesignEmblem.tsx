@@ -68,6 +68,54 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
           </svg>
         </div>
       );
+    case 'teatro':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 120 100" fill="none">
+            <path d="M22 84 C30 58 34 34 32 14 L60 26 L88 14 C86 34 90 58 98 84" stroke="var(--gold)" strokeWidth="1.6" fill="none" />
+            <path d="M40 84 C46 64 48 44 47 28 L60 34 L73 28 C72 44 74 64 80 84" stroke="var(--gold)" strokeWidth="1" fill="none" opacity="0.6" />
+            <circle cx="60" cy="52" r="9" stroke="var(--gold)" strokeWidth="1.4" fill="none" />
+            <path d="M60 45 C58.4 43 55.4 43.6 55.4 46 C55.4 47.8 57.6 49.4 60 50.8 C62.4 49.4 64.6 47.8 64.6 46 C64.6 43.6 61.6 43 60 45 Z" fill="var(--accent)" />
+          </svg>
+        </div>
+      );
+    case 'royal':
+    case 'champagne':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="42" stroke="var(--gold)" strokeWidth="1.5" />
+            <circle cx="50" cy="50" r="35" stroke="var(--gold)" strokeWidth="0.7" opacity="0.55" />
+            <path d="M50 22 L54.5 40 L73 40 L58 51 L63.5 69 L50 58 L36.5 69 L42 51 L27 40 L45.5 40 Z" fill="var(--gold)" opacity="0.9" />
+          </svg>
+        </div>
+      );
+    case 'garden':
+    case 'boho':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 120 100" fill="none">
+            <path d="M60 88 C60 66 60 46 60 30" stroke="var(--gold)" strokeWidth="1.3" />
+            <path d="M60 66 C50 62 44 54 44 44 C54 46 60 54 60 66 Z" fill="var(--gold)" opacity="0.75" />
+            <path d="M60 66 C70 62 76 54 76 44 C66 46 60 54 60 66 Z" fill="var(--gold)" opacity="0.75" />
+            <path d="M60 46 C52 42 48 34 48 26 C56 28 60 36 60 46 Z" fill="var(--gold)" opacity="0.55" />
+            <path d="M60 46 C68 42 72 34 72 26 C64 28 60 36 60 46 Z" fill="var(--gold)" opacity="0.55" />
+            <circle cx="60" cy="26" r="5" stroke="var(--gold)" strokeWidth="1.3" fill="none" />
+            <path d="M30 88 H90" stroke="var(--gold)" strokeWidth="1" opacity="0.6" />
+          </svg>
+        </div>
+      );
+    case 'beach':
+      return (
+        <div className={`${cls} emblem-flat`} aria-hidden="true">
+          <svg viewBox="0 0 120 64" fill="none">
+            <circle cx="60" cy="30" r="14" stroke="var(--gold)" strokeWidth="1.4" />
+            <path d="M20 44 Q40 38 60 44 T100 44" stroke="var(--gold)" strokeWidth="1.2" fill="none" />
+            <path d="M28 52 Q44 47 60 52 T92 52" stroke="var(--gold)" strokeWidth="0.9" fill="none" opacity="0.6" />
+          </svg>
+          <span className="emblem-rule" />
+        </div>
+      );
     case 'modern':
       return (
         <div className={`${cls} emblem-flat`} aria-hidden="true">

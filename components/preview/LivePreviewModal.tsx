@@ -29,11 +29,12 @@ interface LivePreviewModalProps {
   lat?: number;
   lng?: number;
   venueName?: string;
+  live?: Partial<WeddingData>;
   onClose: () => void;
   onSelect: () => void;
 }
 
-export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, lat, lng, venueName, onClose, onSelect }: LivePreviewModalProps) {
+export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, lat, lng, venueName, live, onClose, onSelect }: LivePreviewModalProps) {
   const t = tr(lang);
   const [opening, setOpening] = useState<OpeningId>(initialOpening ?? 'envelope');
   const [phase, setPhase] = useState<'opening' | 'invite'>(withOpening && initialOpening ? 'opening' : 'invite');
@@ -56,6 +57,7 @@ export default function LivePreviewModal({ design, opening: initialOpening, lang
     ...DEMO_DATA_BASE,
     ...(typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : {}),
     ...(venueName ? { venueName } : {}),
+    ...(live || {}),
     opening,
     design,
     lang

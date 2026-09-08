@@ -15,7 +15,7 @@ export const T = {
     venue: 'Məkan adı',
     venuePh: 'Məs: Everest Hall',
     location: 'Xəritədə yer seç',
-    searchPh: 'Ünvan axtar...',
+    searchPh: 'Google Maps linkini yapışdır və ya ünvan yaz',
     mapHint: 'Xəritəyə toxunaraq dəqiq yeri seç',
     music: 'Musiqi linki (istəyə bağlı)',
     designTitle: 'Dəvətnamə dizaynı',
@@ -55,6 +55,7 @@ export const T = {
     designTitleLabel: 'Dizayn',
     openingTitleLabel: 'Açılış Animasiyası',
     designLocked: 'Kilidli',
+    previewShow: 'Canlı Nümunəyə Bax',
     opening_envelope: 'Zərf',
     opening_curtain: 'Pərdə',
     opening_gift: 'Hədiyyə',
@@ -68,7 +69,13 @@ export const T = {
     design_rings: 'Qızıl Üzüklər',
     design_photobg: 'Fon Foto',
     design_emerald: 'Zümrüd',
-    design_deco: 'Art Deco'
+    design_deco: 'Art Deco',
+    design_teatro: 'Teatr',
+    design_royal: 'Kral Sarayı',
+    design_garden: 'Gizli Bağ',
+    design_beach: 'Dəniz Kənarı',
+    design_champagne: 'Şampan',
+    design_boho: 'Boho'
   },
   en: {
     appTitle: 'Create Invitation',
@@ -84,7 +91,7 @@ export const T = {
     venue: 'Venue name',
     venuePh: 'e.g. Everest Hall',
     location: 'Pick location on map',
-    searchPh: 'Search address...',
+    searchPh: 'Paste a Google Maps link or type an address',
     mapHint: 'Tap the map to set the exact spot',
     music: 'Music URL (optional)',
     designTitle: 'Invitation design',
@@ -124,6 +131,7 @@ export const T = {
     designTitleLabel: 'Design',
     openingTitleLabel: 'Opening Animation',
     designLocked: 'Locked',
+    previewShow: 'Live Preview',
     opening_envelope: 'Envelope',
     opening_curtain: 'Curtain',
     opening_gift: 'Gift',
@@ -137,7 +145,13 @@ export const T = {
     design_rings: 'Gold Rings',
     design_photobg: 'Photo Backdrop',
     design_emerald: 'Emerald',
-    design_deco: 'Art Deco'
+    design_deco: 'Art Deco',
+    design_teatro: 'Theater',
+    design_royal: 'Royal Palace',
+    design_garden: 'Secret Garden',
+    design_beach: 'Seaside',
+    design_champagne: 'Champagne',
+    design_boho: 'Boho'
   }
 } as const;
 

@@ -214,6 +214,27 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
           <h1>{t.createTitle}</h1>
         </div>
 
+        <aside className="builder-preview-col" aria-label="preview">
+          <div className="locked-info-inline">
+            <span className="locked-name">{t[`design_${design}` as keyof typeof t] as string}</span>
+            <span className="locked-lock">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" strokeWidth="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+              {t.designLocked}
+            </span>
+          </div>
+          <DesignPreview
+            design={design}
+            live={{
+              groom: groom.trim(), bride: bride.trim(),
+              dateISO, time,
+              venueName: venueName.trim(),
+              lat, lng, placeQuery: placeQuery.trim(),
+              musicUrl: musicUrl.trim()
+            }}
+          />
+        </aside>
+        <div className="builder-form">
+
         <section className="bcard">
           <h2 className="bcard-title"><span className="n">1</span> {t.stepInfo}</h2>
           <div className="grid2">
@@ -264,21 +285,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
         </section>
 
         <section className="bcard">
-          <h2 className="bcard-title"><span className="n">2</span> {t.designTitle}</h2>
-          <div className="locked-design">
-            <DesignPreview design={design} />
-            <div className="locked-info">
-              <span className="locked-name">{t[`design_${design}` as keyof typeof t] as string}</span>
-              <span className="locked-lock">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" strokeWidth="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-                {t.designLocked}
-              </span>
-            </div>
-          </div>
-        </section>
-
-        <section className="bcard">
-          <h2 className="bcard-title"><span className="n">3</span> {t.openingTitleLabel}</h2>
+          <h2 className="bcard-title"><span className="n">2</span> {t.openingTitleLabel}</h2>
           <div className="opening-grid">
             {OPENING_IDS.map((id) => (
               <button
@@ -343,19 +350,28 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
         )}
       </div>
 
-      {testOpen && (
-        <LivePreviewModal
-          design={design}
-          opening={opening}
-          withOpening
-          lang={lang}
-          lat={lat}
-          lng={lng}
-          venueName={venueName.trim() || undefined}
-          onClose={() => setTestOpen(false)}
-          onSelect={() => setTestOpen(false)}
-        />
-      )}
+        {testOpen && (
+          <LivePreviewModal
+            design={design}
+            opening={opening}
+            withOpening
+            lang={lang}
+            lat={lat}
+            lng={lng}
+            live={{
+              groom: groom.trim(), bride: bride.trim(),
+              dateISO, time,
+              venueName: venueName.trim() || undefined,
+              musicUrl: musicUrl.trim()
+            }}
+            onClose={() => setTestOpen(false)}
+            onSelect={() => setTestOpen(false)}
+          />
+        )}
+        <button className="builder-eye" type="button" aria-label={t.previewShow} onClick={() => setTestOpen(true)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
+        </button>
+      </div>
     </div>
   );
 }

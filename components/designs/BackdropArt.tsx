@@ -14,7 +14,13 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   rings: { a: '#FCFAF5', b: '#F4EFE2', c: '#EAE2CC', leaf: '#C2A24E', bloom: '#C2A24E' },
   photobg: { a: '#F5F1E8', b: '#EBE5D7', c: '#E0D8C5', leaf: '#B9964F', bloom: '#B9964F' },
   emerald: { a: '#0E2A1E', b: '#123526', c: '#17422F', leaf: '#2C5A42', bloom: '#D9BC7A' },
-  deco: { a: '#14110C', b: '#1C1812', c: '#26200F', leaf: '#8A6D2C', bloom: '#C9A24B' }
+  deco: { a: '#14110C', b: '#1C1812', c: '#26200F', leaf: '#8A6D2C', bloom: '#C9A24B' },
+  teatro: { a: '#2A0E12', b: '#38121A', c: '#46161F', leaf: '#7E2233', bloom: '#D9BC7A' },
+  royal: { a: '#211708', b: '#2D200D', c: '#3A2A12', leaf: '#8A6D2C', bloom: '#D9BC7A' },
+  garden: { a: '#FBF9F2', b: '#F2F1E4', c: '#E7EAD4', leaf: '#8A9A5B', bloom: '#C77B96' },
+  beach: { a: '#FBFAF6', b: '#EEF4F6', c: '#DDEBEF', leaf: '#6FA3B8', bloom: '#E0B36A' },
+  champagne: { a: '#FAF6EE', b: '#F3EDE0', c: '#EAE1CF', leaf: '#C2B08A', bloom: '#B49B66' },
+  boho: { a: '#FAF3EA', b: '#F3E8D8', c: '#EADCC6', leaf: '#C09058', bloom: '#B5714F' }
 };
 
 function Rose({ bloom, dark }: { bloom: string; dark: string }) {
