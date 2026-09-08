@@ -20,13 +20,28 @@ export default function InvitePage() {
   const [data, setData] = useState<WeddingData | null>(null);
 
   useEffect(() => {
+    const slug = window.location.pathname.split('/').pop() || '';
     const raw = window.location.hash.replace(/^#/, '');
-    const parsed = decodeData(raw);
-    if (!parsed || (!parsed.groom && !parsed.bride)) {
-      window.location.replace('/');
+    const fromHash = decodeData(raw);
+    if (fromHash && (fromHash.groom || fromHash.bride)) {
+      setData(fromHash);
       return;
     }
-    setData(parsed);
+    let cancelled = false;
+    fetch(`/api/invite?slug=${encodeURIComponent(slug)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (cancelled) return;
+        const d = j?.data as WeddingData | undefined;
+        if (d && (d.groom || d.bride)) setData(d);
+        else window.location.replace('/');
+      })
+      .catch(() => {
+        if (!cancelled) window.location.replace('/');
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   if (!data) return <Loader />;

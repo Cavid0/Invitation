@@ -47,6 +47,7 @@ function BuilderPage() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [error, setError] = useState('');
   const [created, setCreated] = useState('');
+  const [creating, setCreating] = useState(false);
   const [copied, setCopied] = useState(false);
   const [testOpen, setTestOpen] = useState(false);
 
@@ -191,13 +192,29 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     opening, design, lang
   };
 
-  function create() {
+  async function create() {
     if (!groom.trim() || !bride.trim()) return setError(t.errNames);
     if (!dateISO) return setError(t.errDate);
     if (!venueName.trim()) return setError(t.errVenue);
     if (!finalSlug) return setError(t.errSlug);
+    if (creating) return;
     setError('');
-    setCreated(buildShareLink(window.location.origin, finalSlug, data));
+    setCreating(true);
+    let link = '';
+    try {
+      const res = await fetch('/api/invite', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: finalSlug, data })
+      });
+      const j = await res.json();
+      if (j?.ok && j.slug) link = `${window.location.origin}/p/${j.slug}`;
+    } catch {
+      // fall through to hash link
+    }
+    if (!link) link = buildShareLink(window.location.origin, finalSlug, data);
+    setCreated(link);
+    setCreating(false);
     setTimeout(() => document.getElementById('result-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
   }
 
@@ -339,7 +356,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
             <p className="hint">{t.linkHint}</p>
           </div>
           {!created && (
-            <button className="btn-gold" type="button" onClick={create}>{t.create}</button>
+            <button className="btn-gold" type="button" onClick={create} disabled={creating}>{creating ? '…' : t.create}</button>
           )}
           {error && <p className="err">{error}</p>}
         </section>

@@ -153,12 +153,14 @@ export function encodeCompact(d: WeddingData): string {
     d.design === DEFAULT_DATA.design ? '' : d.design,
     d.lang === DEFAULT_DATA.lang ? '' : d.lang
   ];
-  return b64urlEncodeUTF8(parts.join('|'));
+  const joined = parts.join('|').replace(/\|*$/, '');
+  return b64urlEncodeUTF8(joined);
 }
 
 function parsePipe(p: string[]): WeddingData | null {
   try {
-    if (p.length < 12) return null;
+    if (p.length < 8) return null;
+    while (p.length < 12) p.push('');
     const lat = parseFloat(p[5]);
     const lng = parseFloat(p[6]);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
