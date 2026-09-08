@@ -92,13 +92,17 @@ function BuilderPage() {
       .then((r) => r.json())
       .then((j) => {
         const name = j?.display_name?.split(',').slice(0, 2).join(', ') || `${la.toFixed(5)}, ${ln.toFixed(5)}`;
+        lastSearched.current = name;
         setPlaceQuery(name);
       })
       .catch(() => setPlaceQuery(`${la.toFixed(5)}, ${ln.toFixed(5)}`));
   }
 
+  const lastSearched = useRef('');
+
   function searchAddress(q: string) {
-    if (!q.trim()) return;
+    if (!q.trim() || q === lastSearched.current) return;
+    lastSearched.current = q;
     const pasted = parseGoogleMapsUrl(q);
     if (pasted) {
       const { lat: pla, lng: pln } = pasted;
@@ -108,7 +112,11 @@ function BuilderPage() {
       fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&accept-language=az&lat=${pla}&lon=${pln}`)
         .then((r) => r.json())
         .then((j) => {
-          if (j && j.display_name) setPlaceQuery(j.display_name.split(',').slice(0, 3).join(', '));
+          if (j && j.display_name) {
+            const name = j.display_name.split(',').slice(0, 3).join(', ');
+            lastSearched.current = name;
+            setPlaceQuery(name);
+          }
         })
         .catch(() => {});
       return;
@@ -118,13 +126,21 @@ function BuilderPage() {
       .then((arr) => {
         if (arr && arr[0]) {
           const la = parseFloat(arr[0].lat), ln = parseFloat(arr[0].lon);
-          setLat(la); setLng(ln); setPlaceQuery(arr[0].display_name.split(',').slice(0, 3).join(', '));
+          const name = arr[0].display_name.split(',').slice(0, 3).join(', ');
+          lastSearched.current = name;
+          setLat(la); setLng(ln); setPlaceQuery(name);
           markerRef.current?.setLatLng([la, ln]);
           mapRef.current?.setView([la, ln], 15);
         }
       })
       .catch(() => {});
   }
+
+  useEffect(() => {
+    const id = setTimeout(() => searchAddress(placeQuery), 600);
+    return () => clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [placeQuery]);
 
   const autoSlug = useMemo(
     () => slugify([groom, bride].filter(Boolean).join('-') || 'devetname'),
@@ -272,6 +288,10 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               placeholder={t.searchPh}
               value={placeQuery}
               onChange={(e) => setPlaceQuery(e.target.value)}
+              onPaste={(e) => {
+                const text = e.clipboardData.getData('text');
+                if (text.trim()) setTimeout(() => searchAddress(text.trim()), 0);
+              }}
               onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchAddress(placeQuery); } }}
               onBlur={() => { if (placeQuery.trim()) searchAddress(placeQuery); }}
             />
