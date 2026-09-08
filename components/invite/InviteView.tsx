@@ -1,15 +1,15 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import type { WeddingData } from '@/lib/config';
 import { formatEventDate } from '@/lib/config';
-import { DESIGN_TOKENS, DESIGN_FONT, DESIGN_FRAME } from '@/lib/designs';
+import { DESIGN_TOKENS, DESIGN_FONT } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
 import BackdropArt from '@/components/designs/BackdropArt';
+import DesignEmblem from '@/components/designs/DesignEmblem';
 import Hearts from './Hearts';
 import Countdown from './Countdown';
 import MusicToggle from './MusicToggle';
-import PhotoFrame from './PhotoFrame';
 
 interface InviteViewProps {
   data: WeddingData;
@@ -67,12 +67,13 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
     '--accent-leaf': leafTone
   } as React.CSSProperties;
 
+  const initials = `${(data.groom.trim()[0] || 'B').toUpperCase()}&${(data.bride.trim()[0] || 'G').toUpperCase()}`;
+
   return (
     <div
       ref={rootRef}
       className={`invite ${preview ? 'is-preview' : ''}`}
       data-design={data.design}
-      data-frame={DESIGN_FRAME[data.design]}
       style={vars}
     >
       {!preview && <Hearts color="var(--gold)" />}
@@ -80,7 +81,7 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
 
       <main className="invite-main">
         <header className="inv-header reveal in">
-          <p className="inv-eyebrow">{data.lang === 'az' ? 'Toyunuz mübarək' : 'Wedding Invitation'}</p>
+          <p className="inv-eyebrow">{t.guestsEyebrow}</p>
           <h1 className={`inv-names ${DESIGN_FONT[data.design]}`}>{names}</h1>
           <p className="inv-subtitle">{t.transSubtitle}</p>
           <div className="ornament" aria-hidden="true">
@@ -88,7 +89,9 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
           </div>
         </header>
 
-        <PhotoFrame photoUrl={data.photoUrl} design={data.design} names={names} />
+        <section className="emblem-section reveal">
+          <DesignEmblem design={data.design} initials={initials} />
+        </section>
 
         <Countdown dateISO={data.dateISO} time={data.time} lang={data.lang} />
 

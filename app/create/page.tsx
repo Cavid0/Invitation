@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import 'leaflet/dist/leaflet.css';
 import DesignPreview from '@/components/preview/DesignPreview';
 import {
-  DEFAULT_MUSIC, DEFAULT_PHOTO,
+  DEFAULT_MUSIC,
   OPENING_IDS, DESIGN_IDS,
   WeddingData, OpeningId, DesignId,
   slugify, buildShareLink
@@ -83,7 +83,6 @@ function BuilderPage() {
   const [lat, setLat] = useState(40.409264);
   const [lng, setLng] = useState(49.867092);
   const [placeQuery, setPlaceQuery] = useState('');
-  const [photoUrl, setPhotoUrl] = useState('');
   const [musicUrl, setMusicUrl] = useState('');
   const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
   const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
@@ -166,7 +165,7 @@ function BuilderPage() {
     dateISO, time,
     venueName: venueName.trim(),
     lat, lng, placeQuery: placeQuery.trim(),
-    photoUrl: photoUrl.trim(), musicUrl: musicUrl.trim(),
+    musicUrl: musicUrl.trim(),
     opening, design, lang
   };
 
@@ -214,11 +213,11 @@ function BuilderPage() {
           <div className="grid2">
             <div className="field">
               <label htmlFor="groom">{t.groom}</label>
-              <input id="groom" type="text" value={groom} onChange={(e) => setGroom(e.target.value)} placeholder="İlkin" />
+              <input id="groom" type="text" value={groom} onChange={(e) => setGroom(e.target.value)} placeholder={t.groomPh} />
             </div>
             <div className="field">
               <label htmlFor="bride">{t.bride}</label>
-              <input id="bride" type="text" value={bride} onChange={(e) => setBride(e.target.value)} placeholder="Anaxanım" />
+              <input id="bride" type="text" value={bride} onChange={(e) => setBride(e.target.value)} placeholder={t.bridePh} />
             </div>
           </div>
           <div className="grid2">
@@ -252,10 +251,6 @@ function BuilderPage() {
             <p className="hint">{t.mapHint}</p>
           </div>
 
-          <div className="field">
-            <label htmlFor="ph">{t.photo}</label>
-            <input id="ph" type="url" value={photoUrl} onChange={(e) => setPhotoUrl(e.target.value)} placeholder={t.photoPh} />
-          </div>
           <div className="field">
             <label htmlFor="mu">{t.music}</label>
             <input id="mu" type="url" value={musicUrl} onChange={(e) => setMusicUrl(e.target.value)} placeholder={DEFAULT_MUSIC} />
@@ -298,7 +293,7 @@ function BuilderPage() {
               <input
                 id="sl" type="text" value={slugTouched ? slug : autoSlug}
                 onChange={(e) => { setSlugTouched(true); setSlug(e.target.value); }}
-                placeholder="ilkin-anaxanim"
+                placeholder="bey-gelin"
               />
             </div>
             <p className="hint">{t.linkHint}</p>

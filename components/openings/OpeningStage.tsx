@@ -37,10 +37,12 @@ export default function OpeningStage({ data, onDone }: { data: WeddingData; onDo
     setTimeout(onDone, 600);
   };
 
+  const monogram = `${(data.groom.trim()[0] || 'B').toUpperCase()}&${(data.bride.trim()[0] || 'G').toUpperCase()}`;
+
   const scene = useMemo(() => {
     switch (data.opening) {
       case 'envelope':
-        return <OpeningEnvelope spark={spark} onDone={finish} />;
+        return <OpeningEnvelope monogram={monogram} spark={spark} onDone={finish} />;
       case 'curtain':
         return <OpeningCurtain spark={spark} onDone={finish} />;
       case 'gift':
@@ -51,7 +53,8 @@ export default function OpeningStage({ data, onDone }: { data: WeddingData; onDo
         return null;
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.opening]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data.opening, monogram]);
 
   return (
     <div ref={stageRef} className={`stage ${leaving ? 'leaving' : ''}`}>

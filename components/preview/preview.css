@@ -94,24 +94,32 @@
   font-size: 1.05rem;
   color: var(--ink);
 }
-.mini-frame {
-  width: 84px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  padding: 3px;
-  background: linear-gradient(150deg, var(--gold), var(--gold-deep));
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+.emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.mini-frame-arch, .mini-frame-minimal { border-radius: 74px 74px 8px 8px; aspect-ratio: 4 / 5; }
-.mini-frame-lines, .mini-frame-deco { border-radius: 6px; }
-.mini-frame-rings { border-radius: 50%; }
-.mini-photo {
+.emblem svg {
   display: block;
   width: 100%;
-  height: 100%;
-  border-radius: inherit;
-  background-size: cover;
-  background-position: center;
+  height: auto;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+}
+.emblem-sm { width: 74px; }
+.emblem-md { width: clamp(150px, 44vw, 190px); }
+.emblem-flat { flex-direction: column; gap: 10px; }
+.emblem-mono {
+  font-family: var(--font-modern);
+  font-size: 1.5rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-deep);
+  font-weight: 500;
+}
+.emblem-md.emblem-flat .emblem-mono { font-size: 2.3rem; }
+.emblem-rule {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
 }
 .mini-date { font-size: 0.58rem; font-weight: 600; color: var(--ink); }
 .mini-venue { font-size: 0.55rem; color: var(--ink-soft); }

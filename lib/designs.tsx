@@ -15,7 +15,6 @@ export interface DesignDef {
   badgeEN: string;
   tokens: Vars;
   fontClass: 'cool' | 'flat' | 'modern';
-  frame: 'wreath' | 'arch' | 'lines' | 'laurel' | 'deco' | 'rings' | 'minimal';
   Backdrop: ComponentType<DesignArtProps>;
 }
 
@@ -173,19 +172,6 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: 'https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(24,18,14,0.7), rgba(24,18,14,0.52) 45%, rgba(24,18,14,0.78))'
   }
-};
-
-export const DESIGN_FRAME: Record<DesignId, DesignDef['frame']> = {
-  modern: 'arch',
-  glow: 'wreath',
-  gold: 'lines',
-  burgundy: 'laurel',
-  lilac: 'wreath',
-  goldrose: 'wreath',
-  rings: 'rings',
-  photobg: 'minimal',
-  emerald: 'laurel',
-  deco: 'deco'
 };
 
 export const DESIGN_FONT: Record<DesignId, DesignDef['fontClass']> = {

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import type { DesignId, OpeningId, WeddingData } from '@/lib/config';
-import { DEFAULT_MUSIC, DEFAULT_PHOTO } from '@/lib/config';
+import { DEFAULT_MUSIC } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 import OpeningStage from '@/components/openings/OpeningStage';
 import InviteView from '@/components/invite/InviteView';
@@ -10,15 +10,14 @@ import PhoneFrame from '@/components/shared/PhoneFrame';
 import './preview-modal.css';
 
 export const DEMO_DATA_BASE = {
-  groom: 'İlkin',
-  bride: 'Anaxanım',
+  groom: 'Bəy',
+  bride: 'Gəlin',
   dateISO: '2026-10-11',
   time: '18:00',
   venueName: 'Everest Hall',
   lat: 40.409264,
   lng: 49.867092,
   placeQuery: 'Bakı',
-  photoUrl: DEFAULT_PHOTO,
   musicUrl: DEFAULT_MUSIC
 };
 

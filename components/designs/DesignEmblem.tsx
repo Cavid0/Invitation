@@ -1,0 +1,89 @@
+'use client';
+
+import type { DesignId } from '@/lib/config';
+
+export default function DesignEmblem({ design, initials, size = 'md' }: { design: DesignId; initials?: string; size?: 'sm' | 'md' }) {
+  const cls = `emblem emblem-${size} emblem-for-${design}`;
+  const mono = (initials || 'B&G').toUpperCase();
+
+  switch (design) {
+    case 'rings':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 120 78" fill="none">
+            <circle cx="46" cy="42" r="26" stroke="var(--gold)" strokeWidth="3" />
+            <circle cx="74" cy="42" r="26" stroke="var(--gold)" strokeWidth="3" opacity="0.9" />
+            <path d="M60 10 C57.4 6.8 52.4 7.6 52.4 11.2 C52.4 14 56 16.6 60 19 C64 16.6 67.6 14 67.6 11.2 C67.6 7.6 62.6 6.8 60 10 Z" fill="var(--gold)" />
+            <circle cx="46" cy="42" r="29" stroke="var(--gold)" strokeWidth="0.8" opacity="0.45" />
+            <circle cx="74" cy="42" r="29" stroke="var(--gold)" strokeWidth="0.8" opacity="0.45" />
+          </svg>
+        </div>
+      );
+    case 'gold':
+    case 'deco':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" stroke="var(--gold)" strokeWidth="1.6" />
+            <circle cx="50" cy="50" r="39" stroke="var(--gold)" strokeWidth="0.7" opacity="0.55" />
+            {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+              const r1 = 39, r2 = 46, rad = (a * Math.PI) / 180;
+              return <line key={a} x1={50 + Math.cos(rad) * r1} y1={50 + Math.sin(rad) * r1} x2={50 + Math.cos(rad) * r2} y2={50 + Math.sin(rad) * r2} stroke="var(--gold)" strokeWidth="1.6" />;
+            })}
+            <text x="50" y="58.5" textAnchor="middle" fontSize="24" fontFamily="Georgia, 'Times New Roman', serif" fill="var(--gold-deep)" letterSpacing="1">{mono}</text>
+          </svg>
+        </div>
+      );
+    case 'lilac':
+    case 'goldrose':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 110 100" fill="none">
+            {[0, 60, 120, 180, 240, 300].map((a) => (
+              <ellipse key={a} cx="55" cy="38" rx="11" ry="17" transform={`rotate(${a} 55 55)`} stroke="var(--gold)" strokeWidth="1.3" fill="none" opacity="0.85" />
+            ))}
+            <circle cx="55" cy="55" r="6.5" fill="var(--gold)" />
+            <path d="M55 66 C55 78 50 84 42 90 M55 66 C55 78 60 84 68 90" stroke="var(--gold)" strokeWidth="1" opacity="0.7" />
+            <path d="M14 50 C22 42 34 40 44 44 M96 50 C88 42 76 40 66 44" stroke="var(--gold)" strokeWidth="1" opacity="0.55" />
+          </svg>
+        </div>
+      );
+    case 'emerald':
+    case 'burgundy':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 120 100" fill="none">
+            <g stroke="var(--gold)" strokeWidth="1.3" fill="none">
+              <path d="M60 88 C60 62 48 42 26 30" />
+              <path d="M60 88 C60 62 72 42 94 30" />
+            </g>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <g key={i}>
+                <ellipse cx={38 - i * 5.5} cy={44 - i * 12} rx="4" ry="9" transform={`rotate(${-38 - i * 6} ${38 - i * 5.5} ${44 - i * 12})`} fill="var(--gold)" opacity="0.8" />
+                <ellipse cx={82 + i * 5.5} cy={44 - i * 12} rx="4" ry="9" transform={`rotate(${38 + i * 6} ${82 + i * 5.5} ${44 - i * 12})`} fill="var(--gold)" opacity="0.8" />
+              </g>
+            ))}
+            <circle cx="60" cy="34" r="3" fill="var(--gold)" />
+            <path d="M52 30 Q60 24 68 30" stroke="var(--gold)" strokeWidth="1" fill="none" />
+          </svg>
+        </div>
+      );
+    case 'modern':
+      return (
+        <div className={`${cls} emblem-flat`} aria-hidden="true">
+          <span className="emblem-mono">{mono}</span>
+          <span className="emblem-rule" />
+        </div>
+      );
+    default:
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg viewBox="0 0 110 100" fill="none">
+            <path d="M55 82 C36 68 22 55 22 38 C22 26 31 20 40 20 C46 20 51.5 23.4 55 28.6 C58.5 23.4 64 20 70 20 C79 20 88 26 88 38 C88 55 74 68 55 82 Z" stroke="var(--gold)" strokeWidth="1.6" fill="none" />
+            <text x="55" y="52" textAnchor="middle" fontSize="17" fontFamily="Georgia, serif" fill="var(--gold-deep)">{mono}</text>
+            <circle cx="55" cy="90" r="2" fill="var(--gold)" />
+          </svg>
+        </div>
+      );
+  }
+}

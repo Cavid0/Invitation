@@ -4,7 +4,7 @@ import type { ParticleSystem } from './particles';
 
 const ENVELOPE_DURATION = 3400;
 
-export default function OpeningEnvelope({ spark, onDone }: { spark: React.MutableRefObject<ParticleSystem | null>; onDone: () => void }) {
+export default function OpeningEnvelope({ monogram, spark, onDone }: { monogram?: string; spark: React.MutableRefObject<ParticleSystem | null>; onDone: () => void }) {
   const open = () => {
     const scene = document.querySelector('.scene-env');
     const seal = scene?.querySelector('.env-seal') as HTMLElement;
@@ -45,7 +45,7 @@ export default function OpeningEnvelope({ spark, onDone }: { spark: React.Mutabl
           <div className="env-seal pulse">
             <svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M20 33 C11 26 4.5 21 4.5 13.5 4.5 8.6 8.2 6 11.9 6 c3.4 0 6.2 1.9 8.1 4.6 C21.9 7.9 24.7 6 28.1 6 31.8 6 35.5 8.6 35.5 13.5 35.5 21 29 26 20 33 Z" fill="#C9A24B" />
-              <text x="20" y="24.5" textAnchor="middle" fontSize="9" fontFamily="Georgia, serif" fill="#F6ECD4">İ&amp;A</text>
+              <text x="20" y="24.5" textAnchor="middle" fontSize="9" fontFamily="Georgia, serif" fill="#F6ECD4">{(monogram || 'B&amp;G').replace('&amp;', '&')}</text>
             </svg>
             <i className="seal-half l" />
             <i className="seal-half r" />

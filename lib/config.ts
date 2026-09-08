@@ -21,7 +21,6 @@ export interface WeddingData {
   lat: number;
   lng: number;
   placeQuery: string;
-  photoUrl: string;
   musicUrl: string;
   opening: OpeningId;
   design: DesignId;
@@ -43,7 +42,6 @@ export const DEFAULT_DATA: WeddingData = {
   lat: 40.409264,
   lng: 49.867092,
   placeQuery: '',
-  photoUrl: '',
   musicUrl: '',
   opening: 'envelope',
   design: 'modern',
@@ -52,9 +50,6 @@ export const DEFAULT_DATA: WeddingData = {
 
 export const DEFAULT_MUSIC =
   'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3';
-
-export const DEFAULT_PHOTO =
-  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80';
 
 export function slugify(input: string): string {
   const map: Record<string, string> = {

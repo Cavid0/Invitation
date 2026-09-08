@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { DesignId } from '@/lib/config';
-import { DESIGN_TOKENS, DESIGN_FRAME, DESIGN_FONT } from '@/lib/designs';
+import { DESIGN_TOKENS, DESIGN_FONT } from '@/lib/designs';
 import PhoneFrame from '@/components/shared/PhoneFrame';
 import BackdropArt from '@/components/designs/BackdropArt';
+import DesignEmblem from '@/components/designs/DesignEmblem';
 import './preview.css';
-
-const DEMO_PHOTO =
-  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80';
 
 export default function DesignPreview({ design }: { design: DesignId }) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -35,13 +33,11 @@ export default function DesignPreview({ design }: { design: DesignId }) {
         >
           <BackdropArt design={design} />
           <div className="mini-body">
-            <p className="mini-eyebrow">{DESIGN_FONT[design] === 'modern' ? 'Wedding' : 'Toyunuz mübarək'}</p>
-            <p className={`mini-names ${DESIGN_FONT[design]}`}>İlkin & Anaxanım</p>
-            <div className={`mini-frame mini-frame-${DESIGN_FRAME[design]}`}>
-              <span className="mini-photo" style={{ backgroundImage: `url(${DEMO_PHOTO})` }} />
-            </div>
+            <p className="mini-eyebrow">Hörmətli Qonaqlar</p>
+            <p className={`mini-names ${DESIGN_FONT[design]}`}>Bəy & Gəlin</p>
+            <DesignEmblem design={design} size="sm" />
             <p className="mini-date">11 Oktyabr 2026 · 18:00</p>
-            <p className="mini-venue">Everest Hall</p>
+            <p className="mini-venue">Toy Zalı</p>
           </div>
         </div>
       </PhoneFrame>
