@@ -9,15 +9,13 @@ import OpeningEnvelope from './OpeningEnvelope';
 import OpeningCurtain from './OpeningCurtain';
 import OpeningGift from './OpeningGift';
 import OpeningDoor from './OpeningDoor';
-import OpeningCar from './car/OpeningCar';
-import GoldenTransition from './GoldenTransition';
 import './openings.css';
 
 export default function OpeningStage({ data, onDone }: { data: WeddingData; onDone: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const fxRef = useRef<HTMLCanvasElement>(null);
   const spark = useRef<ParticleSystem | null>(null);
-  const [phase, setPhase] = useState<'scene' | 'trans'>('scene');
+  const [leaving, setLeaving] = useState(false);
   const t = useMemo(() => tr(data.lang), [data.lang]);
 
   useEffect(() => {
@@ -33,20 +31,22 @@ export default function OpeningStage({ data, onDone }: { data: WeddingData; onDo
     return () => document.body.classList.remove('locked');
   }, []);
 
-  const toTransition = () => setPhase('trans');
+  const finish = () => {
+    if (leaving) return;
+    setLeaving(true);
+    setTimeout(onDone, 600);
+  };
 
   const scene = useMemo(() => {
     switch (data.opening) {
       case 'envelope':
-        return <OpeningEnvelope spark={spark} onDone={toTransition} />;
-      case 'car':
-        return <OpeningCar onArrive={toTransition} />;
+        return <OpeningEnvelope spark={spark} onDone={finish} />;
       case 'curtain':
-        return <OpeningCurtain spark={spark} onDone={toTransition} />;
+        return <OpeningCurtain spark={spark} onDone={finish} />;
       case 'gift':
-        return <OpeningGift spark={spark} onDone={toTransition} />;
+        return <OpeningGift spark={spark} onDone={finish} />;
       case 'door':
-        return <OpeningDoor spark={spark} onDone={toTransition} />;
+        return <OpeningDoor spark={spark} onDone={finish} />;
       default:
         return null;
     }
@@ -54,12 +54,9 @@ export default function OpeningStage({ data, onDone }: { data: WeddingData; onDo
   }, [data.opening]);
 
   return (
-    <div ref={stageRef} className="stage">
+    <div ref={stageRef} className={`stage ${leaving ? 'leaving' : ''}`}>
       {scene}
-      {phase === 'trans' && <GoldenTransition data={data} onGo={onDone} />}
-      {phase === 'scene' && (
-        <div className="hint-pill">{data.opening === 'car' ? t.openHintScroll : t.openHintTap}</div>
-      )}
+      {!leaving && <div className="hint-pill">{t.openHintTap}</div>}
       <canvas ref={fxRef} className="fx" />
     </div>
   );

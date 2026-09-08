@@ -27,7 +27,6 @@ async function getPinIcon() {
 
 const OPENING_META: Record<OpeningId, { icon: React.ReactNode }> = {
   envelope: { icon: <EnvelopeIcon /> },
-  car: { icon: <CarIcon /> },
   curtain: { icon: <CurtainIcon /> },
   gift: { icon: <GiftIcon /> },
   door: { icon: <DoorIcon /> }
@@ -39,16 +38,6 @@ function EnvelopeIcon() {
       <rect x="4" y="9" width="32" height="22" rx="3" />
       <path d="M4 12 L20 24 L36 12" />
       <circle cx="20" cy="31.5" r="4.5" fill="#6B1A28" stroke="none" />
-    </svg>
-  );
-}
-function CarIcon() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="#96762E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 25 L8 18 Q9 15 13 15 L27 15 Q31 15 33 18 L35 25 Z" />
-      <circle cx="12" cy="27" r="3" />
-      <circle cx="28" cy="27" r="3" />
-      <path d="M2 31 H38" strokeDasharray="2 3" />
     </svg>
   );
 }
@@ -96,7 +85,7 @@ function BuilderPage() {
   const [placeQuery, setPlaceQuery] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [musicUrl, setMusicUrl] = useState('');
-  const [opening, setOpening] = useState<OpeningId>('envelope');
+  const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
   const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
   const [slug, setSlug] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
@@ -275,27 +264,28 @@ function BuilderPage() {
 
         <section className="bcard">
           <h2 className="bcard-title"><span className="n">2</span> {t.designTitle}</h2>
-          <p className="bcard-sub">{t.designHint}</p>
-          <div className="design-scroll">
-            {DESIGN_IDS.map((id) => (
-              <button key={id} type="button" className={`design-card ${design === id ? 'on' : ''}`} onClick={() => setDesign(id)}>
-                <DesignPreview design={id} />
-                <span className="design-card-name">{t[`design_${id}` as keyof typeof t] as string}</span>
-              </button>
-            ))}
+          <div className="locked-design">
+            <DesignPreview design={design} />
+            <div className="locked-info">
+              <span className="locked-name">{t[`design_${design}` as keyof typeof t] as string}</span>
+              <span className="locked-lock">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" strokeWidth="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                {t.designLocked}
+              </span>
+            </div>
           </div>
         </section>
 
         <section className="bcard">
-          <h2 className="bcard-title"><span className="n">3</span> {t.openingTitle}</h2>
-          <p className="bcard-sub">{t.openingHint}</p>
-          <div className="chip-row">
-            {OPENING_IDS.map((id) => (
-              <button key={id} type="button" className={`chip ${opening === id ? 'on' : ''}`} onClick={() => setOpening(id)}>
-                <span className="open-ico">{OPENING_META[id].icon}</span>
-                {t[`opening_${id}` as keyof typeof t] as string}
-              </button>
-            ))}
+          <h2 className="bcard-title"><span className="n">3</span> {t.openingTitleLabel}</h2>
+          <div className="opening-row">
+            <span className="opening-name">
+              <span className="open-ico">{OPENING_META[opening].icon}</span>
+              {t[`opening_${opening}` as keyof typeof t] as string}
+            </span>
+            <button className="tcard-btn ghost opening-change" type="button" onClick={() => router.push(`/openings?design=${design}`)}>
+              {t.openingChange}
+            </button>
           </div>
         </section>
 

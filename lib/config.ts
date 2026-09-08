@@ -1,4 +1,4 @@
-export type OpeningId = 'envelope' | 'car' | 'curtain' | 'gift' | 'door';
+export type OpeningId = 'envelope' | 'curtain' | 'gift' | 'door';
 export type DesignId =
   | 'modern'
   | 'glow'
@@ -28,7 +28,7 @@ export interface WeddingData {
   lang: Lang;
 }
 
-export const OPENING_IDS: OpeningId[] = ['envelope', 'car', 'curtain', 'gift', 'door'];
+export const OPENING_IDS: OpeningId[] = ['envelope', 'curtain', 'gift', 'door'];
 export const DESIGN_IDS: DesignId[] = [
   'modern', 'glow', 'gold', 'burgundy', 'lilac',
   'goldrose', 'rings', 'photobg', 'emerald', 'deco'
@@ -97,7 +97,10 @@ export function decodeData(hash: string): WeddingData | null {
     if (!hash.startsWith('c=')) return null;
     const obj = JSON.parse(b64DecodeUTF8(decodeURIComponent(hash.slice(2))));
     if (!obj || typeof obj !== 'object') return null;
-    return { ...DEFAULT_DATA, ...obj };
+    const merged: WeddingData = { ...DEFAULT_DATA, ...obj };
+    if ((merged.opening as string) === 'car') merged.opening = 'envelope';
+    if (!OPENING_IDS.includes(merged.opening)) merged.opening = DEFAULT_DATA.opening;
+    return merged;
   } catch {
     return null;
   }

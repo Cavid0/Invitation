@@ -24,14 +24,15 @@ export const DEMO_DATA_BASE = {
 
 interface LivePreviewModalProps {
   design: DesignId;
+  opening?: OpeningId;
   lang: 'az' | 'en';
   onClose: () => void;
   onSelect: () => void;
 }
 
-export default function LivePreviewModal({ design, lang, onClose, onSelect }: LivePreviewModalProps) {
+export default function LivePreviewModal({ design, opening: initialOpening, lang, onClose, onSelect }: LivePreviewModalProps) {
   const t = tr(lang);
-  const [opening, setOpening] = useState<OpeningId>('envelope');
+  const [opening, setOpening] = useState<OpeningId>(initialOpening ?? 'envelope');
   const [phase, setPhase] = useState<'opening' | 'invite'>('opening');
 
   useEffect(() => {
@@ -70,7 +71,7 @@ export default function LivePreviewModal({ design, lang, onClose, onSelect }: Li
       <div className="lpm-actions">
         {phase === 'invite' && (
           <div className="lpm-replay-row">
-            {(['envelope', 'car', 'curtain', 'gift', 'door'] as OpeningId[]).map((id) => (
+            {(['envelope', 'curtain', 'gift', 'door'] as OpeningId[]).map((id) => (
               <button
                 key={id}
                 type="button"

@@ -1,4 +1,8 @@
+'use client';
+
+import { useState } from 'react';
 import type { DesignId } from '@/lib/config';
+import { DESIGN_BG } from '@/lib/designs';
 
 const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bloom: string }> = {
   modern: { a: '#FBFAF7', b: '#F1EEE6', c: '#E7E2D4', leaf: '#B9B39F', bloom: '#A98B4F' },
@@ -53,7 +57,7 @@ function RingsPattern({ tone }: { tone: string }) {
   );
 }
 
-export default function BackdropArt({ design }: { design: DesignId }) {
+function SvgArt({ design }: { design: DesignId }) {
   const t = TONE[design];
 
   if (design === 'modern') {
@@ -170,5 +174,24 @@ export default function BackdropArt({ design }: { design: DesignId }) {
         <circle cx="320" cy="540" r="60" fill={t.b} opacity="0.6" />
       </g>
     </svg>
+  );
+}
+
+export default function BackdropArt({ design }: { design: DesignId }) {
+  const bg = DESIGN_BG[design];
+  const [stage, setStage] = useState<'local' | 'remote' | 'svg'>(bg.local ? 'local' : 'remote');
+
+  if (stage === 'svg') return <SvgArt design={design} />;
+
+  return (
+    <div className="design-bg design-bg-photo">
+      <img
+        src={stage === 'local' ? bg.local : bg.remote}
+        alt=""
+        draggable={false}
+        onError={() => setStage(stage === 'local' ? 'remote' : 'svg')}
+      />
+      <div className="design-veil" style={{ background: bg.veil }} />
+    </div>
   );
 }
