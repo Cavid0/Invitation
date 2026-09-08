@@ -10,7 +10,7 @@ import DesignEmblem from '@/components/designs/DesignEmblem';
 import Hearts from './Hearts';
 import Countdown from './Countdown';
 import MusicToggle from './MusicToggle';
-import RsvpForm from './RsvpForm';
+import MapEmbed from './MapEmbed';
 
 interface InviteViewProps {
   data: WeddingData;
@@ -115,12 +115,11 @@ export default function InviteView({ data, preview = false }: InviteViewProps) {
             </svg>
             <span>{data.placeQuery ? data.placeQuery.split(',')[0] : data.venueName}</span>
           </p>
+          <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} />
           <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
             📍 {t.mapsBtn}
           </a>
         </section>
-
-        <RsvpForm data={data} names={names} />
 
         <footer className="inv-footer reveal">
           <p>{t.footerLine}</p>

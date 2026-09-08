@@ -159,12 +159,12 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   goldrose: {
     local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1712258091854-ac9460506a76?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(251,245,236,0.84), rgba(251,245,236,0.68) 45%, rgba(251,245,236,0.88))'
+    remote: 'https://images.unsplash.com/photo-1564640227760-db286729bf83?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(247,248,252,0.86), rgba(247,248,252,0.7) 45%, rgba(247,248,252,0.88))'
   },
   lilac: {
     local: '/bg/lilac.jpg',
-    remote: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=1600&q=80',
+    remote: 'https://images.unsplash.com/photo-1589186118523-34c03029a4b3?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(250,248,250,0.85), rgba(250,248,250,0.76) 50%, rgba(250,248,250,0.88))'
   },
   photobg: {

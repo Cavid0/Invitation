@@ -4,6 +4,8 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import 'leaflet/dist/leaflet.css';
 import DesignPreview from '@/components/preview/DesignPreview';
+import OpeningLoop from '@/components/preview/OpeningLoop';
+import LivePreviewModal from '@/components/preview/LivePreviewModal';
 import {
   DEFAULT_MUSIC,
   OPENING_IDS, DESIGN_IDS,
@@ -23,50 +25,6 @@ async function getPinIcon() {
     });
   }
   return pinIcon;
-}
-
-const OPENING_META: Record<OpeningId, { icon: React.ReactNode }> = {
-  envelope: { icon: <EnvelopeIcon /> },
-  curtain: { icon: <CurtainIcon /> },
-  gift: { icon: <GiftIcon /> },
-  door: { icon: <DoorIcon /> }
-};
-
-function EnvelopeIcon() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="#96762E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="9" width="32" height="22" rx="3" />
-      <path d="M4 12 L20 24 L36 12" />
-      <circle cx="20" cy="31.5" r="4.5" fill="#6B1A28" stroke="none" />
-    </svg>
-  );
-}
-function CurtainIcon() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="#96762E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 6 Q10 18 6 34" /><path d="M36 6 Q30 18 34 34" />
-      <path d="M20 8 L20 32" strokeDasharray="2 3" />
-      <circle cx="20" cy="34" r="2.4" fill="#C9A24B" stroke="none" />
-    </svg>
-  );
-}
-function GiftIcon() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="#96762E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="7" y="16" width="26" height="18" rx="2" />
-      <path d="M20 16 V34 M7 22 H33" />
-      <path d="M20 16 C14 16 12 9 17 9 C19.5 9 20 12 20 14 C20 12 20.5 9 23 9 C28 9 26 16 20 16 Z" fill="#C9A24B" stroke="none" opacity="0.85" />
-    </svg>
-  );
-}
-function DoorIcon() {
-  return (
-    <svg viewBox="0 0 40 40" fill="none" stroke="#96762E" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 34 V10 Q9 5 14 5 H26 Q31 5 31 10 V34" />
-      <circle cx="26" cy="20" r="1.8" fill="#C9A24B" stroke="none" />
-      <path d="M4 34 H36" />
-    </svg>
-  );
 }
 
 function BuilderPage() {
@@ -91,6 +49,7 @@ function BuilderPage() {
   const [error, setError] = useState('');
   const [created, setCreated] = useState('');
   const [copied, setCopied] = useState(false);
+  const [testOpen, setTestOpen] = useState(false);
 
   const mapEl = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
@@ -273,15 +232,22 @@ function BuilderPage() {
 
         <section className="bcard">
           <h2 className="bcard-title"><span className="n">3</span> {t.openingTitleLabel}</h2>
-          <div className="opening-row">
-            <span className="opening-name">
-              <span className="open-ico">{OPENING_META[opening].icon}</span>
-              {t[`opening_${opening}` as keyof typeof t] as string}
-            </span>
-            <button className="tcard-btn ghost opening-change" type="button" onClick={() => router.push(`/openings?design=${design}`)}>
-              {t.openingChange}
-            </button>
+          <div className="opening-grid">
+            {OPENING_IDS.map((id) => (
+              <button
+                key={id}
+                type="button"
+                className={`opening-card ${opening === id ? 'on' : ''}`}
+                onClick={() => setOpening(id)}
+              >
+                <span className="opening-loop-frame"><OpeningLoop opening={id} /></span>
+                <span className="opening-card-name">{t[`opening_${id}` as keyof typeof t] as string}</span>
+              </button>
+            ))}
           </div>
+          <button className="tcard-btn ghost opening-test" type="button" onClick={() => setTestOpen(true)}>
+            {t.catalogLive}
+          </button>
         </section>
 
         <section className="bcard">
@@ -329,6 +295,17 @@ function BuilderPage() {
           </section>
         )}
       </div>
+
+      {testOpen && (
+        <LivePreviewModal
+          design={design}
+          opening={opening}
+          withOpening
+          lang={lang}
+          onClose={() => setTestOpen(false)}
+          onSelect={() => setTestOpen(false)}
+        />
+      )}
     </div>
   );
 }

@@ -60,7 +60,7 @@ export default function CatalogPage() {
                   <button className="tcard-btn ghost" type="button" onClick={() => setPreview(id)}>
                     {t.catalogLive}
                   </button>
-                  <button className="tcard-btn solid" type="button" onClick={() => router.push(`/openings?design=${id}`)}>
+                  <button className="tcard-btn solid" type="button" onClick={() => router.push(`/create?design=${id}`)}>
                     {t.catalogSelect}
                   </button>
                 </div>
@@ -75,7 +75,7 @@ export default function CatalogPage() {
           design={preview}
           lang={lang}
           onClose={() => setPreview(null)}
-          onSelect={() => router.push(`/openings?design=${preview}`)}
+          onSelect={() => router.push(`/create?design=${preview}`)}
         />
       )}
     </div>
