@@ -124,7 +124,7 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
 export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: string }> = {
   gold: {
     local: '/bg/gold.jpg',
-    remote: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&q=80',
+    remote: 'https://images.unsplash.com/photo-1618434958571-459c9c972ae8?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(20,12,4,0.72), rgba(20,12,4,0.55) 45%, rgba(20,12,4,0.78))'
   },
   modern: {
@@ -134,7 +134,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   emerald: {
     local: '/bg/emerald.jpg',
-    remote: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1600&q=80',
+    remote: 'https://images.unsplash.com/photo-1678851168042-cc40b9f93a8f?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(8,26,18,0.78), rgba(8,26,18,0.6) 45%, rgba(8,26,18,0.82))'
   },
   deco: {
@@ -159,7 +159,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   goldrose: {
     local: '/bg/goldrose.jpg',
-    remote: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80',
+    remote: 'https://images.unsplash.com/photo-1712258091854-ac9460506a76?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(251,245,236,0.84), rgba(251,245,236,0.68) 45%, rgba(251,245,236,0.88))'
   },
   lilac: {

@@ -27,7 +27,7 @@ export default function CatalogPage() {
 
   return (
     <div className="catalog">
-      <div className="builder-inner">
+      <div className="catalog-inner">
         <div className="builder-top">
           <div className="builder-brand">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 21C6 16 2 12.5 2 8.6 2 5.8 4.2 4 6.6 4c2 0 3.6 1.1 4.4 2.7h2C13.8 5.1 15.4 4 17.4 4 19.8 4 22 5.8 22 8.6c0 3.9-4 7.4-10 12.4z" /></svg>
@@ -52,7 +52,6 @@ export default function CatalogPage() {
               <section className="tcard" key={id}>
                 <div className="tcard-head">
                   <h2 className="tcard-name">{t[`design_${id}` as keyof typeof t] as string}</h2>
-                  <span className="tcard-badge">{t.catalogBadge}</span>
                 </div>
                 <div className="tcard-body">
                   <DesignPreview design={id} />

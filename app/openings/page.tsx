@@ -17,7 +17,7 @@ function OpeningsPageInner() {
 
   return (
     <div className="catalog">
-      <div className="builder-inner">
+      <div className="catalog-inner">
         <div className="builder-top">
           <button className="back-link" onClick={() => router.push('/')}>← {t.galleryTitle}</button>
           <button className="lang-btn" onClick={() => setLang(lang === 'az' ? 'en' : 'az')}>{t.langBtn}</button>
@@ -37,7 +37,6 @@ function OpeningsPageInner() {
               <section className="tcard" key={id}>
                 <div className="tcard-head">
                   <h2 className="tcard-name">{t[`opening_${id}` as keyof typeof t] as string}</h2>
-                  <span className="tcard-badge">{t.catalogBadge}</span>
                 </div>
                 <div className="tcard-body loop-body">
                   <div className="loop-phone">
