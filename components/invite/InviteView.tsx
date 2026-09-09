@@ -144,6 +144,11 @@ function OrnamentSvg({ design }: { design: DesignId }) {
   if (design === 'deco') return <DecoOrnament />;
   if (design === 'royal') return <RoyalOrnament />;
   if (design === 'champagne') return <BowOrnament />;
+  if (design === 'pinkbow') return <PinkVineOrnament />;
+  if (design === 'embroidery') return <StitchOrnament />;
+  if (design === 'swan') return <SwanLaurelOrnament />;
+  if (design === 'linenarch') return <ArchLineOrnament />;
+  if (design === 'ribbon') return <RibbonOrnament />;
   return (
     <svg viewBox="0 0 240 26" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M4 13 H88" stroke="var(--gold)" strokeWidth="1" />
@@ -179,6 +184,82 @@ function RoyalOrnament() {
       <path d="M84 24 C90 21 94 18 96 14 M156 24 C150 21 146 18 144 14" stroke="var(--gold)" strokeWidth="1" opacity="0.7" />
       <ellipse cx="88" cy="20" rx="2.4" ry="5" transform="rotate(-30 88 20)" fill="var(--gold)" opacity="0.6" />
       <ellipse cx="152" cy="20" rx="2.4" ry="5" transform="rotate(30 152 20)" fill="var(--gold)" opacity="0.6" />
+    </svg>
+  );
+}
+
+function PinkVineOrnament() {
+  return (
+    <svg viewBox="0 0 240 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 16 C40 8 60 24 96 16 M144 16 C180 8 200 24 236 16" stroke="var(--accent)" strokeWidth="1.1" strokeLinecap="round" />
+      <ellipse cx="48" cy="14" rx="3" ry="5" transform="rotate(-24 48 14)" fill="var(--accent)" opacity="0.55" />
+      <ellipse cx="192" cy="14" rx="3" ry="5" transform="rotate(24 192 14)" fill="var(--accent)" opacity="0.55" />
+      <path d="M120 16 C118 13.4 114.6 14 114.6 16.6 C114.6 18.6 116.8 20.4 120 22 C123.2 20.4 125.4 18.6 125.4 16.6 C125.4 14 122 13.4 120 16 Z" fill="var(--gold)" />
+      <circle cx="104" cy="16" r="1.9" fill="var(--gold)" opacity="0.8" />
+      <circle cx="136" cy="16" r="1.9" fill="var(--gold)" opacity="0.8" />
+      <path d="M92 16 C96 12 100 12 102 15 M148 16 C144 12 140 12 138 15" stroke="var(--accent)" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  );
+}
+
+function StitchOrnament() {
+  return (
+    <svg viewBox="0 0 240 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 15 H92 M148 15 H236" stroke="var(--gold)" strokeWidth="1.2" strokeDasharray="5 4" strokeLinecap="round" />
+      <circle cx="104" cy="15" r="2" fill="var(--accent)" />
+      <circle cx="136" cy="15" r="2" fill="var(--accent)" />
+      <path d="M110 15 h4 M126 15 h4" stroke="var(--gold)" strokeWidth="1.4" strokeLinecap="round" strokeDasharray="2.5 2.5" />
+      <path d="M120 9 C118.4 7 115.4 7.6 115.4 10 C115.4 11.8 117.6 13.4 120 14.6 C122.4 13.4 124.6 11.8 124.6 10 C124.6 7.6 121.6 7 120 9 Z" fill="var(--gold)" />
+      <circle cx="98" cy="10" r="1.4" fill="var(--accent)" opacity="0.7" />
+      <circle cx="142" cy="10" r="1.4" fill="var(--accent)" opacity="0.7" />
+      <circle cx="98" cy="20" r="1.4" fill="var(--accent)" opacity="0.7" />
+      <circle cx="142" cy="20" r="1.4" fill="var(--accent)" opacity="0.7" />
+    </svg>
+  );
+}
+
+function SwanLaurelOrnament() {
+  return (
+    <svg viewBox="0 0 240 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 16 H86 M154 16 H236" stroke="var(--gold)" strokeWidth="1" />
+      <path d="M92 22 C98 18 102 12 102 6 M148 22 C142 18 138 12 138 6" stroke="var(--accent)" strokeWidth="1.1" strokeLinecap="round" />
+      <g fill="var(--accent)" opacity="0.65">
+        <ellipse cx="96" cy="18" rx="2.2" ry="4" transform="rotate(-38 96 18)" />
+        <ellipse cx="99" cy="12" rx="2.2" ry="4" transform="rotate(-58 99 12)" />
+        <ellipse cx="144" cy="18" rx="2.2" ry="4" transform="rotate(38 144 18)" />
+        <ellipse cx="141" cy="12" rx="2.2" ry="4" transform="rotate(58 141 12)" />
+      </g>
+      <path d="M120 12 C118 9.4 114.6 10 114.6 12.6 C114.6 14.6 116.8 16.4 120 18 C123.2 16.4 125.4 14.6 125.4 12.6 C125.4 10 122 9.4 120 12 Z" fill="var(--gold)" />
+      <path d="M117 20 L114 26 M123 20 L126 26" stroke="var(--gold)" strokeWidth="1" strokeLinecap="round" opacity="0.7" />
+    </svg>
+  );
+}
+
+function ArchLineOrnament() {
+  return (
+    <svg viewBox="0 0 240 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M80 26 V16 C80 8 88 3 120 3 C152 3 160 8 160 16 V26" stroke="var(--gold)" strokeWidth="1.4" />
+      <path d="M88 26 V17 C88 11 95 7.5 120 7.5 C145 7.5 152 11 152 17 V26" stroke="var(--gold)" strokeWidth="0.9" opacity="0.6" />
+      <circle cx="120" cy="17" r="2" fill="var(--burgundy)" />
+      <path d="M64 22 C70 19 74 15 76 10 M176 22 C170 19 166 15 164 10" stroke="var(--accent)" strokeWidth="1.1" strokeLinecap="round" opacity="0.75" />
+      <ellipse cx="70" cy="16" rx="2.2" ry="3.8" transform="rotate(-32 70 16)" fill="var(--accent)" opacity="0.6" />
+      <ellipse cx="170" cy="16" rx="2.2" ry="3.8" transform="rotate(32 170 16)" fill="var(--accent)" opacity="0.6" />
+    </svg>
+  );
+}
+
+function RibbonOrnament() {
+  return (
+    <svg viewBox="0 0 240 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4 15 H88 M152 15 H236" stroke="var(--gold)" strokeWidth="1" />
+      <g stroke="var(--gold)" strokeWidth="1.4" fill="none" strokeLinejoin="round">
+        <path d="M120 15 C114 10 106 8 104 12 C102.5 15 107 18 113 17 C109 19 107 22 109 24 C112 26 118 21 120 17 C122 21 128 26 131 24 C133 22 131 19 127 17 C133 18 137.5 15 136 12 C134 8 126 10 120 15 Z" />
+        <circle cx="120" cy="15" r="2.2" fill="var(--gold)" stroke="none" />
+      </g>
+      <ellipse cx="98" cy="12" rx="2.6" ry="4.2" transform="rotate(-28 98 12)" fill="var(--accent)" opacity="0.6" />
+      <ellipse cx="142" cy="12" rx="2.6" ry="4.2" transform="rotate(28 142 12)" fill="var(--accent)" opacity="0.6" />
+      <circle cx="104" cy="20" r="1.6" fill="var(--accent)" opacity="0.7" />
+      <circle cx="136" cy="20" r="1.6" fill="var(--accent)" opacity="0.7" />
     </svg>
   );
 }

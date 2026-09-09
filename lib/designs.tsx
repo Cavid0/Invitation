@@ -171,6 +171,61 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold-deep': '#B08A3E',
     '--gold-line': 'rgba(212, 175, 55, 0.32)',
     '--accent': '#7E8B6A'
+  },
+  pinkbow: {
+    '--paper': '#FDF4F4',
+    '--paper-card': '#FFFEFC',
+    '--ink': '#5C3A44',
+    '--ink-soft': '#B08A96',
+    '--gold': '#D98CA4',
+    '--gold-deep': '#C4718C',
+    '--burgundy': '#C4718C',
+    '--gold-line': 'rgba(217, 140, 164, 0.4)',
+    '--accent': '#9CB08A'
+  },
+  embroidery: {
+    '--paper': '#F7F1E6',
+    '--paper-card': '#FDFAF3',
+    '--ink': '#5A4A3A',
+    '--ink-soft': '#A79480',
+    '--gold': '#D9B45B',
+    '--gold-deep': '#B8913E',
+    '--burgundy': '#C98A8E',
+    '--gold-line': 'rgba(217, 180, 91, 0.36)',
+    '--accent': '#D9A0B4'
+  },
+  swan: {
+    '--paper': '#FBF6EC',
+    '--paper-card': '#FFFDF6',
+    '--ink': '#4A4034',
+    '--ink-soft': '#A08D74',
+    '--gold': '#C9A24B',
+    '--gold-deep': '#A9842F',
+    '--burgundy': '#C48A9A',
+    '--gold-line': 'rgba(201, 162, 75, 0.42)',
+    '--accent': '#8FA37F'
+  },
+  linenarch: {
+    '--paper': '#F6F3EC',
+    '--paper-card': '#FDFBF6',
+    '--ink': '#3E3230',
+    '--ink-soft': '#96897C',
+    '--gold': '#B8923E',
+    '--gold-deep': '#96742A',
+    '--burgundy': '#7E2F42',
+    '--gold-line': 'rgba(184, 146, 62, 0.4)',
+    '--accent': '#B4788A'
+  },
+  ribbon: {
+    '--paper': '#FBEEF0',
+    '--paper-card': '#FFFBFA',
+    '--ink': '#6B4A52',
+    '--ink-soft': '#B89AA4',
+    '--gold': '#E3A7B8',
+    '--gold-deep': '#D18FA4',
+    '--burgundy': '#D18FA4',
+    '--gold-line': 'rgba(227, 167, 184, 0.45)',
+    '--accent': '#A8B4A0'
   }
 };
 
@@ -260,6 +315,31 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     local: '/bg/botanical.jpg',
     remote: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(250, 248, 245, 0.84), rgba(250, 248, 245, 0.74) 45%, rgba(250, 248, 245, 0.86))'
+  },
+  pinkbow: {
+    local: '/bg/pinkbow.jpg',
+    remote: 'https://images.unsplash.com/photo-1707398254267-4f60e06a9b9d?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(253, 244, 244, 0.62), rgba(253, 244, 244, 0.5) 45%, rgba(253, 244, 244, 0.66))'
+  },
+  embroidery: {
+    local: '/bg/embroidery.jpg',
+    remote: 'https://images.unsplash.com/photo-1636477889313-a8f8e5f0779a?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(247, 241, 230, 0.66), rgba(247, 241, 230, 0.54) 45%, rgba(247, 241, 230, 0.7))'
+  },
+  swan: {
+    local: '/bg/swan.jpg',
+    remote: 'https://images.unsplash.com/photo-1764385960067-188cc7744961?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(251, 246, 236, 0.56), rgba(251, 246, 236, 0.44) 45%, rgba(251, 246, 236, 0.62))'
+  },
+  linenarch: {
+    local: '/bg/linenarch.jpg',
+    remote: 'https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(246, 243, 236, 0.72), rgba(246, 243, 236, 0.6) 45%, rgba(246, 243, 236, 0.76))'
+  },
+  ribbon: {
+    local: '/bg/ribbon.jpg',
+    remote: 'https://images.unsplash.com/photo-1740083652921-6ef7736d31eb?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(251, 238, 240, 0.66), rgba(251, 238, 240, 0.54) 45%, rgba(251, 238, 240, 0.7))'
   }
 };
 
@@ -271,7 +351,7 @@ export function designWash(id: DesignId): string {
     : 'linear-gradient(180deg, rgba(248, 242, 231, 0.99), rgba(238, 228, 209, 0.99))';
 }
 
-export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern'> = {
+export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'> = {
   modern: 'modern',
   glow: 'cool',
   gold: 'cool',
@@ -288,5 +368,10 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern'> = {
   beach: 'flat',
   champagne: 'modern',
   boho: 'flat',
-  botanical: 'flat'
+  botanical: 'flat',
+  pinkbow: 'script',
+  embroidery: 'modern',
+  swan: 'cool',
+  linenarch: 'modern',
+  ribbon: 'script'
 };

@@ -149,6 +149,103 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
           <span className="emblem-rule" />
         </div>
       );
+    case 'pinkbow':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <g stroke="var(--gold-deep)" strokeWidth="2" strokeLinejoin="round" fill="rgba(217, 140, 164, 0.32)">
+              <path d="M60 58 C46 44 30 40 26 48 C22 56 34 64 48 64 C40 68 36 76 40 82 C45 88 56 78 60 68 C64 78 75 88 80 82 C84 76 80 68 72 64 C86 64 98 56 94 48 C90 40 74 44 60 58 Z" />
+            </g>
+            <circle cx="60" cy="58" r="5.5" fill="var(--gold-deep)" />
+            <path d="M57 66 L52 84 M63 66 L68 84" stroke="var(--gold-deep)" strokeWidth="2.2" strokeLinecap="round" />
+            <g stroke="var(--accent)" strokeWidth="1.3" fill="none" strokeLinecap="round" opacity="0.85">
+              <path d="M26 96 C34 92 42 92 48 96 M72 96 C80 92 88 92 94 96" />
+              <ellipse cx="32" cy="92" rx="2.6" ry="4" transform="rotate(-28 32 92)" fill="var(--accent)" opacity="0.55" stroke="none" />
+              <ellipse cx="88" cy="92" rx="2.6" ry="4" transform="rotate(28 88 92)" fill="var(--accent)" opacity="0.55" stroke="none" />
+            </g>
+          </svg>
+        </div>
+      );
+    case 'embroidery':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <path d="M60 112 C60 96 60 84 60 72" stroke="var(--accent)" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M60 82 C52 80 46 74 44 66 M60 82 C68 80 74 74 76 66" stroke="var(--accent)" strokeWidth="1.3" strokeLinecap="round" opacity="0.8" />
+            <g>
+              <circle cx="60" cy="38" r="10" fill="none" stroke="var(--bloom, #D9A0B4)" strokeWidth="1.6" />
+              {Array.from({ length: 8 }).map((_, i) => {
+                const a = (i * Math.PI) / 4;
+                const x = 60 + Math.cos(a) * 10, y = 38 + Math.sin(a) * 10;
+                const x2 = 60 + Math.cos(a) * 17, y2 = 38 + Math.sin(a) * 17;
+                return <circle key={i} cx={(x + x2) / 2} cy={(y + y2) / 2} r="2" fill="var(--gold)" />;
+              })}
+              <circle cx="60" cy="38" r="4" fill="var(--gold-deep)" />
+              <path d="M60 51 C57 47 52 48 52 51.4 C52 54 55.4 56.4 60 58.6 C64.6 56.4 68 54 68 51.4 C68 48 63 47 60 51 Z" fill="var(--bloom, #D9A0B4)" opacity="0.6" />
+            </g>
+            <g stroke="var(--accent)" strokeWidth="1.2" strokeLinecap="round" opacity="0.8">
+              <path d="M34 58 C40 55 44 50 45 44 M86 58 C80 55 76 50 75 44" />
+              <circle cx="33" cy="60" r="1.7" fill="var(--gold)" stroke="none" />
+              <circle cx="87" cy="60" r="1.7" fill="var(--gold)" stroke="none" />
+              <circle cx="45" cy="42" r="1.7" fill="var(--gold)" stroke="none" />
+              <circle cx="75" cy="42" r="1.7" fill="var(--gold)" stroke="none" />
+            </g>
+          </svg>
+        </div>
+      );
+    case 'swan':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <g fill="var(--paper-card)" stroke="var(--gold)" strokeWidth="1.3" strokeLinecap="round">
+              <path d="M46 78 C34 78 26 68 26 56 C26 46 32 38 40 36 C36 42 34 48 36 54 C38 60 44 64 52 64 C58 64 62 60 64 54 C66 60 66 68 60 74 C56 78 51 78 46 78 Z" />
+              <path d="M74 78 C86 78 94 68 94 56 C94 46 88 38 80 36 C84 42 86 48 84 54 C82 60 76 64 68 64 C62 64 58 60 56 54 C54 60 54 68 60 74 C64 78 69 78 74 78 Z" />
+            </g>
+            <path d="M40 36 C42 30 46 27 50 28 C48 31 47 34 47 37 M80 36 C78 30 74 27 70 28 C72 31 73 34 73 37" stroke="var(--gold)" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M50 28 L44 30 L50 32 Z" fill="var(--gold-deep)" />
+            <path d="M70 28 L76 30 L70 32 Z" fill="var(--gold-deep)" />
+            <circle cx="60" cy="84" r="2.2" fill="var(--bloom, #C48A9A)" />
+            <path d="M52 92 C56 90 64 90 68 92 M48 97 C55 94 65 94 72 97" stroke="var(--accent)" strokeWidth="1.2" strokeLinecap="round" opacity="0.75" />
+            <circle cx="60" cy="30" r="1.8" fill="var(--gold)" />
+            <path d="M60 14 L57 19 H63 Z" fill="var(--gold)" opacity="0.8" />
+          </svg>
+        </div>
+      );
+    case 'linenarch':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <path d="M30 108 V54 C30 36 43 22 60 22 C77 22 90 36 90 54 V108" stroke="var(--gold)" strokeWidth="1.6" />
+            <path d="M38 108 V56 C38 42 48 30 60 30 C72 30 82 42 82 56 V108" stroke="var(--gold)" strokeWidth="1.1" opacity="0.65" />
+            <g stroke="var(--accent)" strokeWidth="1.3" strokeLinecap="round" fill="none">
+              <path d="M30 78 C24 74 20 68 20 60 M90 78 C96 74 100 68 100 60" opacity="0.8" />
+              <path d="M30 92 C23 89 18 82 18 74 M90 92 C97 89 102 82 102 74" opacity="0.6" />
+            </g>
+            <ellipse cx="24" cy="66" rx="2.6" ry="4.4" transform="rotate(-32 24 66)" fill="var(--accent)" opacity="0.7" />
+            <ellipse cx="96" cy="66" rx="2.6" ry="4.4" transform="rotate(32 96 66)" fill="var(--accent)" opacity="0.7" />
+            <ellipse cx="22" cy="80" rx="2.4" ry="4" transform="rotate(-24 22 80)" fill="var(--burgundy)" opacity="0.5" />
+            <ellipse cx="98" cy="80" rx="2.4" ry="4" transform="rotate(24 98 80)" fill="var(--burgundy)" opacity="0.5" />
+          </svg>
+        </div>
+      );
+    case 'ribbon':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <path d="M32 100 V52 C32 38 43 26 60 26 C77 26 88 38 88 52 V100" fill="rgba(255, 251, 250, 0.9)" stroke="var(--gold)" strokeWidth="1.4" />
+            <g stroke="var(--gold-deep)" strokeWidth="2" strokeLinejoin="round" fill="rgba(227, 167, 184, 0.4)">
+              <path d="M60 34 C52 26 40 24 37 30 C34 36 42 42 52 42 C46 45 44 51 47 55 C51 59 58 52 60 46 C62 52 69 59 73 55 C76 51 74 45 68 42 C78 42 86 36 83 30 C80 24 68 26 60 34 Z" />
+            </g>
+            <circle cx="60" cy="36" r="4" fill="var(--gold-deep)" />
+            <path d="M57 42 L53 54 M63 42 L67 54" stroke="var(--gold-deep)" strokeWidth="2" strokeLinecap="round" />
+            <g stroke="var(--accent)" strokeWidth="1.2" strokeLinecap="round" opacity="0.8">
+              <path d="M40 88 C46 84 52 84 56 88 M64 88 C70 84 76 84 82 88" />
+              <ellipse cx="44" cy="84" rx="2.2" ry="3.6" transform="rotate(-26 44 84)" fill="var(--accent)" opacity="0.6" stroke="none" />
+              <ellipse cx="76" cy="84" rx="2.2" ry="3.6" transform="rotate(26 76 84)" fill="var(--accent)" opacity="0.6" stroke="none" />
+            </g>
+          </svg>
+        </div>
+      );
     case 'botanical':
       return (
         <div className={cls} aria-hidden="true">

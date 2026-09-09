@@ -48,7 +48,7 @@ export const T = {
     musicOff: 'Musiqini başlat',
     galleryTitle: 'Şablon Seç',
     gallerySub: 'Öz dəvətnaməni yarat — dizaynı seç, məlumatları doldur, linki paylaş',
-    catalogCount: '10 şablon mövcuddur',
+    catalogCount: '22 şablon mövcuddur',
     catalogLive: 'Canlı Nümunəyə Bax',
     catalogSelect: 'Bu Dizaynı Seç',
     createTitle: 'Dəvətnamə Məlumatları',
@@ -76,7 +76,12 @@ export const T = {
     design_beach: 'Dəniz Kənarı',
     design_champagne: 'Şampan',
     design_boho: 'Boho',
-    design_botanical: 'Botanika'
+    design_botanical: 'Botanika',
+    design_pinkbow: 'Çəhrayı Bant',
+    design_embroidery: 'Tikmə Arka',
+    design_swan: 'Qu Gölü',
+    design_linenarch: 'Kətan Arka',
+    design_ribbon: 'Akvarel Lent'
   },
   en: {
     appTitle: 'Create Invitation',
@@ -125,7 +130,7 @@ export const T = {
     musicOff: 'Play music',
     galleryTitle: 'Choose a Template',
     gallerySub: 'Create your own invitation — pick a design, fill details, share the link',
-    catalogCount: '10 templates available',
+    catalogCount: '22 templates available',
     catalogLive: 'Live Preview',
     catalogSelect: 'Select This Design',
     createTitle: 'Invitation Details',
@@ -153,7 +158,12 @@ export const T = {
     design_beach: 'Seaside',
     design_champagne: 'Champagne',
     design_boho: 'Boho',
-    design_botanical: 'Botanical'
+    design_botanical: 'Botanical',
+    design_pinkbow: 'Pink Bow',
+    design_embroidery: 'Embroidery Arch',
+    design_swan: 'Swan Lake',
+    design_linenarch: 'Linen Arch',
+    design_ribbon: 'Ribbon Arch'
   }
 } as const;
 

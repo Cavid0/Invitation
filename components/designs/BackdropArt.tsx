@@ -21,7 +21,12 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   beach: { a: '#FBFAF6', b: '#EEF4F6', c: '#DDEBEF', leaf: '#6FA3B8', bloom: '#E0B36A' },
   champagne: { a: '#FDF9F1', b: '#F6EFDF', c: '#EDE3CC', leaf: '#C9B27E', bloom: '#D9A85C' },
   boho: { a: '#FAF3EA', b: '#F3E8D8', c: '#EADCC6', leaf: '#C09058', bloom: '#B5714F' },
-  botanical: { a: '#FAF8F5', b: '#F2F0E6', c: '#E6E8D8', leaf: '#93A17C', bloom: '#C9A24B' }
+  botanical: { a: '#FAF8F5', b: '#F2F0E6', c: '#E6E8D8', leaf: '#93A17C', bloom: '#C9A24B' },
+  pinkbow: { a: '#FDF4F4', b: '#FBE7EC', c: '#F3D5DE', leaf: '#9CB08A', bloom: '#D98CA4' },
+  embroidery: { a: '#F7F1E6', b: '#EFE5D2', c: '#E2D2B8', leaf: '#C9B77E', bloom: '#D9A0B4' },
+  swan: { a: '#FBF6EC', b: '#F2E6D2', c: '#E8D8BE', leaf: '#8FA37F', bloom: '#C48A9A' },
+  linenarch: { a: '#F6F3EC', b: '#EAE4D6', c: '#DCD2BE', leaf: '#B4788A', bloom: '#B8923E' },
+  ribbon: { a: '#FBEEF0', b: '#F7DEE4', c: '#EFCDD8', leaf: '#A8B4A0', bloom: '#E3A7B8' }
 };
 
 function Rose({ bloom, dark }: { bloom: string; dark: string }) {

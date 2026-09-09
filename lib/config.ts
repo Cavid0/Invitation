@@ -16,7 +16,12 @@ export type DesignId =
   | 'beach'
   | 'champagne'
   | 'boho'
-  | 'botanical';
+  | 'botanical'
+  | 'pinkbow'
+  | 'embroidery'
+  | 'swan'
+  | 'linenarch'
+  | 'ribbon';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -38,7 +43,8 @@ export const OPENING_IDS: OpeningId[] = ['envelope', 'curtain', 'gift', 'door'];
 export const DESIGN_IDS: DesignId[] = [
   'modern', 'glow', 'gold', 'burgundy', 'lilac',
   'goldrose', 'rings', 'photobg', 'emerald', 'deco',
-  'teatro', 'royal', 'garden', 'beach', 'champagne', 'boho', 'botanical'
+  'teatro', 'royal', 'garden', 'beach', 'champagne', 'boho', 'botanical',
+  'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon'
 ];
 
 export const DEFAULT_DATA: WeddingData = {
