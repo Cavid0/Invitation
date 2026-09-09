@@ -691,6 +691,9 @@ a { color: inherit; }
 .invite[data-design='linenarch'] .emblem-section,
 .invite[data-design='ribbon'] .emblem-section { display: none; }
 
+/* tikmə arka: geniş sahə + daxili nəfəs payı */
+.invite[data-design='embroidery'] .frame-zone { padding: 6px 14px 14px; }
+
 /* tipografiya uyğunlaşdırmaları */
 .invite[data-design='pinkbow'] .venue-title { font-family: var(--font-cormorant); font-style: italic; color: var(--gold-deep); }
 .invite[data-design='embroidery'] .venue-title { font-family: var(--font-serif); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; }

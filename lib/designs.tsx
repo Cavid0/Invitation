@@ -354,7 +354,7 @@ export function designWash(id: DesignId): string {
 /** Çərçivə/arka İÇİ mətn sahəsi (şəkil nisbətində %) — bot analizindən. null = adi layout */
 export const FRAME_ZONE: Partial<Record<DesignId, { x0: number; y0: number; x1: number; y1: number } | null>> = {
   pinkbow: { x0: 17, y0: 17, x1: 83, y1: 83 },
-  embroidery: { x0: 30, y0: 16, x1: 72, y1: 62 },
+  embroidery: { x0: 12, y0: 15, x1: 84, y1: 86 },
   swan: { x0: 14, y0: 28, x1: 86, y1: 80 },
   linenarch: { x0: 18, y0: 27, x1: 82, y1: 83 },
   ribbon: { x0: 14, y0: 24, x1: 88, y1: 80 }
