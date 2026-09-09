@@ -16,12 +16,18 @@ interface InviteViewProps {
   data: WeddingData;
   preview?: boolean;
   enter?: boolean;
+  hideMap?: boolean;
 }
 
-export default function InviteView({ data, preview = false, enter = false }: InviteViewProps) {
+export default function InviteView({ data, preview = false, enter = false, hideMap = false }: InviteViewProps) {
   const t = tr(data.lang);
   const names = `${data.groom} & ${data.bride}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${data.lat.toFixed(6)},${data.lng.toFixed(6)}`;
+
+  const looksLikeUrl = (s?: string) => !!s && (/https?:\/\//i.test(s) || /\b[a-z0-9-]+\.(com|net|org|az|io|gl|app|ru|me)\b/i.test(s) || /^maps\.app\.goo\.gl/i.test(s.trim()));
+  const safeVenue = looksLikeUrl(data.venueName) ? '' : (data.venueName || '');
+  const rawPlace = data.placeQuery ? data.placeQuery.split(',')[0] : '';
+  const safePlace = looksLikeUrl(rawPlace) ? '' : rawPlace;
   const dateStr = formatEventDate(data.dateISO, data.time, data.lang);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -100,7 +106,7 @@ export default function InviteView({ data, preview = false, enter = false }: Inv
         <section className="venue-card reveal">
           <h2 className="venue-title">{data.lang === 'az' ? 'Məkan' : 'Venue'}</h2>
           <p className="venue-date">{dateStr}</p>
-          <p className="venue-place">{data.venueName}</p>
+          <p className="venue-place">{safeVenue || safePlace}</p>
           <div className="venue-divider" aria-hidden="true" />
           <p className="venue-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">
@@ -114,9 +120,9 @@ export default function InviteView({ data, preview = false, enter = false }: Inv
               <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z" />
               <circle cx="12" cy="10" r="2.6" />
             </svg>
-            <span>{data.placeQuery ? data.placeQuery.split(',')[0] : data.venueName}</span>
+            <span>{safePlace || safeVenue}</span>
           </p>
-          <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} />
+          {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} />}
           <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
             📍 {t.mapsBtn}
           </a>

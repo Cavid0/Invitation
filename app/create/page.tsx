@@ -104,6 +104,25 @@ function BuilderPage() {
   function searchAddress(q: string) {
     if (!q.trim() || q === lastSearched.current) return;
     lastSearched.current = q;
+    const isLink = /^https?:\/\//i.test(q) || /goo\.gl|maps\.app\.goo\.gl|google\.[a-z.]+\/maps/i.test(q);
+    if (isLink) {
+      fetch(`/api/resolve-map?url=${encodeURIComponent(q)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          if (!j || typeof j.lat !== 'number') return;
+          const pla = j.lat, pln = j.lng;
+          setLat(pla); setLng(pln);
+          markerRef.current?.setLatLng([pla, pln]);
+          mapRef.current?.setView([pla, pln], 16);
+          const name = (j.name || '').trim();
+          const display = name || pla.toFixed(4) + ', ' + pln.toFixed(4);
+          lastSearched.current = display;
+          setPlaceQuery(display);
+          if (name && !venueName.trim()) setVenueName(name);
+        })
+        .catch(() => {});
+      return;
+    }
     const pasted = parseGoogleMapsUrl(q);
     if (pasted) {
       const { lat: pla, lng: pln } = pasted;

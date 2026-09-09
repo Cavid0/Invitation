@@ -76,7 +76,7 @@ export default function LivePreviewModal({ design, opening: initialOpening, lang
           </div>
         ) : (
           <div className="lpm-screen">
-            <InviteView data={data} preview enter={cameFromOpening} />
+            <InviteView data={data} preview enter={cameFromOpening} hideMap />
           </div>
         )}
       </PhoneFrame>
