@@ -8,7 +8,7 @@ import LivePreviewModal from '@/components/preview/LivePreviewModal';
 import SiteFooter from '@/components/shared/SiteFooter';
 import { GALLERY_DESIGNS, GALLERY_MAX_SLOTS, GALLERY_MAX_ITEM_KB, GALLERY_MAX_TOTAL_KB } from '@/lib/config';
 import {
-  DEFAULT_MUSIC,
+  MUSIC_PRESETS, MUSIC_BY_CODE, musicStorageValue,
   OPENING_IDS, DESIGN_IDS,
   WeddingData, OpeningId, DesignId,
   slugify, buildShareLink, parseGoogleMapsUrl
@@ -43,6 +43,11 @@ function BuilderPage() {
   const [lng, setLng] = useState(49.867092);
   const [placeQuery, setPlaceQuery] = useState('');
   const [musicUrl, setMusicUrl] = useState('');
+  const [musicCheck, setMusicCheck] = useState<{ status: 'idle' | 'checking' | 'ok' | 'bad'; msg?: string }>({ status: 'idle' });
+  const [previewPlaying, setPreviewPlaying] = useState<string | null>(null);
+  const [blobOk, setBlobOk] = useState(false);
+  const [audioUploading, setAudioUploading] = useState(false);
+  const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
   const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
   const [gallery, setGallery] = useState<string[]>([]);
@@ -239,12 +244,76 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
   )
 };
 
+  function playPreview(src: string) {
+    if (previewAudioRef.current) {
+      previewAudioRef.current.pause();
+      previewAudioRef.current = null;
+    }
+    if (previewPlaying === src) { setPreviewPlaying(null); return; }
+    const a = new Audio(src);
+    a.volume = 0.7;
+    a.play().catch(() => {});
+    a.onended = () => setPreviewPlaying(null);
+    previewAudioRef.current = a;
+    setPreviewPlaying(src);
+  }
+
+  function usePresetCode(code: string) {
+    const m = MUSIC_BY_CODE[code];
+    if (!m) return;
+    setMusicUrl(m.src);
+    setMusicCheck({ status: 'idle' });
+  }
+
+  async function checkMusicUrl() {
+    const u = musicUrl.trim();
+    if (!u) return;
+    setMusicCheck({ status: 'checking' });
+    try {
+      const res = await fetch(`/api/check-audio?url=${encodeURIComponent(u)}`);
+      const j = await res.json();
+      setMusicCheck(j.ok ? { status: 'ok' } : { status: 'bad', msg: j.reason });
+    } catch {
+      setMusicCheck({ status: 'bad', msg: 'şəbəkə xətası' });
+    }
+  }
+
+  async function uploadAudio(file: File) {
+    setAudioUploading(true);
+    setError('');
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/upload-audio', { method: 'POST', body: fd });
+      const j = await res.json();
+      if (j.ok && j.url) {
+        setMusicUrl(j.url);
+        setMusicCheck({ status: 'ok' });
+      } else if (j.reason === 'boyuk') {
+        setError(t.musicTooBig);
+      } else {
+        setError(t.musicUploadFail);
+      }
+    } catch {
+      setError(t.musicUploadFail);
+    } finally {
+      setAudioUploading(false);
+    }
+  }
+
+  useEffect(() => {
+    fetch('/api/upload-audio')
+      .then((r) => r.json())
+      .then((j) => setBlobOk(Boolean(j.configured)))
+      .catch(() => setBlobOk(false));
+  }, []);
+
   const data: WeddingData = {
     groom: groom.trim(), bride: bride.trim(),
     dateISO, time,
     venueName: venueName.trim(),
     lat, lng, placeQuery: placeQuery.trim(),
-    musicUrl: musicUrl.trim(),
+    musicUrl: musicStorageValue(musicUrl.trim()),
     opening, design, lang,
     ...(GALLERY_DESIGNS.includes(design) && gallery.length ? { gallery } : {})
   };
@@ -375,7 +444,48 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
 
           <div className="field">
             <label htmlFor="mu">{t.music}</label>
-            <input id="mu" type="url" value={musicUrl} onChange={(e) => setMusicUrl(e.target.value)} placeholder={DEFAULT_MUSIC} />
+            <div className="music-presets">
+              {MUSIC_PRESETS.map((m) => (
+                <button
+                  key={m.code}
+                  type="button"
+                  className={`music-chip${musicUrl === m.src ? ' active' : ''}${previewPlaying === m.src ? ' playing' : ''}`}
+                  onClick={() => { usePresetCode(m.code); playPreview(m.src); }}
+                >
+                  <span className="mc-play">{previewPlaying === m.src ? '❚❚' : '▶'}</span>
+                  <span className="mc-name">{m.title}</span>
+                  <span className="mc-artist">{m.artist}</span>
+                </button>
+              ))}
+            </div>
+            <p className="hint">{t.musicHint}</p>
+            <div className="field music-url-row">
+              <label htmlFor="mu">{t.musicUrlLabel}</label>
+              <input id="mu" type="url" value={musicUrl} onChange={(e) => { setMusicUrl(e.target.value); setMusicCheck({ status: 'idle' }); }} placeholder={t.musicUrlPlaceholder} />
+              <div className="music-actions">
+                <button type="button" className="btn-mini" onClick={checkMusicUrl} disabled={!musicUrl.trim() || musicCheck.status === 'checking'}>
+                  {musicCheck.status === 'checking' ? t.musicChecking : t.musicCheckBtn}
+                </button>
+                <button type="button" className="btn-mini" onClick={() => playPreview(musicUrl.trim())} disabled={!musicUrl.trim()}>
+                  {previewPlaying === musicUrl.trim() ? t.musicStopBtn : t.musicListenBtn}
+                </button>
+                {blobOk && (
+                  <label className="btn-mini btn-upload">
+                    {audioUploading ? t.musicUploading : t.musicUploadBtn}
+                    <input
+                      type="file"
+                      accept="audio/*"
+                      disabled={audioUploading}
+                      style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
+                      onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadAudio(f); e.target.value = ''; }}
+                    />
+                  </label>
+                )}
+              </div>
+              {musicCheck.status === 'ok' && <p className="music-status ok">✓ {t.musicOk}</p>}
+              {musicCheck.status === 'bad' && <p className="music-status bad">✗ {t.musicBad}{musicCheck.msg ? ` — ${musicCheck.msg}` : ''}</p>}
+              {!blobOk && <p className="hint">{t.musicBlobHint}</p>}
+            </div>
           </div>
         </section>
 

@@ -14,11 +14,18 @@ export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang
   useEffect(() => {
     const audio = new Audio(musicUrl || DEFAULT_MUSIC);
     audio.loop = true;
-    audio.preload = 'auto';
+    // xarici linklərdə trafikə qənaət: yalnız metadata oxunur
+    audio.preload = musicUrl && !musicUrl.startsWith('/') ? 'metadata' : 'auto';
     audio.volume = 0;
+    // yüklənməyən səs → ölü buton əvəzinə butonu tam gizlət
+    audio.onerror = () => {
+      const btn = btnRef.current;
+      if (btn) btn.style.display = 'none';
+    };
     audioRef.current = audio;
     return () => {
       audio.pause();
+      audio.onerror = null;
       audioRef.current = null;
     };
   }, [musicUrl]);

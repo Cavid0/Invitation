@@ -74,8 +74,52 @@ export const DEFAULT_DATA: WeddingData = {
   lang: 'az'
 };
 
-export const DEFAULT_MUSIC =
-  'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Heartwarming.mp3';
+export const DEFAULT_MUSIC = '/music/c1-canon.mp3';
+
+export interface MusicPreset {
+  code: string;
+  title: string;
+  artist: string;
+  src: string;
+}
+
+/** Hazır musiqi kitabxanası: c* = instrumental (royalty-free), s* = mahnı */
+export const MUSIC_PRESETS: MusicPreset[] = [
+  { code: 'c1', title: 'Canon in D', artist: 'J. Pachelbel', src: '/music/c1-canon.mp3' },
+  { code: 'c2', title: 'Almost in F', artist: 'K. MacLeod', src: '/music/c2-almost-in-f.mp3' },
+  { code: 'c3', title: 'Healing', artist: 'K. MacLeod', src: '/music/c3-healing.mp3' },
+  { code: 'c4', title: 'Peace of Mind', artist: 'K. MacLeod', src: '/music/c4-peace.mp3' },
+  { code: 'c5', title: 'Teller of the Tales', artist: 'K. MacLeod', src: '/music/c5-teller.mp3' },
+  { code: 'c6', title: 'Rising Tide', artist: 'K. MacLeod', src: '/music/c6-rising.mp3' },
+  { code: 'c7', title: 'Inspired', artist: 'K. MacLeod', src: '/music/c7-inspired.mp3' },
+  { code: 'c8', title: 'Sincerely', artist: 'K. MacLeod', src: '/music/c8-sincerely.mp3' },
+  { code: 's1', title: 'Perfect', artist: 'Ed Sheeran', src: '/music/s1-perfect.mp3' },
+  { code: 's2', title: 'A Thousand Years', artist: 'Christina Perri', src: '/music/s2-thousand-years.mp3' },
+  { code: 's3', title: 'Until I Found You', artist: 'Stephen Sanchez', src: '/music/s3-until-i-found-you.mp3' },
+  { code: 's4', title: "Can't Help Falling in Love", artist: 'Elvis Presley', src: '/music/s4-cant-help-falling.mp3' }
+];
+
+export const MUSIC_BY_CODE: Record<string, MusicPreset> = Object.fromEntries(
+  MUSIC_PRESETS.map((m) => [m.code, m])
+);
+
+/** musicUrl → saxlama dəyəri: preset kodu (m=c1) və ya xarici URL */
+export function musicStorageValue(url: string): string {
+  for (const m of MUSIC_PRESETS) if (m.src === url) return `m=${m.code}`;
+  return url;
+}
+
+/** saxlama dəyəri → musicUrl */
+export function musicFromStorageValue(v: string | undefined | null): string {
+  if (!v) return DEFAULT_MUSIC;
+  const mm = /^m=(\w{2})$/.exec(v.trim());
+  if (mm && MUSIC_BY_CODE[mm[1]]) return MUSIC_BY_CODE[mm[1]].src;
+  if (/^https?:\//.test(v)) return v;
+  if (/^[\w.-]+\.[a-z]{2,}\//.test(v)) return `https://${v}`;
+  return DEFAULT_MUSIC;
+}
+
+export const DEFAULT_MUSIC_CODE = 'c1';
 
 export function slugify(input: string): string {
   const map: Record<string, string> = {
@@ -151,7 +195,7 @@ export function encodeCompact(d: WeddingData): string {
     d.lat.toFixed(5),
     d.lng.toFixed(5),
     d.placeQuery,
-    d.musicUrl === DEFAULT_MUSIC ? '' : d.musicUrl.replace(/^https?:\/\//, ''),
+    (() => { const mv = musicStorageValue(d.musicUrl); return mv === musicStorageValue(DEFAULT_MUSIC) ? '' : mv; })(),
     d.opening === DEFAULT_DATA.opening ? '' : d.opening,
     d.design === DEFAULT_DATA.design ? '' : d.design,
     d.lang === DEFAULT_DATA.lang ? '' : d.lang
@@ -171,7 +215,7 @@ function parsePipe(p: string[]): WeddingData | null {
       groom: p[0], bride: p[1], dateISO: p[2],
       time: p[3] || DEFAULT_DATA.time,
       venueName: p[4], lat, lng, placeQuery: p[7],
-      musicUrl: p[8] ? (/^https?:/.test(p[8]) ? p[8] : `https://${p[8]}`) : DEFAULT_MUSIC,
+      musicUrl: musicFromStorageValue(p[8]),
       opening: (OPENING_IDS as string[]).includes(p[9]) ? (p[9] as OpeningId) : DEFAULT_DATA.opening,
       design: ((DESIGN_IDS as string[]).includes(p[10]) ? p[10] : DEFAULT_DATA.design) as DesignId,
       lang: p[11] === 'en' ? 'en' : 'az'

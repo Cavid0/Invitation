@@ -830,6 +830,47 @@ a { color: inherit; }
 .invite[data-design='album'] .btn-map,
 .invite[data-design='cinema'] .btn-map { border-radius: 999px; }
 
+/* ===== Musiqi preset-ləri (create) ===== */
+.music-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.music-chip {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(217, 188, 122, 0.25);
+  background: rgba(217, 188, 122, 0.04);
+  color: var(--cream, #F2EAD8);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s, background 0.18s;
+}
+.music-chip:hover { border-color: rgba(217, 188, 122, 0.55); }
+.music-chip.active { border-color: var(--gold, #D9BC7A); background: rgba(217, 188, 122, 0.12); }
+.music-chip.playing { border-style: solid; }
+.mc-play { font-size: 0.62rem; color: var(--gold, #D9BC7A); letter-spacing: 0.04em; }
+.mc-name { font-family: var(--font-serif, serif); font-size: 0.82rem; line-height: 1.15; }
+.mc-artist { font-size: 0.64rem; opacity: 0.55; }
+.music-url-row { margin-top: 6px; }
+.music-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.btn-mini {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 188, 122, 0.4);
+  background: transparent;
+  color: var(--cream, #F2EAD8);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.btn-mini:disabled { opacity: 0.4; cursor: default; }
+.btn-mini:hover:not(:disabled) { border-color: var(--gold, #D9BC7A); background: rgba(217, 188, 122, 0.08); }
+.btn-upload { overflow: hidden; }
+.music-status { font-size: 0.75rem; margin-top: 6px; }
+.music-status.ok { color: #9CCFA3; }
+.music-status.bad { color: #E08A9B; }
+
 /* ============ CATALOG ============ */
 .catalog {
   min-height: 100dvh;
