@@ -19,22 +19,6 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
           </svg>
         </div>
       );
-    case 'deco':
-      return (
-        <div className={cls} aria-hidden="true">
-          <svg viewBox="0 0 120 100" fill="none">
-            <circle cx="50" cy="46" r="20" stroke="var(--gold)" strokeWidth="1.8" />
-            <circle cx="70" cy="46" r="20" stroke="var(--gold-deep)" strokeWidth="1.8" />
-            <path d="M56 38 C54.4 36 51.4 36.6 51.4 39 C51.4 40.8 53.6 42.4 56 43.8 C58.4 42.4 60.6 40.8 60.6 39 C60.6 36.6 57.6 36 56 38 Z" fill="var(--accent)" />
-            <g stroke="var(--gold)" strokeWidth="1.1" strokeLinecap="round">
-              <path d="M28 82 L92 82" />
-              <path d="M36 87 L84 87" opacity="0.6" />
-              <path d="M18 76 L24 76 M96 76 L102 76" />
-              <path d="M30 72 L26 68 M90 72 L94 68" opacity="0.7" />
-            </g>
-          </svg>
-        </div>
-      );
     case 'gold':
       return (
         <div className={cls} aria-hidden="true">
@@ -80,17 +64,6 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
             ))}
             <circle cx="60" cy="34" r="3" fill="var(--gold)" />
             <path d="M52 30 Q60 24 68 30" stroke="var(--gold)" strokeWidth="1" fill="none" />
-          </svg>
-        </div>
-      );
-    case 'teatro':
-      return (
-        <div className={cls} aria-hidden="true">
-          <svg viewBox="0 0 120 100" fill="none">
-            <path d="M22 84 C30 58 34 34 32 14 L60 26 L88 14 C86 34 90 58 98 84" stroke="var(--gold)" strokeWidth="1.6" fill="none" />
-            <path d="M40 84 C46 64 48 44 47 28 L60 34 L73 28 C72 44 74 64 80 84" stroke="var(--gold)" strokeWidth="1" fill="none" opacity="0.6" />
-            <circle cx="60" cy="52" r="9" stroke="var(--gold)" strokeWidth="1.4" fill="none" />
-            <path d="M60 45 C58.4 43 55.4 43.6 55.4 46 C55.4 47.8 57.6 49.4 60 50.8 C62.4 49.4 64.6 47.8 64.6 46 C64.6 43.6 61.6 43 60 45 Z" fill="var(--accent)" />
           </svg>
         </div>
       );

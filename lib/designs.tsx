@@ -72,16 +72,6 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold-line': 'rgba(194, 162, 78, 0.35)',
     '--accent': '#C2A24E'
   },
-  photobg: {
-    '--paper': '#F5F1E8',
-    '--paper-card': 'rgba(255, 253, 248, 0.94)',
-    '--ink': '#332E28',
-    '--ink-soft': '#7C7365',
-    '--gold': '#B9964F',
-    '--gold-deep': '#96762E',
-    '--gold-line': 'rgba(185, 150, 79, 0.4)',
-    '--accent': '#B9964F'
-  },
   emerald: {
     '--paper': '#0E2A1E',
     '--paper-card': '#143526',
@@ -91,26 +81,6 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold-deep': '#EAD9A0',
     '--gold-line': 'rgba(217, 188, 122, 0.32)',
     '--accent': '#EAD9A0'
-  },
-  deco: {
-    '--paper': '#14110C',
-    '--paper-card': '#1C1812',
-    '--ink': '#E6D5A4',
-    '--ink-soft': '#B3A276',
-    '--gold': '#C9A24B',
-    '--gold-deep': '#E6D5A4',
-    '--gold-line': 'rgba(201, 162, 75, 0.4)',
-    '--accent': '#C9A24B'
-  },
-  teatro: {
-    '--paper': '#2A0E12',
-    '--paper-card': 'rgba(20, 7, 11, 0.72)',
-    '--ink': '#F5E9E0',
-    '--ink-soft': '#C9A9A0',
-    '--gold': '#D9BC7A',
-    '--gold-deep': '#EAD9A0',
-    '--gold-line': 'rgba(217, 188, 122, 0.32)',
-    '--accent': '#C4455E'
   },
   royal: {
     '--paper': '#211708',
@@ -278,11 +248,6 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: 'https://images.unsplash.com/photo-1678851168042-cc40b9f93a8f?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(8,26,18,0.78), rgba(8,26,18,0.6) 45%, rgba(8,26,18,0.82))'
   },
-  deco: {
-    local: '/bg/deco.jpg',
-    remote: 'https://images.unsplash.com/photo-1651305554385-121f78c12bca?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(18,13,7,0.76), rgba(18,13,7,0.58) 45%, rgba(18,13,7,0.8))'
-  },
   glow: {
     local: '/bg/glow.jpg',
     remote: 'https://images.unsplash.com/photo-1519750783826-e2420f4d687f?auto=format&fit=crop&w=1600&q=80',
@@ -308,17 +273,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: 'https://images.unsplash.com/photo-1628926379972-1e4de3f0e95a?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(252,250,245,0.82), rgba(252,250,245,0.68) 45%, rgba(252,250,245,0.86))'
   },
-  photobg: {
-    local: '/bg/photobg.jpg',
-    remote: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(245,241,232,0.86), rgba(245,241,232,0.72) 45%, rgba(245,241,232,0.9))'
-  },
 
-  teatro: {
-    local: '/bg/teatro.jpg',
-    remote: 'https://images.unsplash.com/photo-1764936394584-c4a66ac31e00?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(24, 5, 9, 0.74), rgba(24, 5, 9, 0.6) 45%, rgba(24, 5, 9, 0.8))'
-  },
   royal: {
     local: '/bg/royal.jpg',
     remote: 'https://images.unsplash.com/photo-1516565349308-c76fe36a115c?auto=format&fit=crop&w=1600&q=80',
@@ -391,7 +346,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   }
 };
 
-const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'deco', 'teatro', 'royal'];
+const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'royal'];
 
 export function designWash(id: DesignId): string {
   return DARK_PAPER_DESIGNS.includes(id)
@@ -416,10 +371,7 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   lilac: 'flat',
   goldrose: 'cool',
   rings: 'cool',
-  photobg: 'cool',
   emerald: 'cool',
-  deco: 'modern',
-  teatro: 'cool',
   royal: 'cool',
   garden: 'flat',
   beach: 'flat',

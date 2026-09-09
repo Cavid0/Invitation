@@ -12,10 +12,7 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   lilac: { a: '#F7F5FA', b: '#EFECF6', c: '#E5E0F0', leaf: '#B9B0D4', bloom: '#9A8FBF' },
   goldrose: { a: '#FBF5EC', b: '#F5EADB', c: '#EDDCC4', leaf: '#C9A24B', bloom: '#C08A3E' },
   rings: { a: '#FCFAF5', b: '#F4EFE2', c: '#EAE2CC', leaf: '#C2A24E', bloom: '#C2A24E' },
-  photobg: { a: '#F5F1E8', b: '#EBE5D7', c: '#E0D8C5', leaf: '#B9964F', bloom: '#B9964F' },
   emerald: { a: '#0E2A1E', b: '#123526', c: '#17422F', leaf: '#2C5A42', bloom: '#D9BC7A' },
-  deco: { a: '#1A130A', b: '#241A0E', c: '#302212', leaf: '#8A6D2C', bloom: '#E0B36A' },
-  teatro: { a: '#2A0E12', b: '#38121A', c: '#46161F', leaf: '#7E2233', bloom: '#D9BC7A' },
   royal: { a: '#260E0B', b: '#331110', c: '#421615', leaf: '#7E2233', bloom: '#E0B36A' },
   garden: { a: '#FBF9F2', b: '#F2F1E4', c: '#E7EAD4', leaf: '#8A9A5B', bloom: '#C77B96' },
   beach: { a: '#FBFAF6', b: '#EEF4F6', c: '#DDEBEF', leaf: '#6FA3B8', bloom: '#E0B36A' },
@@ -106,7 +103,7 @@ function SvgArt({ design }: { design: DesignId }) {
     );
   }
 
-  if (design === 'gold' || design === 'deco') {
+  if (design === 'gold') {
     return (
       <svg className="design-bg" aria-hidden="true" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
         <rect width="400" height="800" fill={t.a} />
@@ -115,14 +112,6 @@ function SvgArt({ design }: { design: DesignId }) {
         ))}
         <rect x="14" y="14" width="372" height="772" fill="none" stroke={t.leaf} strokeWidth="1.4" opacity="0.7" />
         <rect x="20" y="20" width="360" height="760" fill="none" stroke={t.bloom} strokeWidth="0.7" opacity="0.5" />
-        {design === 'deco' && (
-          <g opacity="0.5">
-            <path d="M40 120 H360 M40 140 H360" stroke={t.leaf} strokeWidth="0.8" />
-            {[0, 1, 2, 3, 4].map((i) => (
-              <path key={i} d={`M${60 + i * 70} 100 l10 20 l-10 20 l-10 -20 Z`} fill="none" stroke={t.bloom} strokeWidth="1" />
-            ))}
-          </g>
-        )}
       </svg>
     );
   }

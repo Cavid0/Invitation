@@ -209,7 +209,6 @@ export default function InviteView({ data, preview = false, enter = false, hideM
 }
 
 function OrnamentSvg({ design }: { design: DesignId }) {
-  if (design === 'deco') return <DecoOrnament />;
   if (design === 'royal') return <RoyalOrnament />;
   if (design === 'champagne') return <BowOrnament />;
   if (design === 'pinkbow') return <PinkVineOrnament />;
@@ -226,19 +225,6 @@ function OrnamentSvg({ design }: { design: DesignId }) {
       <circle cx="136" cy="13" r="1.8" fill="var(--gold)" />
       <path d="M96 13 c3 -4 6 -4 8 0" stroke="var(--gold)" strokeWidth="0.9" />
       <path d="M144 13 c3 -4 6 -4 8 0" stroke="var(--gold)" strokeWidth="0.9" />
-    </svg>
-  );
-}
-
-function DecoOrnament() {
-  return (
-    <svg viewBox="0 0 240 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 15 H84 M156 15 H236" stroke="var(--gold)" strokeWidth="1.1" />
-      <path d="M10 20 L20 20 M220 20 L230 20 M14 10 L20 10 M220 10 L226 10" stroke="var(--gold)" strokeWidth="0.8" opacity="0.7" />
-      <path d="M96 15 C94.4 13 91.4 13.6 91.4 16 C91.4 17.8 93.6 19.4 96 20.8 C98.4 19.4 100.6 17.8 100.6 16 C100.6 13.6 97.6 13 96 15 Z" fill="var(--gold)" />
-      <path d="M144 15 C142.4 13 139.4 13.6 139.4 16 C139.4 17.8 141.6 19.4 144 20.8 C146.4 19.4 148.6 17.8 148.6 16 C148.6 13.6 145.6 13 144 15 Z" fill="var(--gold)" opacity="0.85" />
-      <path d="M104 15 h4 M132 15 h4" stroke="var(--gold)" strokeWidth="1.2" />
-      <path d="M108 8 l4 6 l-4 6 l-4 -6 Z M132 8 l4 6 l-4 6 l-4 -6 Z" stroke="var(--gold)" strokeWidth="0.9" opacity="0.75" />
     </svg>
   );
 }
