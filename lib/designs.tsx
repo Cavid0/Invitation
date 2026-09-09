@@ -318,28 +318,28 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   },
   pinkbow: {
     local: '/bg/pinkbow.jpg',
-    remote: 'https://images.unsplash.com/photo-1707398254267-4f60e06a9b9d?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(253, 244, 244, 0.62), rgba(253, 244, 244, 0.5) 45%, rgba(253, 244, 244, 0.66))'
+    remote: '/bg/pinkbow.jpg',
+    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.66) 42%, rgba(255, 255, 255, 0.8))'
   },
   embroidery: {
     local: '/bg/embroidery.jpg',
-    remote: 'https://images.unsplash.com/photo-1636477889313-a8f8e5f0779a?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(247, 241, 230, 0.66), rgba(247, 241, 230, 0.54) 45%, rgba(247, 241, 230, 0.7))'
+    remote: '/bg/embroidery.jpg',
+    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68) 42%, rgba(255, 255, 255, 0.82))'
   },
   swan: {
     local: '/bg/swan.jpg',
-    remote: 'https://images.unsplash.com/photo-1764385960067-188cc7744961?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(251, 246, 236, 0.56), rgba(251, 246, 236, 0.44) 45%, rgba(251, 246, 236, 0.62))'
+    remote: '/bg/swan.jpg',
+    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.58) 42%, rgba(255, 255, 255, 0.74))'
   },
   linenarch: {
     local: '/bg/linenarch.jpg',
-    remote: 'https://images.unsplash.com/photo-1528458909336-e7a0adfed0a5?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(246, 243, 236, 0.72), rgba(246, 243, 236, 0.6) 45%, rgba(246, 243, 236, 0.76))'
+    remote: '/bg/linenarch.jpg',
+    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.66) 42%, rgba(255, 255, 255, 0.8))'
   },
   ribbon: {
     local: '/bg/ribbon.jpg',
-    remote: 'https://images.unsplash.com/photo-1740083652921-6ef7736d31eb?auto=format&fit=crop&w=1600&q=80',
-    veil: 'linear-gradient(180deg, rgba(251, 238, 240, 0.66), rgba(251, 238, 240, 0.54) 45%, rgba(251, 238, 240, 0.7))'
+    remote: '/bg/ribbon.jpg',
+    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.64) 42%, rgba(255, 255, 255, 0.78))'
   }
 };
 

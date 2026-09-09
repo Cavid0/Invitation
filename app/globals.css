@@ -608,95 +608,60 @@ a { color: inherit; }
 .invite[data-design='botanical'] .inv-names { text-shadow: none; }
 .invite[data-design='botanical'] .emblem-svg { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06)); }
 
-/* ===== 5 yeni WhatsApp şablonları ===== */
-/* 1. Pink Bow Classic Floral — relyef çərçivə + vine fon */
+/* ===== 5 WhatsApp şablonu — real şəkil fon + mətn çərçivə içində ===== */
+/* 1. Pink Bow — şəkildə nəhəng relyef çərçivə var (x 15-85%, y 15-85%) */
+.invite[data-design='pinkbow'] .invite-main { padding-top: 24%; padding-left: 22%; padding-right: 22%; }
+.invite[data-design='pinkbow'] .emblem-section { display: none; }
 .invite[data-design='pinkbow'] .countdown-card,
-.invite[data-design='pinkbow'] .venue-card {
-  border-radius: 10px;
-  background-image: linear-gradient(rgba(255, 254, 252, 0.92), rgba(255, 254, 252, 0.92)), url('/openings/envelope_paper_texture.jpg');
-  background-size: auto, 300px;
-  border: 1.5px solid rgba(217, 140, 164, 0.55);
-  box-shadow: 0 20px 40px -15px rgba(120, 60, 80, 0.18), inset 0 0 0 4px rgba(255, 255, 255, 0.85), inset 0 0 0 5.5px rgba(217, 140, 164, 0.3);
-}
-.invite[data-design='pinkbow'] .cd-cell { border-radius: 6px; background: rgba(255, 252, 252, 0.85); }
-.invite[data-design='pinkbow'] .venue-title { font-family: var(--font-cormorant); font-style: italic; letter-spacing: 0.06em; color: var(--gold-deep); }
-.invite[data-design='pinkbow'] .btn-map { border-radius: 999px; }
+.invite[data-design='pinkbow'] .venue-card { background: transparent; border: none; box-shadow: none; }
+.invite[data-design='pinkbow'] .countdown-card::after,
+.invite[data-design='pinkbow'] .venue-card::after { display: none; }
+.invite[data-design='pinkbow'] .cd-cell { background: rgba(255, 252, 252, 0.82); border-radius: 8px; }
+.invite[data-design='pinkbow'] .venue-title { font-family: var(--font-cormorant); font-style: italic; color: var(--gold-deep); }
 
-/* 2. Sculpted Arch Embroidery — tağ kart + gips relyef */
+/* 2. Embroidery — arka içi təmiz krem (x 30-72%, y 17-60%) */
+.invite[data-design='embroidery'] .invite-main { padding-top: 22%; padding-left: 26%; padding-right: 26%; }
+.invite[data-design='embroidery'] .emblem-section { display: none; }
 .invite[data-design='embroidery'] .countdown-card,
-.invite[data-design='embroidery'] .venue-card {
-  border-radius: 999px 999px 12px 12px;
-  border: 1px solid rgba(217, 180, 91, 0.5);
-  background-image: linear-gradient(rgba(253, 250, 243, 0.9), rgba(253, 250, 243, 0.9)), url('/openings/envelope_paper_texture.jpg');
-  background-size: auto, 300px;
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.9), inset 0 -14px 26px rgba(150, 120, 70, 0.12), 0 20px 40px -15px rgba(100, 80, 40, 0.2);
-  padding-top: clamp(26px, 7vw, 36px);
-}
+.invite[data-design='embroidery'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
 .invite[data-design='embroidery'] .countdown-card::after,
-.invite[data-design='embroidery'] .venue-card::after {
-  content: '';
-  position: absolute;
-  inset: 7px 7px 7px 7px;
-  border-radius: 999px 999px 8px 8px;
-  border: 1px solid rgba(217, 180, 91, 0.32);
-  pointer-events: none;
-}
+.invite[data-design='embroidery'] .venue-card::after { display: none; }
+.invite[data-design='embroidery'] .cd-cell { background: rgba(253, 250, 243, 0.85); border-radius: 6px; }
 .invite[data-design='embroidery'] .venue-title { font-family: var(--font-serif); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; }
-.invite[data-design='embroidery'] .cd-cell { border-radius: 6px 6px 4px 4px; background: rgba(255, 252, 244, 0.8); }
-.invite[data-design='embroidery'] .btn-map { border-radius: 999px 999px 8px 8px; }
 
-/* 3. Swan Lake Romance — qızıl-gümüşü ikili haşiyə + oil fon */
+/* 3. Swan — üst 26% göl mənzərəsi, kart zonası (x 12-88%, y 26-85%) */
+.invite[data-design='swan'] .invite-main { padding-top: 32%; padding-left: 20%; padding-right: 20%; }
+.invite[data-design='swan'] .emblem-section { display: none; }
 .invite[data-design='swan'] .countdown-card,
-.invite[data-design='swan'] .venue-card {
-  border-radius: 4px;
-  border: 1.5px solid var(--gold);
-  outline: 1px solid rgba(176, 160, 130, 0.5);
-  outline-offset: 3px;
-  background-image: linear-gradient(rgba(255, 253, 246, 0.93), rgba(255, 253, 246, 0.93)), url('/openings/envelope_paper_texture.jpg');
-  background-size: auto, 300px;
-  box-shadow: 0 20px 40px -15px rgba(90, 70, 30, 0.25);
-}
-.invite[data-design='swan'] .venue-title { font-family: var(--font-royal); font-size: 1.5rem; letter-spacing: 0.02em; color: var(--gold-deep); }
+.invite[data-design='swan'] .venue-card { background: rgba(255, 253, 246, 0.55); border: none; box-shadow: none; border-radius: 4px; }
+.invite[data-design='swan'] .countdown-card::after,
+.invite[data-design='swan'] .venue-card::after { display: none; }
+.invite[data-design='swan'] .cd-cell { background: rgba(255, 253, 246, 0.85); border-radius: 3px; }
+.invite[data-design='swan'] .venue-title { font-family: var(--font-royal); font-size: 1.5rem; color: var(--gold-deep); }
 .invite[data-design='swan'] .cd-title { font-family: var(--font-royal); font-size: 1.4rem; }
-.invite[data-design='swan'] .cd-cell { border-radius: 3px; background: rgba(255, 253, 246, 0.85); }
-.invite[data-design='swan'] .btn-map { border-radius: 3px; letter-spacing: 0.06em; }
 
-/* 4. Botanical Arch Framing — kətan + ikiqat qızıl arka */
+/* 4. Linen Arch — arka üst 25%, mərkəz ağ zolaq (x 15-85%) */
+.invite[data-design='linenarch'] .invite-main { padding-top: 30%; padding-left: 22%; padding-right: 22%; }
+.invite[data-design='linenarch'] .emblem-section { display: none; }
 .invite[data-design='linenarch'] .countdown-card,
-.invite[data-design='linenarch'] .venue-card {
-  border-radius: 999px 999px 6px 6px;
-  border: 1px solid rgba(184, 146, 62, 0.55);
-  background-image: linear-gradient(rgba(253, 251, 246, 0.88), rgba(253, 251, 246, 0.88)), url('/openings/envelope_paper_texture.jpg');
-  background-size: auto, 340px;
-  box-shadow: 0 20px 40px -15px rgba(80, 60, 40, 0.16);
-}
+.invite[data-design='linenarch'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
 .invite[data-design='linenarch'] .countdown-card::before,
-.invite[data-design='linenarch'] .venue-card::before {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border-radius: 999px 999px 4px 4px;
-  border: 1px solid rgba(184, 146, 62, 0.28);
-  pointer-events: none;
-}
+.invite[data-design='linenarch'] .countdown-card::after,
+.invite[data-design='linenarch'] .venue-card::before,
+.invite[data-design='linenarch'] .venue-card::after { display: none; }
+.invite[data-design='linenarch'] .cd-cell { background: rgba(253, 251, 246, 0.85); border-radius: 4px; }
 .invite[data-design='linenarch'] .venue-title { font-family: var(--font-serif); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); }
-.invite[data-design='linenarch'] .venue-place { font-family: var(--font-cormorant); font-size: 1.06rem; letter-spacing: 0.04em; }
-.invite[data-design='linenarch'] .cd-cell { border-radius: 4px; background: rgba(255, 253, 248, 0.75); }
-.invite[data-design='linenarch'] .btn-map { border-radius: 999px 999px 4px 4px; letter-spacing: 0.05em; }
+.invite[data-design='linenarch'] .venue-place { font-family: var(--font-cormorant); font-size: 1.06rem; }
 
-/* 5. Watercolor Ribbon Arch — pastel tağ blok */
+/* 5. Ribbon — akvarel üst 18%, tağ blok (x 8-92%, y 21-83%) */
+.invite[data-design='ribbon'] .invite-main { padding-top: 26%; padding-left: 18%; padding-right: 18%; }
+.invite[data-design='ribbon'] .emblem-section { display: none; }
 .invite[data-design='ribbon'] .countdown-card,
-.invite[data-design='ribbon'] .venue-card {
-  border-radius: 999px 999px 14px 14px;
-  border: 1px solid rgba(227, 167, 184, 0.6);
-  background-image: linear-gradient(rgba(255, 251, 250, 0.86), rgba(255, 246, 248, 0.86)), url('/openings/envelope_paper_texture.jpg');
-  background-size: auto, 300px;
-  box-shadow: 0 20px 40px -15px rgba(150, 80, 100, 0.16), inset 0 1px 4px rgba(255, 255, 255, 0.9);
-}
+.invite[data-design='ribbon'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
+.invite[data-design='ribbon'] .countdown-card::after,
+.invite[data-design='ribbon'] .venue-card::after { display: none; }
+.invite[data-design='ribbon'] .cd-cell { background: rgba(255, 250, 250, 0.85); border-radius: 8px; }
 .invite[data-design='ribbon'] .venue-title { font-family: var(--font-script); color: var(--gold-deep); }
-.invite[data-design='ribbon'] .cd-title { font-family: var(--font-script); }
-.invite[data-design='ribbon'] .cd-cell { border-radius: 8px 8px 5px 5px; background: rgba(255, 250, 250, 0.85); }
-.invite[data-design='ribbon'] .btn-map { border-radius: 999px; }
 
 /* ============ CATALOG ============ */
 .catalog { min-height: 100dvh; }
