@@ -279,6 +279,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
   }
 
   async function uploadAudio(file: File) {
+    if (file.size > 4_500_000) { setError(t.musicTooBig); return; }
     setAudioUploading(true);
     setError('');
     try {
@@ -286,9 +287,9 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
       fd.append('file', file);
       const res = await fetch('/api/upload-audio', { method: 'POST', body: fd });
       const j = await res.json();
-      if (j.ok && j.url) {
-        setMusicUrl(j.url);
-        setMusicCheck({ status: 'ok' });
+      if (j.ok && j.pathname) {
+        setMusicUrl(`blob:${j.pathname}`);
+        setMusicCheck({ status: 'idle' });
       } else if (j.reason === 'boyuk') {
         setError(t.musicTooBig);
       } else {

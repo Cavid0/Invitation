@@ -3,7 +3,7 @@ import { put } from '@vercel/blob';
 
 export const runtime = 'nodejs';
 
-const MAX_BYTES = 8 * 1024 * 1024; // 8MB
+const MAX_BYTES = 4_500_000; // Vercel serverless body limiti 4.5MB
 
 export async function GET() {
   return NextResponse.json({ configured: Boolean(process.env.BLOB_READ_WRITE_TOKEN) });
@@ -28,11 +28,11 @@ export async function POST(req: NextRequest) {
     }
     const safe = file.name.replace(/[^\w.-]+/g, '-').slice(-60) || 'audio.mp3';
     const blob = await put(`wedding-music/${Date.now()}-${safe}`, file, {
-      access: 'public',
+      access: 'private',
       addRandomSuffix: true,
       token: process.env.BLOB_READ_WRITE_TOKEN
     });
-    return NextResponse.json({ ok: true, url: blob.url, size: file.size });
+    return NextResponse.json({ ok: true, url: blob.url, pathname: blob.pathname, size: file.size });
   } catch (e) {
     return NextResponse.json(
       { ok: false, reason: e instanceof Error ? e.message : 'yukleme-xetasi' },

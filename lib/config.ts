@@ -103,15 +103,24 @@ export const MUSIC_BY_CODE: Record<string, MusicPreset> = Object.fromEntries(
   MUSIC_PRESETS.map((m) => [m.code, m])
 );
 
-/** musicUrl → saxlama dəyəri: preset kodu (m=c1) və ya xarici URL */
+/** musicUrl → saxlama dəyəri: preset kodu (m=c1), blob (blob:pathname) və ya xarici URL */
 export function musicStorageValue(url: string): string {
   for (const m of MUSIC_PRESETS) if (m.src === url) return `m=${m.code}`;
+  return url;
+}
+
+/** Blob pathname-i MusicToggle üçün oxunaqlı URL-ə çevirir */
+export function musicPlaybackSrc(url: string): string {
+  if (url.startsWith('blob:')) {
+    return `/api/blob-audio?path=${encodeURIComponent(url.slice(5))}`;
+  }
   return url;
 }
 
 /** saxlama dəyəri → musicUrl */
 export function musicFromStorageValue(v: string | undefined | null): string {
   if (!v) return DEFAULT_MUSIC;
+  if (v.startsWith('blob:')) return v;
   const mm = /^m=(\w{2})$/.exec(v.trim());
   if (mm && MUSIC_BY_CODE[mm[1]]) return MUSIC_BY_CODE[mm[1]].src;
   if (/^https?:\//.test(v)) return v;

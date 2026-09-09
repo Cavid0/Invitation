@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { Lang } from '@/lib/config';
-import { DEFAULT_MUSIC } from '@/lib/config';
+import { DEFAULT_MUSIC, musicPlaybackSrc } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 
 export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang: Lang }) {
@@ -12,10 +12,10 @@ export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang
   const stateRef = useRef({ unlocked: false, want: false });
 
   useEffect(() => {
-    const audio = new Audio(musicUrl || DEFAULT_MUSIC);
+    const audio = new Audio(musicPlaybackSrc(musicUrl || DEFAULT_MUSIC));
     audio.loop = true;
     // xarici linklərdə trafikə qənaət: yalnız metadata oxunur
-    audio.preload = musicUrl && !musicUrl.startsWith('/') ? 'metadata' : 'auto';
+    audio.preload = musicUrl && !musicUrl.startsWith('/') && !musicUrl.startsWith('blob:') ? 'metadata' : 'auto';
     audio.volume = 0;
     // yüklənməyən səs → ölü buton əvəzinə butonu tam gizlət
     audio.onerror = () => {
