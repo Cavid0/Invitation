@@ -11,6 +11,7 @@ import Hearts from './Hearts';
 import Countdown from './Countdown';
 import MusicToggle from './MusicToggle';
 import MapEmbed from './MapEmbed';
+import GalleryView from './GalleryView';
 
 interface InviteViewProps {
   data: WeddingData;
@@ -163,6 +164,10 @@ export default function InviteView({ data, preview = false, enter = false, hideM
         <section className="emblem-section reveal">
           <DesignEmblem design={data.design} initials={initials} />
         </section>
+
+        {(data.design === 'memories' || data.design === 'album' || data.design === 'cinema') && (
+          <GalleryView design={data.design} gallery={data.gallery} />
+        )}
 
         <Countdown dateISO={data.dateISO} time={data.time} lang={data.lang} />
 

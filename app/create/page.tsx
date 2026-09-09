@@ -5,6 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import 'leaflet/dist/leaflet.css';
 import DesignPreview from '@/components/preview/DesignPreview';
 import LivePreviewModal from '@/components/preview/LivePreviewModal';
+import SiteFooter from '@/components/shared/SiteFooter';
+import { GALLERY_DESIGNS, GALLERY_MAX_SLOTS, GALLERY_MAX_ITEM_KB, GALLERY_MAX_TOTAL_KB } from '@/lib/config';
 import {
   DEFAULT_MUSIC,
   OPENING_IDS, DESIGN_IDS,
@@ -43,6 +45,41 @@ function BuilderPage() {
   const [musicUrl, setMusicUrl] = useState('');
   const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
   const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
+  const [gallery, setGallery] = useState<string[]>([]);
+  const [galleryErr, setGalleryErr] = useState('');
+
+  async function addGalleryPhoto(slot: number, file: File) {
+    setGalleryErr('');
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(); img.src = url; });
+    const maxSide = 1000;
+    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d')?.drawImage(img, 0, 0, w, h);
+    URL.revokeObjectURL(url);
+    let q = 0.72, dataUrl = canvas.toDataURL('image/jpeg', q);
+    while (dataUrl.length * 0.75 / 1024 > GALLERY_MAX_ITEM_KB && q > 0.4) {
+      q -= 0.1;
+      dataUrl = canvas.toDataURL('image/jpeg', q);
+    }
+    const next = [...gallery];
+    next[slot] = dataUrl;
+    const totalKb = next.reduce((s, x) => s + (x ? x.length * 0.75 / 1024 : 0), 0);
+    if (totalKb > GALLERY_MAX_TOTAL_KB) {
+      setGalleryErr(t.galleryTooBig);
+      return;
+    }
+    setGallery(next);
+  }
+
+  function removeGalleryPhoto(slot: number) {
+    const next = [...gallery];
+    next[slot] = undefined as unknown as string;
+    setGallery(next.filter((x) => x !== undefined));
+  }
   const [slug, setSlug] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
   const [error, setError] = useState('');
@@ -208,7 +245,8 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     venueName: venueName.trim(),
     lat, lng, placeQuery: placeQuery.trim(),
     musicUrl: musicUrl.trim(),
-    opening, design, lang
+    opening, design, lang,
+    ...(GALLERY_DESIGNS.includes(design) && gallery.length ? { gallery } : {})
   };
 
   async function create() {
@@ -281,7 +319,8 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               dateISO, time,
               venueName: venueName.trim(),
               lat, lng, placeQuery: placeQuery.trim(),
-              musicUrl: musicUrl.trim()
+              musicUrl: musicUrl.trim(),
+              gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
             }}
           />
         </aside>
@@ -360,6 +399,40 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
           </button>
         </section>
 
+        {GALLERY_DESIGNS.includes(design) && (
+          <section className="bcard">
+            <h2 className="bcard-title"><span className="n">3</span> {t.galleryUpload}</h2>
+            <p className="gallery-hint">{t.galleryHint}</p>
+            <div className="gallery-slots">
+              {Array.from({ length: GALLERY_MAX_SLOTS }).map((_, i) => (
+                <label key={i} className={`gallery-slot ${gallery[i] ? 'filled' : ''}`} style={gallery[i] ? { backgroundImage: `url(${gallery[i]})` } : undefined}>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                      const f = e.target.files?.[0];
+                      if (f) addGalleryPhoto(i, f);
+                      e.target.value = '';
+                    }}
+                  />
+                  {!gallery[i] && <span>+</span>}
+                  {gallery[i] && (
+                    <button
+                      type="button"
+                      className="gallery-slot-x"
+                      aria-label="remove"
+                      onClick={(ev) => { ev.preventDefault(); removeGalleryPhoto(i); }}
+                    >
+                      ×
+                    </button>
+                  )}
+                </label>
+              ))}
+            </div>
+            {galleryErr && <p className="gallery-err">{galleryErr}</p>}
+          </section>
+        )}
+
         <section className="bcard">
           <h2 className="bcard-title"><span className="n">4</span> {t.stepLink}</h2>
           <div className="field">
@@ -418,12 +491,14 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               groom: groom.trim(), bride: bride.trim(),
               dateISO, time,
               venueName: venueName.trim() || undefined,
-              musicUrl: musicUrl.trim()
+              musicUrl: musicUrl.trim(),
+              gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
             }}
             onClose={() => setTestOpen(false)}
             onSelect={() => setTestOpen(false)}
           />
         )}
+        <SiteFooter lang={lang} />
         <button className="builder-eye" type="button" aria-label={t.previewShow} onClick={() => setTestOpen(true)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
         </button>

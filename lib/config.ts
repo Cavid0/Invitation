@@ -21,7 +21,10 @@ export type DesignId =
   | 'embroidery'
   | 'swan'
   | 'linenarch'
-  | 'ribbon';
+  | 'ribbon'
+  | 'memories'
+  | 'album'
+  | 'cinema';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -37,6 +40,7 @@ export interface WeddingData {
   opening: OpeningId;
   design: DesignId;
   lang: Lang;
+  gallery?: string[];
 }
 
 export const OPENING_IDS: OpeningId[] = ['envelope', 'curtain', 'gift', 'door'];
@@ -44,8 +48,16 @@ export const DESIGN_IDS: DesignId[] = [
   'modern', 'glow', 'gold', 'burgundy', 'lilac',
   'goldrose', 'rings', 'photobg', 'emerald', 'deco',
   'teatro', 'royal', 'garden', 'beach', 'champagne', 'boho', 'botanical',
-  'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon'
+  'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon',
+  'memories', 'album', 'cinema'
 ];
+
+/** Qalereya (istifadəçi şəkil yükləməsi) olan dizaynlar */
+export const GALLERY_DESIGNS: DesignId[] = ['memories', 'album', 'cinema'];
+/** KV-də saxlanılan qalereya slot limiti (Upstash 1MB sərhədi üçün) */
+export const GALLERY_MAX_SLOTS = 6;
+export const GALLERY_MAX_ITEM_KB = 160;
+export const GALLERY_MAX_TOTAL_KB = 900;
 
 export const DEFAULT_DATA: WeddingData = {
   groom: '',

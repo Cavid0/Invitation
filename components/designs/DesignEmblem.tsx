@@ -246,6 +246,60 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
           </svg>
         </div>
       );
+    case 'memories':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <rect x="24" y="30" width="72" height="60" rx="5" stroke="var(--gold)" strokeWidth="1.6" />
+            {Array.from({ length: 5 }).map((_, i) => (
+              <circle key={i} cx={30 + i * 15} cy="34" r="2.6" fill="none" stroke="var(--gold)" strokeWidth="1" />
+            ))}
+            {Array.from({ length: 5 }).map((_, i) => (
+              <circle key={i} cx={30 + i * 15} cy="86" r="2.6" fill="none" stroke="var(--gold)" strokeWidth="1" />
+            ))}
+            <rect x="40" y="44" width="40" height="32" rx="2" fill="var(--gold)" opacity="0.22" />
+            <path d="M40 44 L80 44" stroke="var(--gold)" strokeWidth="1" />
+            <path d="M52 60 L64 52 L64 68 Z" fill="var(--gold)" />
+            <circle cx="60" cy="60" r="14" stroke="var(--gold)" strokeWidth="1.2" opacity="0.6" />
+          </svg>
+        </div>
+      );
+    case 'album':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <g transform="rotate(-6 52 62)">
+              <rect x="30" y="40" width="44" height="44" rx="2.5" fill="var(--paper-card)" stroke="var(--gold)" strokeWidth="1.2" />
+              <rect x="35" y="45" width="34" height="26" fill="var(--gold)" opacity="0.24" />
+            </g>
+            <g transform="rotate(4 70 66)">
+              <rect x="48" y="44" width="44" height="44" rx="2.5" fill="var(--paper-card)" stroke="var(--gold)" strokeWidth="1.3" />
+              <rect x="53" y="49" width="34" height="26" fill="var(--accent)" opacity="0.4" />
+              <circle cx="70" cy="62" r="6" fill="none" stroke="var(--gold)" strokeWidth="1.1" />
+              <path d="M56 84 C60 80 80 80 84 84" stroke="var(--gold)" strokeWidth="1.1" opacity="0.7" />
+            </g>
+            <path d="M40 30 h40" stroke="var(--gold)" strokeWidth="1" strokeDasharray="3 4" opacity="0.6" />
+          </svg>
+        </div>
+      );
+    case 'cinema':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <g transform="rotate(-8 60 60)">
+              <rect x="26" y="42" width="68" height="36" rx="3" fill="var(--gold)" opacity="0.16" stroke="var(--gold)" strokeWidth="1.5" />
+              <path d="M26 42 L94 42" stroke="var(--gold)" strokeWidth="1.5" />
+              <rect x="26" y="42" width="14" height="14" fill="var(--gold)" opacity="0.5" />
+              <rect x="80" y="64" width="14" height="14" fill="var(--gold)" opacity="0.5" />
+              <path d="M26 42 L50 66 M40 42 L64 66 M54 42 L78 66 M68 42 L94 66" stroke="var(--gold)" strokeWidth="1" opacity="0.55" />
+              <path d="M26 56 H94" stroke="var(--gold)" strokeWidth="1" opacity="0.4" />
+            </g>
+            <path d="M46 86 C52 90 68 90 74 86" stroke="var(--gold)" strokeWidth="1.2" strokeLinecap="round" opacity="0.8" />
+            <circle cx="46" cy="84" r="2" fill="var(--gold)" />
+            <circle cx="74" cy="84" r="2" fill="var(--gold)" />
+          </svg>
+        </div>
+      );
     case 'botanical':
       return (
         <div className={cls} aria-hidden="true">

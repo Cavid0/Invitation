@@ -26,7 +26,10 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   embroidery: { a: '#F7F1E6', b: '#EFE5D2', c: '#E2D2B8', leaf: '#C9B77E', bloom: '#D9A0B4' },
   swan: { a: '#FBF6EC', b: '#F2E6D2', c: '#E8D8BE', leaf: '#8FA37F', bloom: '#C48A9A' },
   linenarch: { a: '#F6F3EC', b: '#EAE4D6', c: '#DCD2BE', leaf: '#B4788A', bloom: '#B8923E' },
-  ribbon: { a: '#FBEEF0', b: '#F7DEE4', c: '#EFCDD8', leaf: '#A8B4A0', bloom: '#E3A7B8' }
+  ribbon: { a: '#FBEEF0', b: '#F7DEE4', c: '#EFCDD8', leaf: '#A8B4A0', bloom: '#E3A7B8' },
+  memories: { a: '#141210', b: '#1E1B18', c: '#2A241E', leaf: '#8A7A5A', bloom: '#C9A24B' },
+  album: { a: '#EFE9DC', b: '#E4DBC8', c: '#D8CCB0', leaf: '#8A9A6E', bloom: '#A89050' },
+  cinema: { a: '#0F0D0B', b: '#1A1614', c: '#262019', leaf: '#6E6248', bloom: '#D9BC7A' }
 };
 
 function Rose({ bloom, dark }: { bloom: string; dark: string }) {

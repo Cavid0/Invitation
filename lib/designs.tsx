@@ -226,6 +226,39 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--burgundy': '#D18FA4',
     '--gold-line': 'rgba(227, 167, 184, 0.45)',
     '--accent': '#A8B4A0'
+  },
+  memories: {
+    '--paper': '#141210',
+    '--paper-card': '#1E1B18',
+    '--ink': '#F2EAD9',
+    '--ink-soft': '#A89878',
+    '--gold': '#C9A24B',
+    '--gold-deep': '#D9BC7A',
+    '--burgundy': '#D9BC7A',
+    '--gold-line': 'rgba(201, 162, 75, 0.4)',
+    '--accent': '#C9A24B'
+  },
+  album: {
+    '--paper': '#EFE9DC',
+    '--paper-card': '#FBF8F0',
+    '--ink': '#3E3428',
+    '--ink-soft': '#8E8168',
+    '--gold': '#A89050',
+    '--gold-deep': '#8C7434',
+    '--burgundy': '#8C7434',
+    '--gold-line': 'rgba(168, 144, 80, 0.4)',
+    '--accent': '#5E6B52'
+  },
+  cinema: {
+    '--paper': '#0F0D0B',
+    '--paper-card': '#1A1614',
+    '--ink': '#F5EFE2',
+    '--ink-soft': '#B0A186',
+    '--gold': '#D9BC7A',
+    '--gold-deep': '#E8D5A3',
+    '--burgundy': '#E8D5A3',
+    '--gold-line': 'rgba(217, 188, 122, 0.42)',
+    '--accent': '#D9BC7A'
   }
 };
 
@@ -340,6 +373,21 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     local: '/bg/ribbon.jpg',
     remote: '/bg/ribbon.jpg',
     veil: 'none'
+  },
+  memories: {
+    local: '/bg/memories.jpg',
+    remote: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(20, 18, 16, 0.6), rgba(20, 18, 16, 0.45) 45%, rgba(20, 18, 16, 0.65))'
+  },
+  album: {
+    local: '/bg/album.jpg',
+    remote: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(239, 233, 220, 0.55), rgba(239, 233, 220, 0.42) 45%, rgba(239, 233, 220, 0.6))'
+  },
+  cinema: {
+    local: '/bg/cinema.jpg',
+    remote: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(15, 13, 11, 0.55), rgba(15, 13, 11, 0.38) 45%, rgba(15, 13, 11, 0.6))'
   }
 };
 
@@ -382,5 +430,8 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   embroidery: 'modern',
   swan: 'cool',
   linenarch: 'modern',
-  ribbon: 'script'
+  ribbon: 'script',
+  memories: 'cool',
+  album: 'flat',
+  cinema: 'cool'
 };

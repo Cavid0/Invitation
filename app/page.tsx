@@ -6,6 +6,7 @@ import { DESIGN_IDS, DesignId } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 import DesignPreview from '@/components/preview/DesignPreview';
 import LivePreviewModal from '@/components/preview/LivePreviewModal';
+import SiteFooter from '@/components/shared/SiteFooter';
 
 function Ornament() {
   return (
@@ -78,6 +79,8 @@ export default function CatalogPage() {
           onSelect={() => router.push(`/create?design=${preview}`)}
         />
       )}
+
+      <SiteFooter lang={lang} />
     </div>
   );
 }

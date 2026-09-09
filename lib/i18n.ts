@@ -48,7 +48,9 @@ export const T = {
     musicOff: 'Musiqini başlat',
     galleryTitle: 'Şablon Seç',
     gallerySub: 'Öz dəvətnaməni yarat — dizaynı seç, məlumatları doldur, linki paylaş',
-    catalogCount: '22 şablon mövcuddur',
+    siteCredit: 'Cavid tərəfindən sizin xoş gününüüzə xüsusi düzəlib',
+    siteContact: 'Web saytlar üçün əlaqə',
+    catalogCount: '25 şablon mövcuddur',
     catalogLive: 'Canlı Nümunəyə Bax',
     catalogSelect: 'Bu Dizaynı Seç',
     createTitle: 'Dəvətnamə Məlumatları',
@@ -81,7 +83,15 @@ export const T = {
     design_embroidery: 'Tikmə Arka',
     design_swan: 'Qu Gölü',
     design_linenarch: 'Kətan Arka',
-    design_ribbon: 'Akvarel Lent'
+    design_ribbon: 'Akvarel Lent',
+    design_memories: 'Xatirələr',
+    design_album: 'Albom',
+    design_cinema: 'Kino',
+    galleryTitle2: 'Xatirələrimiz',
+    galleryAdd: 'Şəkil əlavə edin',
+    galleryUpload: 'Şəkillər',
+    galleryHint: 'Slotlara klikləyib şəkil seçin (hər biri maks. 160KB)',
+    galleryTooBig: 'Şəkillərin cəmi çox böyükdür — bəzilərini silin'
   },
   en: {
     appTitle: 'Create Invitation',
@@ -130,7 +140,9 @@ export const T = {
     musicOff: 'Play music',
     galleryTitle: 'Choose a Template',
     gallerySub: 'Create your own invitation — pick a design, fill details, share the link',
-    catalogCount: '22 templates available',
+    siteCredit: 'Specially crafted for your happy day by Cavid',
+    siteContact: 'Contact for websites',
+    catalogCount: '25 templates available',
     catalogLive: 'Live Preview',
     catalogSelect: 'Select This Design',
     createTitle: 'Invitation Details',
@@ -163,7 +175,15 @@ export const T = {
     design_embroidery: 'Embroidery Arch',
     design_swan: 'Swan Lake',
     design_linenarch: 'Linen Arch',
-    design_ribbon: 'Ribbon Arch'
+    design_ribbon: 'Ribbon Arch',
+    design_memories: 'Memories',
+    design_album: 'Album',
+    design_cinema: 'Cinema',
+    galleryTitle2: 'Our Memories',
+    galleryAdd: 'Add a photo',
+    galleryUpload: 'Photos',
+    galleryHint: 'Tap a slot to pick a photo (max 160KB each)',
+    galleryTooBig: 'Photos are too large overall — remove some'
   }
 } as const;
 
