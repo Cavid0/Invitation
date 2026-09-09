@@ -434,16 +434,6 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
             <div className="field">
               <label htmlFor="tm">{t.time}</label>
               <input id="tm" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-              <div className="time-chips">
-                {['14:00', '15:00', '16:00', '17:00', '18:00', '19:00'].map((tm) => (
-                  <button
-                    key={tm}
-                    type="button"
-                    className={`tchip${time === tm ? ' on' : ''}`}
-                    onClick={() => setTime(tm)}
-                  >{tm}</button>
-                ))}
-              </div>
             </div>
           </div>
           <div className="field">
