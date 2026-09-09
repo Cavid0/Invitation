@@ -128,8 +128,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
   const leafTone = useMemo(() => {
     const map: Record<string, string> = {
       lilac: 'var(--accent)',
-      emerald: '#2C5A42',
-      photobg: 'var(--gold)'
+      emerald: '#2C5A42'
     };
     return map[data.design] || '#8FA37F';
   }, [data.design]);
