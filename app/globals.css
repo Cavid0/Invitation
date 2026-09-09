@@ -608,60 +608,90 @@ a { color: inherit; }
 .invite[data-design='botanical'] .inv-names { text-shadow: none; }
 .invite[data-design='botanical'] .emblem-svg { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06)); }
 
-/* ===== 5 WhatsApp şablonu — real şəkil fon + mətn çərçivə içində ===== */
-/* 1. Pink Bow — şəkildə nəhəng relyef çərçivə var (x 15-85%, y 15-85%) */
-.invite[data-design='pinkbow'] .invite-main { padding-top: 24%; padding-left: 22%; padding-right: 22%; }
-.invite[data-design='pinkbow'] .emblem-section { display: none; }
+/* ===== 5 WhatsApp şablonu — şəkil olduğu kimi (effektsiz), mətn çərçivə İÇİNDƏ scroll ===== */
+.invite[data-design='pinkbow'] .design-bg,
+.invite[data-design='embroidery'] .design-bg,
+.invite[data-design='swan'] .design-bg,
+.invite[data-design='linenarch'] .design-bg,
+.invite[data-design='ribbon'] .design-bg {
+  position: fixed;
+  inset: 0;
+}
+
+.invite .frame-zone {
+  position: absolute;
+  top: var(--fz-t, 12%);
+  right: var(--fz-r, 14%);
+  bottom: var(--fz-b, 12%);
+  left: var(--fz-l, 14%);
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: none;
+  margin: 0;
+}
+.invite .frame-zone::-webkit-scrollbar { display: none; }
+.invite .frame-zone > * { width: 100%; }
+
+/* bütün kart/bəzək effektləri söndürülür — şəkil özü dizayndır */
 .invite[data-design='pinkbow'] .countdown-card,
-.invite[data-design='pinkbow'] .venue-card { background: transparent; border: none; box-shadow: none; }
-.invite[data-design='pinkbow'] .countdown-card::after,
-.invite[data-design='pinkbow'] .venue-card::after { display: none; }
-.invite[data-design='pinkbow'] .cd-cell { background: rgba(255, 252, 252, 0.82); border-radius: 8px; }
-.invite[data-design='pinkbow'] .venue-title { font-family: var(--font-cormorant); font-style: italic; color: var(--gold-deep); }
-
-/* 2. Embroidery — arka içi təmiz krem (x 30-72%, y 17-60%) */
-.invite[data-design='embroidery'] .invite-main { padding-top: 22%; padding-left: 26%; padding-right: 26%; }
-.invite[data-design='embroidery'] .emblem-section { display: none; }
+.invite[data-design='pinkbow'] .venue-card,
 .invite[data-design='embroidery'] .countdown-card,
-.invite[data-design='embroidery'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
-.invite[data-design='embroidery'] .countdown-card::after,
-.invite[data-design='embroidery'] .venue-card::after { display: none; }
-.invite[data-design='embroidery'] .cd-cell { background: rgba(253, 250, 243, 0.85); border-radius: 6px; }
-.invite[data-design='embroidery'] .venue-title { font-family: var(--font-serif); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; }
-
-/* 3. Swan — üst 26% göl mənzərəsi, kart zonası (x 12-88%, y 26-85%) */
-.invite[data-design='swan'] .invite-main { padding-top: 32%; padding-left: 20%; padding-right: 20%; }
-.invite[data-design='swan'] .emblem-section { display: none; }
+.invite[data-design='embroidery'] .venue-card,
 .invite[data-design='swan'] .countdown-card,
-.invite[data-design='swan'] .venue-card { background: rgba(255, 253, 246, 0.55); border: none; box-shadow: none; border-radius: 4px; }
-.invite[data-design='swan'] .countdown-card::after,
-.invite[data-design='swan'] .venue-card::after { display: none; }
-.invite[data-design='swan'] .cd-cell { background: rgba(255, 253, 246, 0.85); border-radius: 3px; }
-.invite[data-design='swan'] .venue-title { font-family: var(--font-royal); font-size: 1.5rem; color: var(--gold-deep); }
-.invite[data-design='swan'] .cd-title { font-family: var(--font-royal); font-size: 1.4rem; }
-
-/* 4. Linen Arch — arka üst 25%, mərkəz ağ zolaq (x 15-85%) */
-.invite[data-design='linenarch'] .invite-main { padding-top: 30%; padding-left: 22%; padding-right: 22%; }
-.invite[data-design='linenarch'] .emblem-section { display: none; }
+.invite[data-design='swan'] .venue-card,
 .invite[data-design='linenarch'] .countdown-card,
-.invite[data-design='linenarch'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
+.invite[data-design='linenarch'] .venue-card,
+.invite[data-design='ribbon'] .countdown-card,
+.invite[data-design='ribbon'] .venue-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  outline: none;
+}
+.invite[data-design='pinkbow'] .countdown-card::before,
+.invite[data-design='pinkbow'] .countdown-card::after,
+.invite[data-design='pinkbow'] .venue-card::before,
+.invite[data-design='pinkbow'] .venue-card::after,
+.invite[data-design='embroidery'] .countdown-card::after,
+.invite[data-design='embroidery'] .venue-card::after,
 .invite[data-design='linenarch'] .countdown-card::before,
 .invite[data-design='linenarch'] .countdown-card::after,
 .invite[data-design='linenarch'] .venue-card::before,
-.invite[data-design='linenarch'] .venue-card::after { display: none; }
-.invite[data-design='linenarch'] .cd-cell { background: rgba(253, 251, 246, 0.85); border-radius: 4px; }
-.invite[data-design='linenarch'] .venue-title { font-family: var(--font-serif); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); }
-.invite[data-design='linenarch'] .venue-place { font-family: var(--font-cormorant); font-size: 1.06rem; }
-
-/* 5. Ribbon — akvarel üst 18%, tağ blok (x 8-92%, y 21-83%) */
-.invite[data-design='ribbon'] .invite-main { padding-top: 26%; padding-left: 18%; padding-right: 18%; }
-.invite[data-design='ribbon'] .emblem-section { display: none; }
-.invite[data-design='ribbon'] .countdown-card,
-.invite[data-design='ribbon'] .venue-card { background: transparent; border: none; box-shadow: none; border-radius: 0; }
+.invite[data-design='linenarch'] .venue-card::after,
 .invite[data-design='ribbon'] .countdown-card::after,
 .invite[data-design='ribbon'] .venue-card::after { display: none; }
-.invite[data-design='ribbon'] .cd-cell { background: rgba(255, 250, 250, 0.85); border-radius: 8px; }
+.invite[data-design='pinkbow'] .cd-cell,
+.invite[data-design='embroidery'] .cd-cell,
+.invite[data-design='swan'] .cd-cell,
+.invite[data-design='linenarch'] .cd-cell,
+.invite[data-design='ribbon'] .cd-cell { background: transparent; border: none; border-radius: 0; }
+
+/* emblemlər gizli — şəkillərdə onsuz bow/qu quşusu/buket var */
+.invite[data-design='pinkbow'] .emblem-section,
+.invite[data-design='embroidery'] .emblem-section,
+.invite[data-design='swan'] .emblem-section,
+.invite[data-design='linenarch'] .emblem-section,
+.invite[data-design='ribbon'] .emblem-section { display: none; }
+
+/* tipografiya uyğunlaşdırmaları */
+.invite[data-design='pinkbow'] .venue-title { font-family: var(--font-cormorant); font-style: italic; color: var(--gold-deep); }
+.invite[data-design='embroidery'] .venue-title { font-family: var(--font-serif); font-size: 0.8rem; letter-spacing: 0.28em; text-transform: uppercase; }
+.invite[data-design='swan'] .venue-title { font-family: var(--font-royal); font-size: 1.5rem; color: var(--gold-deep); }
+.invite[data-design='swan'] .cd-title { font-family: var(--font-royal); font-size: 1.4rem; }
+.invite[data-design='linenarch'] .venue-title { font-family: var(--font-serif); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-deep); }
+.invite[data-design='linenarch'] .venue-place { font-family: var(--font-cormorant); font-size: 1.06rem; }
 .invite[data-design='ribbon'] .venue-title { font-family: var(--font-script); color: var(--gold-deep); }
+.invite[data-design='ribbon'] .cd-title { font-family: var(--font-script); }
+.invite[data-design='pinkbow'] .btn-map,
+.invite[data-design='ribbon'] .btn-map { border-radius: 999px; }
 
 /* ============ CATALOG ============ */
 .catalog { min-height: 100dvh; }

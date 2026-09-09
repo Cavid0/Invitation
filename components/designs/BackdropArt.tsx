@@ -196,7 +196,7 @@ export default function BackdropArt({ design }: { design: DesignId }) {
   if (stage === 'svg') return <SvgArt design={design} />;
 
   return (
-    <div className="design-bg design-bg-photo">
+    <div className={`design-bg design-bg-photo ${bg.veil === 'none' ? 'design-bg-plain' : ''}`}>
       <img
         src={stage === 'local' ? bg.local : bg.remote}
         alt=""
@@ -204,7 +204,7 @@ export default function BackdropArt({ design }: { design: DesignId }) {
         loading="lazy"
         onError={() => setStage(stage === 'local' ? 'remote' : 'svg')}
       />
-      <div className="design-veil" style={{ background: bg.veil }} />
+      {bg.veil !== 'none' && <div className="design-veil" style={{ background: bg.veil }} />}
     </div>
   );
 }

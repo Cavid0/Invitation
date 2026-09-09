@@ -1,9 +1,9 @@
 'use client';
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DesignId, WeddingData } from '@/lib/config';
 import { formatEventDate } from '@/lib/config';
-import { DESIGN_TOKENS, DESIGN_FONT } from '@/lib/designs';
+import { DESIGN_TOKENS, DESIGN_FONT, DESIGN_BG, FRAME_ZONE } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
 import BackdropArt from '@/components/designs/BackdropArt';
 import DesignEmblem from '@/components/designs/DesignEmblem';
@@ -61,6 +61,69 @@ export default function InviteView({ data, preview = false, enter = false, hideM
     return () => io.disconnect();
   }, [preview]);
 
+  const zone = FRAME_ZONE[data.design] ?? null;
+  const [imgSize, setImgSize] = useState<{ w: number; h: number } | null>(null);
+
+  useEffect(() => {
+    if (!zone) return;
+    let alive = true;
+    const im = new Image();
+    im.onload = () => { if (alive) setImgSize({ w: im.naturalWidth, h: im.naturalHeight }); };
+    im.onerror = () => { if (alive) setImgSize(null); };
+    im.src = DESIGN_BG[data.design]?.local || '';
+    return () => { alive = false; };
+  }, [data.design, zone]);
+
+  const applyFrameZone = useCallback(() => {
+    const root = rootRef.current;
+    if (!root || !zone) return;
+    if (!imgSize) {
+      root.style.removeProperty('--fz-t');
+      root.style.removeProperty('--fz-r');
+      root.style.removeProperty('--fz-b');
+      root.style.removeProperty('--fz-l');
+      return;
+    }
+    const bgEl = root.querySelector<HTMLElement>('.design-bg');
+    const rect = (bgEl || root).getBoundingClientRect();
+    const boxW = rect.width || window.innerWidth;
+    const boxH = rect.height || window.innerHeight;
+    // object-fit: cover riyaziyyatı
+    const scale = Math.max(boxW / imgSize.w, boxH / imgSize.h);
+    const dispW = imgSize.w * scale;
+    const dispH = imgSize.h * scale;
+    const offX = (boxW - dispW) / 2;
+    const offY = (boxH - dispH) / 2;
+    const px = (fx: number) => offX + (dispW * fx) / 100;
+    const py = (fy: number) => offY + (dispH * fy) / 100;
+    const t0 = Math.max(py(zone.y0), 0);
+    const b0 = Math.max(boxH - py(zone.y1), 0);
+    const l0 = Math.max(px(zone.x0), 0);
+    const r0 = Math.max(boxW - px(zone.x1), 0);
+    root.style.setProperty('--fz-t', `${Math.round(t0)}px`);
+    root.style.setProperty('--fz-r', `${Math.round(r0)}px`);
+    root.style.setProperty('--fz-b', `${Math.round(b0)}px`);
+    root.style.setProperty('--fz-l', `${Math.round(l0)}px`);
+  }, [imgSize, zone]);
+
+  useEffect(() => {
+    if (!zone) return;
+    applyFrameZone();
+    const bgEl = rootRef.current?.querySelector<HTMLElement>('.design-bg');
+    let ro: ResizeObserver | null = null;
+    if ('ResizeObserver' in window && bgEl) {
+      ro = new ResizeObserver(applyFrameZone);
+      ro.observe(bgEl);
+    }
+    window.addEventListener('resize', applyFrameZone);
+    const id = window.setTimeout(applyFrameZone, 350);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', applyFrameZone);
+      window.clearTimeout(id);
+    };
+  }, [applyFrameZone, zone]);
+
   const leafTone = useMemo(() => {
     const map: Record<string, string> = {
       lilac: 'var(--accent)',
@@ -87,7 +150,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
       {!preview && <Hearts color="var(--gold)" />}
       <BackdropArt design={data.design} />
 
-      <main className="invite-main">
+      <main className={`invite-main ${zone ? 'frame-zone' : ''}`}>
         <header className="inv-header reveal in">
           <p className="inv-eyebrow">{t.guestsEyebrow}</p>
           <h1 className={`inv-names ${DESIGN_FONT[data.design]}`}>{names}</h1>

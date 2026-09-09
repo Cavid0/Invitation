@@ -319,27 +319,27 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   pinkbow: {
     local: '/bg/pinkbow.jpg',
     remote: '/bg/pinkbow.jpg',
-    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.66) 42%, rgba(255, 255, 255, 0.8))'
+    veil: 'none'
   },
   embroidery: {
     local: '/bg/embroidery.jpg',
     remote: '/bg/embroidery.jpg',
-    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68) 42%, rgba(255, 255, 255, 0.82))'
+    veil: 'none'
   },
   swan: {
     local: '/bg/swan.jpg',
     remote: '/bg/swan.jpg',
-    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.58) 42%, rgba(255, 255, 255, 0.74))'
+    veil: 'none'
   },
   linenarch: {
     local: '/bg/linenarch.jpg',
     remote: '/bg/linenarch.jpg',
-    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.66) 42%, rgba(255, 255, 255, 0.8))'
+    veil: 'none'
   },
   ribbon: {
     local: '/bg/ribbon.jpg',
     remote: '/bg/ribbon.jpg',
-    veil: 'linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(255, 255, 255, 0.64) 42%, rgba(255, 255, 255, 0.78))'
+    veil: 'none'
   }
 };
 
@@ -350,6 +350,15 @@ export function designWash(id: DesignId): string {
     ? 'linear-gradient(180deg, rgba(26, 20, 14, 0.99), rgba(15, 11, 8, 0.99))'
     : 'linear-gradient(180deg, rgba(248, 242, 231, 0.99), rgba(238, 228, 209, 0.99))';
 }
+
+/** Çərçivə/arka İÇİ mətn sahəsi (şəkil nisbətində %) — bot analizindən. null = adi layout */
+export const FRAME_ZONE: Partial<Record<DesignId, { x0: number; y0: number; x1: number; y1: number } | null>> = {
+  pinkbow: { x0: 17, y0: 17, x1: 83, y1: 83 },
+  embroidery: { x0: 30, y0: 16, x1: 72, y1: 62 },
+  swan: { x0: 14, y0: 28, x1: 86, y1: 80 },
+  linenarch: { x0: 18, y0: 27, x1: 82, y1: 83 },
+  ribbon: { x0: 14, y0: 24, x1: 88, y1: 80 }
+};
 
 export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'> = {
   modern: 'modern',
