@@ -31,7 +31,7 @@ export default function OpeningEnvelope({ monogram, spark, onDone }: { monogram?
           <div className="env-back grain" />
           <div className="env-card">
             <div className="env-card-inner grain">
-              <div className="env-card-frame" />
+              <div className="env-foil-frame" />
               <div className="env-card-orn">
                 <svg viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <text x="60" y="26" textAnchor="middle" fontSize="17" fontFamily="Georgia, 'Times New Roman', serif" fill="#96762E" letterSpacing="1.5">{mono}</text>
@@ -56,15 +56,15 @@ export default function OpeningEnvelope({ monogram, spark, onDone }: { monogram?
                   <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" />
                 </filter>
                 <radialGradient id="waxSheen" cx="0.34" cy="0.26" r="0.8">
-                  <stop offset="0" stopColor="#F0DFAE" />
-                  <stop offset="0.38" stopColor="#C9A24B" />
-                  <stop offset="0.78" stopColor="#96762E" />
-                  <stop offset="1" stopColor="#6E541E" />
+                  <stop offset="0" stopColor="#B0405C" />
+                  <stop offset="0.38" stopColor="#8A2B44" />
+                  <stop offset="0.78" stopColor="#66182D" />
+                  <stop offset="1" stopColor="#430F1E" />
                 </radialGradient>
               </defs>
               <g filter="url(#waxRough)">
                 <path d="M20 33 C11 26 4.5 21 4.5 13.5 4.5 8.6 8.2 6 11.9 6 c3.4 0 6.2 1.9 8.1 4.6 C21.9 7.9 24.7 6 28.1 6 31.8 6 35.5 8.6 35.5 13.5 35.5 21 29 26 20 33 Z" fill="url(#waxSheen)" />
-                <path d="M20 31.4 C12.2 25.2 6.4 20.6 6.4 13.8 6.4 9.6 9.4 7.4 12.4 7.4 c3 0 5.6 1.7 7.6 4.4 2-2.7 4.6-4.4 7.6-4.4 3 0 6 2.2 6 6.4 0 6.8-5.8 11.4-13.6 17.6 Z" fill="none" stroke="rgba(58, 40, 10, 0.35)" strokeWidth="0.7" />
+                <path d="M20 31.4 C12.2 25.2 6.4 20.6 6.4 13.8 6.4 9.6 9.4 7.4 12.4 7.4 c3 0 5.6 1.7 7.6 4.4 2-2.7 4.6-4.4 7.6-4.4 3 0 6 2.2 6 6.4 0 6.8-5.8 11.4-13.6 17.6 Z" fill="none" stroke="rgba(40, 8, 18, 0.45)" strokeWidth="0.7" />
               </g>
               <text x="20" y="24.5" textAnchor="middle" fontSize="9" fontFamily="Georgia, serif" fill="#F6ECD4" style={{ filter: 'drop-shadow(0 0.5px 0.5px rgba(70, 50, 12, 0.8))' }}>{mono}</text>
             </svg>

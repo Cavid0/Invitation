@@ -20,7 +20,8 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   garden: { a: '#FBF9F2', b: '#F2F1E4', c: '#E7EAD4', leaf: '#8A9A5B', bloom: '#C77B96' },
   beach: { a: '#FBFAF6', b: '#EEF4F6', c: '#DDEBEF', leaf: '#6FA3B8', bloom: '#E0B36A' },
   champagne: { a: '#FDF9F1', b: '#F6EFDF', c: '#EDE3CC', leaf: '#C9B27E', bloom: '#D9A85C' },
-  boho: { a: '#FAF3EA', b: '#F3E8D8', c: '#EADCC6', leaf: '#C09058', bloom: '#B5714F' }
+  boho: { a: '#FAF3EA', b: '#F3E8D8', c: '#EADCC6', leaf: '#C09058', bloom: '#B5714F' },
+  botanical: { a: '#FAF8F5', b: '#F2F0E6', c: '#E6E8D8', leaf: '#93A17C', bloom: '#C9A24B' }
 };
 
 function Rose({ bloom, dark }: { bloom: string; dark: string }) {

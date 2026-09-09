@@ -354,7 +354,7 @@ a { color: inherit; }
 .invite[data-design='classic'] { --paper: #FAF7F2; --paper-card: #FFFDF8; --ink: #2E2420; --ink-soft: #6B5A4E; --gold: #B9964F; --gold-deep: #96762E; --frame-var: var(--gold); }
 .invite[data-design='burgundy'] { --paper: #2E0B11; --paper-card: #3A1017; --ink: #F3E4C8; --ink-soft: #C7A98B; --gold: #D9BC7A; --gold-deep: #E8D5A3; --burgundy: #E8D5A3; --gold-line: rgba(217, 188, 122, 0.4); }
 .invite[data-design='beige'] { --paper: #F1EAE0; --paper-card: #F8F3EB; --ink: #4A4038; --ink-soft: #8C7B62; --gold: #8C7B62; --gold-deep: #6E5F49; --burgundy: #6E5F49; --gold-line: rgba(140, 123, 98, 0.35); }
-.invite[data-design='botanical'] { --paper: #F2F5EF; --paper-card: #FAFCF8; --ink: #3C4634; --ink-soft: #7C8B6F; --gold: #7C8B6F; --gold-deep: #5E6B52; --burgundy: #5E6B52; --gold-line: rgba(124, 139, 111, 0.4); }
+.invite[data-design='botanical'] { --paper: #FAF8F5; --paper-card: #FFFDFB; --ink: #2C2A29; --ink-soft: #8A857E; --gold: #C9A24B; --gold-deep: #B08A3E; --burgundy: #8A3B4A; --gold-line: rgba(212, 175, 55, 0.32); --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.14), 0 8px 18px -8px rgba(0, 0, 0, 0.06); }
 .invite[data-design='night'] { --paper: #16130F; --paper-card: #1E1A14; --ink: #E8D5A3; --ink-soft: #B7A37E; --gold: #C9A24B; --gold-deep: #E8D5A3; --burgundy: #E8D5A3; --gold-line: rgba(201, 162, 75, 0.35); }
 
 .invite .leaf-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -551,6 +551,59 @@ a { color: inherit; }
 .invite[data-design='modern'] .btn-map { border-radius: 4px; border-color: var(--ink); color: var(--ink); background: transparent; }
 .invite[data-design='modern'] .map-embed { border-radius: 4px; border-color: rgba(28, 27, 26, 0.16); }
 .invite[data-design='modern'] .ornament { opacity: 0.75; }
+
+/* ===== Pinterest Botanik (botanical) ===== */
+.invite[data-design='botanical'] .countdown-card,
+.invite[data-design='botanical'] .venue-card {
+  border-radius: 6px;
+  background-image: linear-gradient(rgba(255, 253, 251, 0.88), rgba(255, 253, 251, 0.88)), url('/openings/envelope_paper_texture.jpg');
+  background-size: auto, 300px;
+  border: 1px solid rgba(212, 175, 55, 0.42);
+  position: relative;
+}
+.invite[data-design='botanical'] .countdown-card::after,
+.invite[data-design='botanical'] .venue-card::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-radius: 3px;
+  pointer-events: none;
+}
+.invite[data-design='botanical'] .venue-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4AF37 28%, #F3E2A9 50%, #D4AF37 72%, transparent);
+  border-radius: 2px;
+}
+.invite[data-design='botanical'] .venue-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.invite[data-design='botanical'] .venue-date { font-family: 'Playfair Display', serif; letter-spacing: 0.08em; }
+.invite[data-design='botanical'] .cd-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.invite[data-design='botanical'] .cd-cell { border-radius: 4px; background: rgba(255, 253, 251, 0.7); }
+.invite[data-design='botanical'] .btn-map {
+  border-radius: 4px;
+  border-color: var(--gold);
+  letter-spacing: 0.04em;
+}
+.invite[data-design='botanical'] .inv-names { text-shadow: none; }
+.invite[data-design='botanical'] .emblem-svg { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06)); }
 
 /* ============ CATALOG ============ */
 .catalog { min-height: 100dvh; }

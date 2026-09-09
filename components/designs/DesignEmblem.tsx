@@ -149,6 +149,27 @@ export default function DesignEmblem({ design, initials, size = 'md' }: { design
           <span className="emblem-rule" />
         </div>
       );
+    case 'botanical':
+      return (
+        <div className={cls} aria-hidden="true">
+          <svg className="emblem-svg" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="41" stroke="var(--gold)" strokeWidth="1" opacity="0.55" strokeDasharray="2.4 3.2" />
+            <g stroke="var(--accent)" strokeWidth="1.4" fill="none" strokeLinecap="round">
+              <path d="M60 12 C60 24 60 34 60 40" />
+              <path d="M60 30 C52 27 47 21 46 14 C53 15 58 21 60 30 Z" fill="var(--accent)" opacity="0.75" />
+              <path d="M60 30 C68 27 73 21 74 14 C67 15 62 21 60 30 Z" fill="var(--accent)" opacity="0.75" />
+              <path d="M60 42 C52 39 46 34 44 27 C51 28 57 33 60 42 Z" fill="var(--accent)" opacity="0.55" />
+              <path d="M60 42 C68 39 74 34 76 27 C69 28 63 33 60 42 Z" fill="var(--accent)" opacity="0.55" />
+              <path d="M60 86 C52 84 45 79 42 72 M60 86 C68 84 75 79 78 72" opacity="0.7" />
+              <path d="M60 100 C60 108 60 112 60 116" opacity="0.8" />
+              <path d="M60 106 C54 104 50 100 49 95 C55 96 58 100 60 106 Z" fill="var(--accent)" opacity="0.5" />
+              <path d="M60 106 C66 104 70 100 71 95 C65 96 62 100 60 106 Z" fill="var(--accent)" opacity="0.5" />
+            </g>
+            <ellipse cx="60" cy="48" rx="7.5" ry="9" fill="var(--bloom, #C77B96)" opacity="0.28" />
+            <circle cx="60" cy="44" r="3.4" fill="var(--gold)" />
+          </svg>
+        </div>
+      );
     case 'modern':
       return (
         <div className={`${cls} emblem-flat`} aria-hidden="true">

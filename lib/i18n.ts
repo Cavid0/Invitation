@@ -75,7 +75,8 @@ export const T = {
     design_garden: 'Gizli Bağ',
     design_beach: 'Dəniz Kənarı',
     design_champagne: 'Şampan',
-    design_boho: 'Boho'
+    design_boho: 'Boho',
+    design_botanical: 'Botanika'
   },
   en: {
     appTitle: 'Create Invitation',
@@ -151,7 +152,8 @@ export const T = {
     design_garden: 'Secret Garden',
     design_beach: 'Seaside',
     design_champagne: 'Champagne',
-    design_boho: 'Boho'
+    design_boho: 'Boho',
+    design_botanical: 'Botanical'
   }
 } as const;
 

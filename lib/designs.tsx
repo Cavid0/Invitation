@@ -161,6 +161,16 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold-deep': '#C98A64',
     '--gold-line': 'rgba(181, 113, 79, 0.28)',
     '--accent': '#B5714F'
+  },
+  botanical: {
+    '--paper': '#FAF8F5',
+    '--paper-card': '#FFFDFB',
+    '--ink': '#2C2A29',
+    '--ink-soft': '#8A857E',
+    '--gold': '#C9A24B',
+    '--gold-deep': '#B08A3E',
+    '--gold-line': 'rgba(212, 175, 55, 0.32)',
+    '--accent': '#7E8B6A'
   }
 };
 
@@ -245,6 +255,11 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     local: '/bg/boho.jpg',
     remote: 'https://images.unsplash.com/photo-1649615644692-b26f39484243?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(250, 243, 234, 0.74), rgba(250, 243, 234, 0.6) 45%, rgba(250, 243, 234, 0.78))'
+  },
+  botanical: {
+    local: '/bg/botanical.jpg',
+    remote: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80',
+    veil: 'linear-gradient(180deg, rgba(250, 248, 245, 0.84), rgba(250, 248, 245, 0.74) 45%, rgba(250, 248, 245, 0.86))'
   }
 };
 
@@ -272,5 +287,6 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern'> = {
   garden: 'flat',
   beach: 'flat',
   champagne: 'modern',
-  boho: 'flat'
+  boho: 'flat',
+  botanical: 'flat'
 };
