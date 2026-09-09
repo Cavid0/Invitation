@@ -203,7 +203,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
         </footer>
       </main>
 
-      {!preview && <MusicToggle musicUrl={data.musicUrl} lang={data.lang} />}
+      {!preview && <MusicToggle musicUrl={data.musicUrl} lang={data.lang} musicStart={data.musicStart ?? 0} />}
     </div>
   );
 }

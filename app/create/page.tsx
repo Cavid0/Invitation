@@ -43,10 +43,12 @@ function BuilderPage() {
   const [lng, setLng] = useState(49.867092);
   const [placeQuery, setPlaceQuery] = useState('');
   const [musicUrl, setMusicUrl] = useState('');
+  const [musicStart, setMusicStart] = useState(0);
   const [musicCheck, setMusicCheck] = useState<{ status: 'idle' | 'checking' | 'ok' | 'bad'; msg?: string }>({ status: 'idle' });
   const [previewPlaying, setPreviewPlaying] = useState<string | null>(null);
   const [blobOk, setBlobOk] = useState(false);
   const [audioUploading, setAudioUploading] = useState(false);
+  const [previewDur, setPreviewDur] = useState(0);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
   const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
@@ -244,6 +246,11 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
   )
 };
 
+  function fmtMs(sec: number): string {
+    const s = Math.max(0, Math.floor(sec));
+    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  }
+
   function playPreview(src: string) {
     if (previewAudioRef.current) {
       previewAudioRef.current.pause();
@@ -252,6 +259,8 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     if (previewPlaying === src) { setPreviewPlaying(null); return; }
     const a = new Audio(src);
     a.volume = 0.7;
+    a.onloadedmetadata = () => { setPreviewDur(Number.isFinite(a.duration) ? a.duration : 0); };
+    if (musicStart > 0) a.currentTime = musicStart;
     a.play().catch(() => {});
     a.onended = () => setPreviewPlaying(null);
     previewAudioRef.current = a;
@@ -263,6 +272,10 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     if (!m) return;
     setMusicUrl(m.src);
     setMusicCheck({ status: 'idle' });
+    const probe = new Audio();
+    probe.preload = 'metadata';
+    probe.src = m.src;
+    probe.onloadedmetadata = () => { setPreviewDur(Number.isFinite(probe.duration) ? probe.duration : 0); };
   }
 
   async function checkMusicUrl() {
@@ -290,6 +303,9 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
       if (j.ok && j.pathname) {
         setMusicUrl(`blob:${j.pathname}`);
         setMusicCheck({ status: 'idle' });
+        const probe = new Audio(j.url);
+        probe.preload = 'metadata';
+        probe.onloadedmetadata = () => { setPreviewDur(Number.isFinite(probe.duration) ? probe.duration : 0); };
       } else if (j.reason === 'boyuk') {
         setError(t.musicTooBig);
       } else {
@@ -315,6 +331,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     venueName: venueName.trim(),
     lat, lng, placeQuery: placeQuery.trim(),
     musicUrl: musicStorageValue(musicUrl.trim()),
+    musicStart: musicStart > 0 ? musicStart : undefined,
     opening, design, lang,
     ...(GALLERY_DESIGNS.includes(design) && gallery.length ? { gallery } : {})
   };
@@ -390,6 +407,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               venueName: venueName.trim(),
               lat, lng, placeQuery: placeQuery.trim(),
               musicUrl: musicUrl.trim(),
+              musicStart: musicStart > 0 ? musicStart : undefined,
               gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
             }}
           />
@@ -416,6 +434,16 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
             <div className="field">
               <label htmlFor="tm">{t.time}</label>
               <input id="tm" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+              <div className="time-chips">
+                {['14:00', '15:00', '16:00', '17:00', '18:00', '19:00'].map((tm) => (
+                  <button
+                    key={tm}
+                    type="button"
+                    className={`tchip${time === tm ? ' on' : ''}`}
+                    onClick={() => setTime(tm)}
+                  >{tm}</button>
+                ))}
+              </div>
             </div>
           </div>
           <div className="field">
@@ -460,9 +488,26 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               ))}
             </div>
             <p className="hint">{t.musicHint}</p>
+            {musicUrl && (
+              <div className="music-start-row">
+                <div className="ms-head">
+                  <span>{t.musicStartLabel}</span>
+                  <b>{fmtMs(musicStart)}</b>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={previewDur > 0 ? Math.max(10, Math.floor(previewDur) - 10) : 300}
+                  step={5}
+                  value={Math.min(musicStart, previewDur > 0 ? Math.floor(previewDur) - 10 : 300)}
+                  onChange={(e) => setMusicStart(Number(e.target.value))}
+                />
+                <p className="hint">{t.musicStartHint}</p>
+              </div>
+            )}
             <div className="field music-url-row">
               <label htmlFor="mu">{t.musicUrlLabel}</label>
-              <input id="mu" type="url" value={musicUrl} onChange={(e) => { setMusicUrl(e.target.value); setMusicCheck({ status: 'idle' }); }} placeholder={t.musicUrlPlaceholder} />
+              <input id="mu" type="url" value={musicUrl} onChange={(e) => { setMusicUrl(e.target.value); setMusicCheck({ status: 'idle' }); setPreviewDur(0); }} placeholder={t.musicUrlPlaceholder} />
               <div className="music-actions">
                 <button type="button" className="btn-mini" onClick={checkMusicUrl} disabled={!musicUrl.trim() || musicCheck.status === 'checking'}>
                   {musicCheck.status === 'checking' ? t.musicChecking : t.musicCheckBtn}
@@ -502,6 +547,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               >
                 <span className="opening-ico" aria-hidden="true">{OPENING_ICONS[id]}</span>
                 <span className="opening-card-name">{t[`opening_${id}` as keyof typeof t] as string}</span>
+                <span className="opening-card-desc">{t[`openingDesc_${id}` as keyof typeof t] as string}</span>
               </button>
             ))}
           </div>
@@ -603,6 +649,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               dateISO, time,
               venueName: venueName.trim() || undefined,
               musicUrl: musicUrl.trim(),
+              musicStart: musicStart > 0 ? musicStart : undefined,
               gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
             }}
             onClose={() => setTestOpen(false)}

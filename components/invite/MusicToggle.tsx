@@ -5,7 +5,7 @@ import type { Lang } from '@/lib/config';
 import { DEFAULT_MUSIC, musicPlaybackSrc } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 
-export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang: Lang }) {
+export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicUrl: string; lang: Lang; musicStart?: number }) {
   const t = tr(lang);
   const btnRef = useRef<HTMLButtonElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -13,6 +13,12 @@ export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang
 
   useEffect(() => {
     const audio = new Audio(musicPlaybackSrc(musicUrl || DEFAULT_MUSIC));
+    const startAt = musicStart > 0 ? musicStart : 0;
+    const seekToStart = () => {
+      if (startAt > 0 && audio.currentTime < startAt - 1) {
+        try { audio.currentTime = startAt; } catch { /* metadata hazır deyil */ }
+      }
+    };
     audio.loop = true;
     // xarici linklərdə trafikə qənaət: yalnız metadata oxunur
     audio.preload = musicUrl && !musicUrl.startsWith('/') && !musicUrl.startsWith('blob:') ? 'metadata' : 'auto';
@@ -22,13 +28,23 @@ export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang
       const btn = btnRef.current;
       if (btn) btn.style.display = 'none';
     };
+    // başlanğıc nöqtəsi + loop-un oradan davamı
+    audio.addEventListener('canplay', seekToStart);
+    audio.addEventListener('loadedmetadata', seekToStart);
+    audio.addEventListener('timeupdate', () => {
+      // loop=true başa çatanda 0-a qayıdır → təyin olunmuş nöqtəyə qaytar
+      if (startAt > 0 && !audio.paused && audio.duration && audio.currentTime < startAt - 1 && audio.currentTime < 1.5) {
+        try { audio.currentTime = startAt; } catch { /* */ }
+      }
+    });
     audioRef.current = audio;
+    (audio as HTMLAudioElement & { __seekToStart?: () => void }).__seekToStart = seekToStart;
     return () => {
       audio.pause();
       audio.onerror = null;
       audioRef.current = null;
     };
-  }, [musicUrl]);
+  }, [musicUrl, musicStart]);
 
   const setClasses = (playing: boolean) => {
     const btn = btnRef.current;
@@ -41,6 +57,8 @@ export default function MusicToggle({ musicUrl, lang }: { musicUrl: string; lang
   const fadeIn = () => {
     const audio = audioRef.current;
     if (!audio) return;
+    const seek = (audio as HTMLAudioElement & { __seekToStart?: () => void }).__seekToStart;
+    if (musicStart > 0 && seek) seek();
     audio
       .play()
       .then(() => {

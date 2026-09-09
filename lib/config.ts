@@ -37,6 +37,7 @@ export interface WeddingData {
   lng: number;
   placeQuery: string;
   musicUrl: string;
+  musicStart?: number; // saniyə — mahnının başlanğıc nöqtəsi
   opening: OpeningId;
   design: DesignId;
   lang: Lang;
@@ -96,7 +97,12 @@ export const MUSIC_PRESETS: MusicPreset[] = [
   { code: 's1', title: 'Perfect', artist: 'Ed Sheeran', src: '/music/s1-perfect.mp3' },
   { code: 's2', title: 'A Thousand Years', artist: 'Christina Perri', src: '/music/s2-thousand-years.mp3' },
   { code: 's3', title: 'Until I Found You', artist: 'Stephen Sanchez', src: '/music/s3-until-i-found-you.mp3' },
-  { code: 's4', title: "Can't Help Falling in Love", artist: 'Elvis Presley', src: '/music/s4-cant-help-falling.mp3' }
+  { code: 's4', title: "Can't Help Falling in Love", artist: 'Elvis Presley', src: '/music/s4-cant-help-falling.mp3' },
+  { code: 's5', title: 'Young and Beautiful', artist: 'Lana Del Rey', src: '/music/s5-young-and-beautiful.mp3' },
+  { code: 's6', title: 'Apocalypse', artist: 'Cigarettes After Sex', src: '/music/s6-apocalypse.mp3' },
+  { code: 's7', title: 'Experience', artist: 'Ludovico Einaudi', src: '/music/s7-experience.mp3' },
+  { code: 's8', title: 'Just the Way You Are', artist: 'Bruno Mars', src: '/music/s8-just-the-way-you-are.mp3' },
+  { code: 's9', title: 'All of Me', artist: 'John Legend', src: '/music/s9-all-of-me.mp3' }
 ];
 
 export const MUSIC_BY_CODE: Record<string, MusicPreset> = Object.fromEntries(
@@ -207,7 +213,8 @@ export function encodeCompact(d: WeddingData): string {
     (() => { const mv = musicStorageValue(d.musicUrl); return mv === musicStorageValue(DEFAULT_MUSIC) ? '' : mv; })(),
     d.opening === DEFAULT_DATA.opening ? '' : d.opening,
     d.design === DEFAULT_DATA.design ? '' : d.design,
-    d.lang === DEFAULT_DATA.lang ? '' : d.lang
+    d.lang === DEFAULT_DATA.lang ? '' : d.lang,
+    d.musicStart && d.musicStart > 0 ? String(Math.round(d.musicStart)) : ''
   ];
   const joined = parts.join('|').replace(/\|*$/, '');
   return b64urlEncodeUTF8(joined);
@@ -216,7 +223,7 @@ export function encodeCompact(d: WeddingData): string {
 function parsePipe(p: string[]): WeddingData | null {
   try {
     if (p.length < 8) return null;
-    while (p.length < 12) p.push('');
+    while (p.length < 13) p.push('');
     const lat = parseFloat(p[5]);
     const lng = parseFloat(p[6]);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
@@ -227,7 +234,8 @@ function parsePipe(p: string[]): WeddingData | null {
       musicUrl: musicFromStorageValue(p[8]),
       opening: (OPENING_IDS as string[]).includes(p[9]) ? (p[9] as OpeningId) : DEFAULT_DATA.opening,
       design: ((DESIGN_IDS as string[]).includes(p[10]) ? p[10] : DEFAULT_DATA.design) as DesignId,
-      lang: p[11] === 'en' ? 'en' : 'az'
+      lang: p[11] === 'en' ? 'en' : 'az',
+      musicStart: p[12] ? Math.max(0, parseInt(p[12], 10) || 0) : undefined
     };
   } catch {
     return null;

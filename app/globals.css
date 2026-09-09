@@ -830,6 +830,66 @@ a { color: inherit; }
 .invite[data-design='album'] .btn-map,
 .invite[data-design='cinema'] .btn-map { border-radius: 999px; }
 
+/* ===== Vaxt çipləri ===== */
+.time-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tchip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(217, 188, 122, 0.3);
+  background: transparent;
+  color: rgba(242, 234, 216, 0.75);
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.tchip:hover { border-color: rgba(217, 188, 122, 0.6); }
+.tchip.on {
+  border-color: #E8D5A3;
+  background: rgba(217, 188, 122, 0.14);
+  color: #F2E0AE;
+}
+
+/* ===== Musiqi başlanğıc slider ===== */
+.music-start-row {
+  margin: 10px 0 2px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(217, 188, 122, 0.2);
+  background: rgba(217, 188, 122, 0.04);
+}
+.ms-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 0.78rem; color: rgba(242, 234, 216, 0.8);
+  letter-spacing: 0.03em;
+}
+.ms-head b { color: #E8D5A3; font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+.music-start-row input[type='range'] {
+  width: 100%; margin: 8px 0 2px;
+  accent-color: #D9BC7A;
+  cursor: pointer;
+}
+
+/* ===== Açılış kartları: təsvir + hover animasiya ===== */
+.opening-card-desc {
+  font-size: 0.64rem;
+  line-height: 1.35;
+  color: rgba(242, 234, 216, 0.45);
+  text-align: center;
+  min-height: 1.8em;
+}
+.opening-card.on .opening-card-desc { color: rgba(242, 224, 174, 0.7); }
+.opening-ico { transition: background 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease; }
+.opening-card:hover .opening-ico { transform: scale(1.12) rotate(-3deg); }
+.opening-card:hover .opening-ico svg { animation: icoWiggle 0.7s ease; }
+@keyframes icoWiggle {
+  0% { transform: none; }
+  30% { transform: rotate(-6deg) translateY(-2px); }
+  65% { transform: rotate(4deg); }
+  100% { transform: none; }
+}
+.opening-card.on { box-shadow: 0 0 0 1px rgba(232, 213, 163, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25); }
+
 /* ===== Musiqi preset-ləri (create) ===== */
 .music-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
 .music-chip {
