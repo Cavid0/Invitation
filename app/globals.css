@@ -609,13 +609,23 @@ a { color: inherit; }
 .invite[data-design='botanical'] .emblem-svg { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.06)); }
 
 /* ===== 5 WhatsApp şablonu — şəkil olduğu kimi (effektsiz), mətn çərçivə İÇİNDƏ scroll ===== */
-.invite[data-design='pinkbow'] .design-bg,
-.invite[data-design='embroidery'] .design-bg,
-.invite[data-design='swan'] .design-bg,
-.invite[data-design='linenarch'] .design-bg,
-.invite[data-design='ribbon'] .design-bg {
+/* fixed fon YALNIZ qonaq səhifəsində — preview (telefon çərçivəsi) absolute qalır, yoxsa overflow-dan qaçır */
+.invite:not(.is-preview)[data-design='pinkbow'] .design-bg,
+.invite:not(.is-preview)[data-design='embroidery'] .design-bg,
+.invite:not(.is-preview)[data-design='swan'] .design-bg,
+.invite:not(.is-preview)[data-design='linenarch'] .design-bg,
+.invite:not(.is-preview)[data-design='ribbon'] .design-bg {
   position: fixed;
   inset: 0;
+}
+/* previewdə invite telefon ekranını tam doldursun — bg absolute inset 0 ilə cover-zoom olmadan oturur */
+.invite.is-preview[data-design='pinkbow'],
+.invite.is-preview[data-design='embroidery'],
+.invite.is-preview[data-design='swan'],
+.invite.is-preview[data-design='linenarch'],
+.invite.is-preview[data-design='ribbon'] {
+  height: 100%;
+  min-height: 100%;
 }
 
 .invite .frame-zone {
