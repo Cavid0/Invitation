@@ -476,10 +476,12 @@ a { color: inherit; }
 }
 .map-embed iframe {
   width: 100%;
-  height: 100%;
+  height: calc(100% + 30px); /* alt atribusiya zolağı kənarla görünmür */
+  margin-bottom: -30px;
   border: 0;
   display: block;
 }
+.leaflet-control-attribution { display: none !important; }
 .map-embed-link {
   position: absolute;
   top: 10px;
@@ -626,6 +628,14 @@ a { color: inherit; }
 .invite:not(.is-preview)[data-design='ribbon'] .design-bg {
   position: fixed;
   inset: 0;
+}
+.invite:not(.is-preview):is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .design-bg {
+  position: fixed;
+  inset: 0;
+}
+.invite.is-preview:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) {
+  height: 100%;
+  min-height: 100%;
 }
 /* previewdə invite telefon ekranını tam doldursun — bg absolute inset 0 ilə cover-zoom olmadan oturur */
 .invite.is-preview[data-design='pinkbow'],
