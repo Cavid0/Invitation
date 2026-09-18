@@ -467,12 +467,12 @@ a { color: inherit; }
 .map-embed {
   position: relative;
   width: 100%;
-  height: clamp(200px, 56vw, 230px);
-  border-radius: 14px;
+  height: clamp(150px, 42vw, 175px);
+  border-radius: 26px;
   overflow: hidden;
-  border: 1px solid var(--gold-line);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
-  margin-top: 18px;
+  border: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  margin-top: 14px;
 }
 .map-embed iframe {
   width: 100%;
@@ -480,15 +480,22 @@ a { color: inherit; }
   margin-bottom: -30px;
   border: 0;
   display: block;
+  filter: sepia(0.22) saturate(0.92); /* açıq şablonlarda isti krem ton */
+}
+/* tünd fonlu şablonlar — qara xəritə, fona uyğun */
+.invite:is([data-design='gold'], [data-design='burgundy'], [data-design='goldrose'],
+  [data-design='emerald'], [data-design='royal'], [data-design='nightgown'],
+  [data-design='dusk'], [data-design='memories'], [data-design='cinema']) .map-embed iframe {
+  filter: invert(0.88) hue-rotate(185deg) brightness(0.92) saturate(0.75);
 }
 .leaflet-control-attribution { display: none !important; }
 .map-embed-link {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 8px;
+  right: 8px;
   z-index: 2;
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -629,11 +636,11 @@ a { color: inherit; }
   position: fixed;
   inset: 0;
 }
-.invite:not(.is-preview):is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .design-bg {
+.invite:not(.is-preview):is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .design-bg {
   position: fixed;
   inset: 0;
 }
-.invite.is-preview:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) {
+.invite.is-preview:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) {
   height: 100%;
   min-height: 100%;
 }
@@ -711,20 +718,20 @@ a { color: inherit; }
 .invite[data-design='ribbon'] .emblem-section { display: none; }
 
 /* yeni WhatsApp şablonları — 5 orijinal kimi: kartlar şəffaf, şəkil özü dizayndır */
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card {
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card {
   background: transparent;
   border: none;
   box-shadow: none;
   border-radius: 0;
   outline: none;
 }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card::before,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card::after,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card::before,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card::after { display: none; }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .cd-cell { background: transparent; border: none; border-radius: 0; }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='drapery'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .emblem-section { display: none; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card::before,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .countdown-card::after,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card::before,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .venue-card::after { display: none; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .cd-cell { background: transparent; border: none; border-radius: 0; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk'], [data-design='plaincream']) .emblem-section { display: none; }
 
 /* frame-zone içində adaptiv ölçü — dar zonalar üçün (daşma qarşısı) */
 .frame-zone .countdown-card,

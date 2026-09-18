@@ -25,7 +25,6 @@ export type DesignId =
   | 'rosearch'
   | 'blushgate'
   | 'petal'
-  | 'drapery'
   | 'greylinen'
   | 'candle'
   | 'banquet'
@@ -59,7 +58,7 @@ export const DESIGN_IDS: DesignId[] = [
   'royal', 'garden', 'beach', 'champagne', 'boho', 'botanical',
   'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon',
   'memories', 'album', 'cinema',
-  'rosearch', 'blushgate', 'petal', 'drapery', 'greylinen',
+  'rosearch', 'blushgate', 'petal', 'greylinen',
   'candle', 'banquet', 'nightgown',
   'swanwaltz', 'dusk', 'plaincream'
 ];

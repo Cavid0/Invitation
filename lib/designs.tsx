@@ -246,11 +246,6 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold': '#D49AA8', '--gold-deep': '#B07888', '--burgundy': '#8A4854',
     '--gold-line': 'rgba(212, 154, 168, 0.4)', '--accent': '#9CB08A'
   },
-  drapery: {
-    '--paper': '#F0E6DF', '--paper-card': '#F6EEE8', '--ink': '#3A2320', '--ink-soft': '#9C847E',
-    '--gold': '#A86860', '--gold-deep': '#8A4A44', '--burgundy': '#773131',
-    '--gold-line': 'rgba(119, 49, 49, 0.35)', '--accent': '#C9A24B'
-  },
   greylinen: {
     '--paper': '#EAE5E1', '--paper-card': '#F2EEEA', '--ink': '#2A2623', '--ink-soft': '#8E8884',
     '--gold': '#A89878', '--gold-deep': '#8A7A5E', '--burgundy': '#6A5A54',
@@ -414,11 +409,6 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: '/bg/petal.jpg',
     veil: 'none'
   },
-  drapery: {
-    local: '/bg/drapery.jpg',
-    remote: '/bg/drapery.jpg',
-    veil: 'none'
-  },
   greylinen: {
     local: '/bg/greylinen.jpg',
     remote: '/bg/greylinen.jpg',
@@ -474,7 +464,6 @@ export const FRAME_ZONE: Partial<Record<DesignId, { x0: number; y0: number; x1: 
   rosearch: { x0: 8, y0: 28, x1: 92, y1: 75 },
   blushgate: { x0: 8, y0: 27, x1: 92, y1: 77 },
   petal: { x0: 8, y0: 34, x1: 92, y1: 76 },
-  drapery: { x0: 35, y0: 34, x1: 96, y1: 82 },
   greylinen: { x0: 8, y0: 30, x1: 92, y1: 76 },
   candle: { x0: 8, y0: 30, x1: 92, y1: 72 },
   banquet: { x0: 10, y0: 30, x1: 90, y1: 76 },
@@ -506,7 +495,7 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   memories: 'cool',
   album: 'flat',
   cinema: 'cool',
-  rosearch: 'script', blushgate: 'cool', petal: 'modern', drapery: 'script', greylinen: 'modern',
+  rosearch: 'script', blushgate: 'cool', petal: 'modern', greylinen: 'modern',
   candle: 'script', banquet: 'cool', nightgown: 'script',
   swanwaltz: 'modern', dusk: 'cool', plaincream: 'modern'
 };

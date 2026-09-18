@@ -30,7 +30,6 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   rosearch: { a: '#F7F3EE', b: '#EFDAD2', c: '#E2C4BA', leaf: '#A09080', bloom: '#B08A78' },
   blushgate: { a: '#F3D8D6', b: '#E8C0BE', c: '#D8A4A4', leaf: '#9C8A84', bloom: '#C48A94' },
   petal: { a: '#FDF2F4', b: '#F4E0E4', c: '#E8C8D0', leaf: '#A89098', bloom: '#D49AA8' },
-  drapery: { a: '#F0E6DF', b: '#D8C4BC', c: '#B89AA0', leaf: '#8A6A64', bloom: '#A86860' },
   greylinen: { a: '#EAE5E1', b: '#DCD4CE', c: '#C8BCB4', leaf: '#8E8884', bloom: '#A89878' },
   candle: { a: '#ECDDD5', b: '#DCC4B4', c: '#C8A894', leaf: '#9C8078', bloom: '#C48A78' },
   banquet: { a: '#F4D6D5', b: '#E4C0BE', c: '#D09898', leaf: '#A89090', bloom: '#C48A94' },
