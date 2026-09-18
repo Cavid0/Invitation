@@ -7,14 +7,14 @@
 import os
 from PIL import Image, ImageFilter
 
-SRC = 'sablonsekiler'
+SRC = 'arxiv'
 OUT = 'public/bg'
 FILES = [
-    ('pinkbow', 'WhatsApp Image 2026-09-09 at 10.09.13.jpeg'),
-    ('embroidery', 'WhatsApp Image 2026-09-09 at 10.09.14 (1).jpeg'),
-    ('swan', 'WhatsApp Image 2026-09-09 at 10.09.14.jpeg'),
-    ('linenarch', 'WhatsApp Image 2026-09-09 at 10.09.16 (1).jpeg'),
-    ('ribbon', 'WhatsApp Image 2026-09-09 at 10.09.16.jpeg'),
+    ('pinkbow', 'pinkbow.jpg'),
+    ('embroidery', 'embroidery.jpg'),
+    ('swan', 'swan.jpg'),
+    ('linenarch', 'linenarch.jpg'),
+    ('ribbon', 'ribbon.jpg'),
 ]
 
 # mətn əritmə zonaları (kəsilmədən SONRA, nisbət 0..1): (x0, y0, x1, y1, luminance_threshold_delta)

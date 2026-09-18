@@ -185,17 +185,27 @@ function BuilderPage() {
         .catch(() => {});
       return;
     }
-    fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${encodeURIComponent(q)}`)
+    // 1) əvvəl Bakı + Abşeron daxilində axtar, 2) boş qalarsa bütün dünyada
+    const bakuBox = '&viewbox=49.55,40.62,50.32,40.20&bounded=1';
+    const apply = (arr: Array<{ lat: string; lon: string; display_name: string }>) => {
+      if (arr && arr[0]) {
+        const la = parseFloat(arr[0].lat), ln = parseFloat(arr[0].lon);
+        const name = arr[0].display_name.split(',').slice(0, 3).join(', ');
+        lastSearched.current = name;
+        setLat(la); setLng(ln); setPlaceQuery(name);
+        markerRef.current?.setLatLng([la, ln]);
+        mapRef.current?.setView([la, ln], 15);
+        return true;
+      }
+      return false;
+    };
+    const eq = encodeURIComponent(q);
+    fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1${bakuBox}&q=${eq}`)
       .then((r) => r.json())
-      .then((arr) => {
-        if (arr && arr[0]) {
-          const la = parseFloat(arr[0].lat), ln = parseFloat(arr[0].lon);
-          const name = arr[0].display_name.split(',').slice(0, 3).join(', ');
-          lastSearched.current = name;
-          setLat(la); setLng(ln); setPlaceQuery(name);
-          markerRef.current?.setLatLng([la, ln]);
-          mapRef.current?.setView([la, ln], 15);
-        }
+      .then(async (arr) => {
+        if (apply(arr)) return;
+        const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${eq}`);
+        apply(await r2.json());
       })
       .catch(() => {});
   }
@@ -426,7 +436,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               <input id="bride" type="text" value={bride} onChange={(e) => setBride(e.target.value)} placeholder={t.bridePh} />
             </div>
           </div>
-          <div className="grid2">
+          <div className="grid2 grid2-dt">
             <div className="field">
               <label htmlFor="d">{t.date}</label>
               <input id="d" type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} min="2024-01-01" />

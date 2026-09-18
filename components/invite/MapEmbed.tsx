@@ -1,7 +1,13 @@
 'use client';
 
 export default function MapEmbed({ lat, lng, mapsUrl, lang }: { lat: number; lng: number; mapsUrl: string; lang: string }) {
-  const embedSrc = `https://maps.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}&z=15&hl=${lang === 'az' ? 'az' : 'en'}&output=embed`;
+  // OSM minimal embed — yalnız təmiz xəritə + pin (Google embed-in dağınıq kartları yoxdur)
+  const dLat = 0.0045;
+  const dLng = 0.009;
+  const embedSrc =
+    `https://www.openstreetmap.org/export/embed.html?bbox=` +
+    `${(lng - dLng).toFixed(6)},${(lat - dLat).toFixed(6)},${(lng + dLng).toFixed(6)},${(lat + dLat).toFixed(6)}` +
+    `&layer=mapnik&marker=${lat.toFixed(6)},${lng.toFixed(6)}`;
   return (
     <div className="map-embed">
       <iframe

@@ -180,7 +180,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
               <rect x="3" y="5" width="18" height="16" rx="3" />
               <path d="M3 10h18M8 3v4M16 3v4" />
             </svg>
-            <span>{data.lang === 'az' ? 'Giriş saat 18:00' : `Doors open ${data.time}`}</span>
+            <span>{data.lang === 'az' ? `Giriş saat ${data.time || '18:00'}` : `Doors open ${data.time || '18:00'}`}</span>
           </p>
           <p className="venue-row">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">

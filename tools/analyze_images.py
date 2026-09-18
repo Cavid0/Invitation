@@ -4,7 +4,7 @@ import os
 import sys
 from PIL import Image, ImageFilter
 
-DIR = sys.argv[1] if len(sys.argv) > 1 else 'sablonsekiler'
+DIR = sys.argv[1] if len(sys.argv) > 1 else 'arxiv'
 FILES = sorted(f for f in os.listdir(DIR) if f.lower().endswith(('.jpeg', '.jpg', '.png')))
 CH = ' .:-=+*#%@'
 NAME_MAP = ['pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon']
