@@ -29,12 +29,8 @@ export type DesignId =
   | 'greylinen'
   | 'candle'
   | 'banquet'
-  | 'couple'
   | 'nightgown'
-  | 'pinkart'
-  | 'darkbloom'
   | 'swanwaltz'
-  | 'nightflora'
   | 'dusk'
   | 'plaincream';
 export type Lang = 'az' | 'en';
@@ -64,8 +60,8 @@ export const DESIGN_IDS: DesignId[] = [
   'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon',
   'memories', 'album', 'cinema',
   'rosearch', 'blushgate', 'petal', 'drapery', 'greylinen',
-  'candle', 'banquet', 'couple', 'nightgown', 'pinkart',
-  'darkbloom', 'swanwaltz', 'nightflora', 'dusk', 'plaincream'
+  'candle', 'banquet', 'nightgown',
+  'swanwaltz', 'dusk', 'plaincream'
 ];
 
 /** Qalereya (istifadəçi şəkil yükləməsi) olan dizaynlar */

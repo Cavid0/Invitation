@@ -34,12 +34,8 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   greylinen: { a: '#EAE5E1', b: '#DCD4CE', c: '#C8BCB4', leaf: '#8E8884', bloom: '#A89878' },
   candle: { a: '#ECDDD5', b: '#DCC4B4', c: '#C8A894', leaf: '#9C8078', bloom: '#C48A78' },
   banquet: { a: '#F4D6D5', b: '#E4C0BE', c: '#D09898', leaf: '#A89090', bloom: '#C48A94' },
-  couple: { a: '#F0E6DF', b: '#DCC0BC', c: '#B89AA0', leaf: '#8A6A64', bloom: '#B0868E' },
   nightgown: { a: '#17090C', b: '#241016', c: '#33201E', leaf: '#7E2233', bloom: '#C9A24B' },
-  pinkart: { a: '#F4D6D4', b: '#E6C0BE', c: '#D09898', leaf: '#9C8886', bloom: '#D49AA6' },
-  darkbloom: { a: '#1F070B', b: '#33131A', c: '#482028', leaf: '#7E2233', bloom: '#D9BC7A' },
   swanwaltz: { a: '#EFE8DE', b: '#E2D6C2', c: '#D0C0A6', leaf: '#8FA37F', bloom: '#B8913E' },
-  nightflora: { a: '#1A0D0E', b: '#2A1618', c: '#3C2426', leaf: '#7E2233', bloom: '#D9BC7A' },
   dusk: { a: '#2A1412', b: '#3A201C', c: '#4E2C24', leaf: '#7E4A34', bloom: '#EFD2BC' },
   plaincream: { a: '#E8E0D4', b: '#DCD2BE', c: '#CCC0A6', leaf: '#A89478', bloom: '#B8913E' }
 };
