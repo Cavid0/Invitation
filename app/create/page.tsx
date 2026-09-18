@@ -42,6 +42,7 @@ function BuilderPage() {
   const [lat, setLat] = useState(40.409264);
   const [lng, setLng] = useState(49.867092);
   const [placeQuery, setPlaceQuery] = useState('');
+  const [searchFail, setSearchFail] = useState(false);
   const [musicUrl, setMusicUrl] = useState('');
   const [musicStart, setMusicStart] = useState(0);
   const [musicCheck, setMusicCheck] = useState<{ status: 'idle' | 'checking' | 'ok' | 'bad'; msg?: string }>({ status: 'idle' });
@@ -148,13 +149,18 @@ function BuilderPage() {
   function searchAddress(q: string) {
     if (!q.trim() || q === lastSearched.current) return;
     lastSearched.current = q;
+    const fail = () => {
+      lastSearched.current = ''; // eyni sorğu ilə yenidən «Axtar» işləsin
+      setSearchFail(true);
+    };
     const isLink = /^https?:\/\//i.test(q) || /goo\.gl|maps\.app\.goo\.gl|google\.[a-z.]+\/maps/i.test(q);
     if (isLink) {
       fetch(`/api/resolve-map?url=${encodeURIComponent(q)}`)
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => {
-          if (!j || typeof j.lat !== 'number') return;
+          if (!j || typeof j.lat !== 'number') { fail(); return; }
           const pla = j.lat, pln = j.lng;
+          setSearchFail(false);
           setLat(pla); setLng(pln);
           markerRef.current?.setLatLng([pla, pln]);
           mapRef.current?.setView([pla, pln], 16);
@@ -164,7 +170,7 @@ function BuilderPage() {
           setPlaceQuery(display);
           if (name && !venueName.trim()) setVenueName(name);
         })
-        .catch(() => {});
+        .catch(fail);
       return;
     }
     const pasted = parseGoogleMapsUrl(q);
@@ -185,13 +191,15 @@ function BuilderPage() {
         .catch(() => {});
       return;
     }
-    // 1) əvvəl Bakı + Abşeron daxilində axtar, 2) boş qalarsa bütün dünyada
+    // 1) Bakı + Abşeron, 2) bütün Azərbaycan, 3) tapılmazsa pin toxunulmaz qalır
     const bakuBox = '&viewbox=49.55,40.62,50.32,40.20&bounded=1';
+    const azOnly = '&countrycodes=az';
     const apply = (arr: Array<{ lat: string; lon: string; display_name: string }>) => {
       if (arr && arr[0]) {
         const la = parseFloat(arr[0].lat), ln = parseFloat(arr[0].lon);
         const name = arr[0].display_name.split(',').slice(0, 3).join(', ');
         lastSearched.current = name;
+        setSearchFail(false);
         setLat(la); setLng(ln); setPlaceQuery(name);
         markerRef.current?.setLatLng([la, ln]);
         mapRef.current?.setView([la, ln], 15);
@@ -204,10 +212,11 @@ function BuilderPage() {
       .then((r) => r.json())
       .then(async (arr) => {
         if (apply(arr)) return;
-        const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&q=${eq}`);
-        apply(await r2.json());
+        const r2 = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1${azOnly}&q=${eq}`);
+        if (apply(await r2.json())) return;
+        fail();
       })
-      .catch(() => {});
+      .catch(fail);
   }
 
   const autoSlug = useMemo(
@@ -455,7 +464,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
                 type="text"
                 placeholder={t.searchPh}
                 value={placeQuery}
-                onChange={(e) => setPlaceQuery(e.target.value)}
+                onChange={(e) => { setPlaceQuery(e.target.value); setSearchFail(false); }}
                 onPaste={(e) => {
                   const text = e.clipboardData.getData('text').trim();
                   if (!text) return;
@@ -468,6 +477,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
               />
               <button type="button" className="btn-mini map-search-btn" onClick={() => searchAddress(placeQuery)}>{t.searchBtn}</button>
             </div>
+            {searchFail && <p className="hint search-fail">{t.searchNotFound}</p>}
             <p className="hint">{t.mapHint}</p>
           </div>
 
