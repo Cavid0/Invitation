@@ -229,8 +229,83 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--burgundy': '#E8D5A3',
     '--gold-line': 'rgba(217, 188, 122, 0.42)',
     '--accent': '#D9BC7A'
-  }
-};
+  },
+
+  rosearch: {
+    '--paper': '#F5EBE6', '--paper-card': '#FBF4F0', '--ink': '#3E322C', '--ink-soft': '#9C8A80',
+    '--gold': '#B08A78', '--gold-deep': '#97805E', '--burgundy': '#7A5448',
+    '--gold-line': 'rgba(176, 138, 120, 0.4)', '--accent': '#9CB08A'
+  },
+  blushgate: {
+    '--paper': '#F6E1DE', '--paper-card': '#FCF0EE', '--ink': '#2B2220', '--ink-soft': '#94807E',
+    '--gold': '#C48A94', '--gold-deep': '#A86874', '--burgundy': '#8A3A44',
+    '--gold-line': 'rgba(196, 138, 148, 0.4)', '--accent': '#9CB08A'
+  },
+  petal: {
+    '--paper': '#FBEDF0', '--paper-card': '#FEF7F9', '--ink': '#312728', '--ink-soft': '#A89098',
+    '--gold': '#D49AA8', '--gold-deep': '#B07888', '--burgundy': '#8A4854',
+    '--gold-line': 'rgba(212, 154, 168, 0.4)', '--accent': '#9CB08A'
+  },
+  drapery: {
+    '--paper': '#F0E6DF', '--paper-card': '#F6EEE8', '--ink': '#3A2320', '--ink-soft': '#9C847E',
+    '--gold': '#A86860', '--gold-deep': '#8A4A44', '--burgundy': '#773131',
+    '--gold-line': 'rgba(119, 49, 49, 0.35)', '--accent': '#C9A24B'
+  },
+  greylinen: {
+    '--paper': '#EAE5E1', '--paper-card': '#F2EEEA', '--ink': '#2A2623', '--ink-soft': '#8E8884',
+    '--gold': '#A89878', '--gold-deep': '#8A7A5E', '--burgundy': '#6A5A54',
+    '--gold-line': 'rgba(168, 152, 120, 0.4)', '--accent': '#9CB08A'
+  },
+  candle: {
+    '--paper': '#EFDCCF', '--paper-card': '#F6E8DE', '--ink': '#2C1F1E', '--ink-soft': '#9C8078',
+    '--gold': '#C48A78', '--gold-deep': '#A86858', '--burgundy': '#773131',
+    '--gold-line': 'rgba(196, 138, 120, 0.4)', '--accent': '#C9A24B'
+  },
+  banquet: {
+    '--paper': '#F3D8D6', '--paper-card': '#F9EAE8', '--ink': '#332E2D', '--ink-soft': '#A89090',
+    '--gold': '#C48A94', '--gold-deep': '#A86874', '--burgundy': '#8A4448',
+    '--gold-line': 'rgba(196, 138, 148, 0.38)', '--accent': '#9CB08A'
+  },
+  couple: {
+    '--paper': '#F0E6DF', '--paper-card': '#F6EEE8', '--ink': '#4A1218', '--ink-soft': '#A87E84',
+    '--gold': '#B0868E', '--gold-deep': '#8A4A52', '--burgundy': '#660710',
+    '--gold-line': 'rgba(102, 7, 16, 0.32)', '--accent': '#C9A24B'
+  },
+  nightgown: {
+    '--paper': '#17090C', '--paper-card': '#241016', '--ink': '#F2E2C8', '--ink-soft': '#B08A70',
+    '--gold': '#C9A24B', '--gold-deep': '#A9852F', '--burgundy': '#7E2233',
+    '--gold-line': 'rgba(201, 162, 75, 0.42)', '--accent': '#C48A9A'
+  },
+  pinkart: {
+    '--paper': '#F3D8D6', '--paper-card': '#FAECEA', '--ink': '#1B1917', '--ink-soft': '#9C8886',
+    '--gold': '#D49AA6', '--gold-deep': '#B07888', '--burgundy': '#8A4448',
+    '--gold-line': 'rgba(212, 154, 166, 0.4)', '--accent': '#9CB08A'
+  },
+  darkbloom: {
+    '--paper': '#1F070B', '--paper-card': '#3A1A20', '--ink': '#2E1418', '--ink-soft': '#8A6A64',
+    '--gold': '#C9A24B', '--gold-deep': '#A9842F', '--burgundy': '#7E2233',
+    '--gold-line': 'rgba(201, 162, 75, 0.4)', '--accent': '#C48A9A'
+  },
+  swanwaltz: {
+    '--paper': '#EFE8DE', '--paper-card': '#F6F1E9', '--ink': '#2E2C29', '--ink-soft': '#98908A',
+    '--gold': '#B8913E', '--gold-deep': '#97802E', '--burgundy': '#8A5A54',
+    '--gold-line': 'rgba(184, 145, 62, 0.42)', '--accent': '#8FA37F'
+  },
+  nightflora: {
+    '--paper': '#1A0D0E', '--paper-card': '#2A1618', '--ink': '#F2E2C8', '--ink-soft': '#B08A70',
+    '--gold': '#D9BC7A', '--gold-deep': '#B0823E', '--burgundy': '#7E2233',
+    '--gold-line': 'rgba(217, 188, 122, 0.4)', '--accent': '#C48A9A'
+  },
+  dusk: {
+    '--paper': '#2A1412', '--paper-card': '#3A201C', '--ink': '#4A2A20', '--ink-soft': '#A88474',
+    '--gold': '#C98A5E', '--gold-deep': '#A86A44', '--burgundy': '#58201E',
+    '--gold-line': 'rgba(201, 138, 94, 0.4)', '--accent': '#C9A24B'
+  },
+  plaincream: {
+    '--paper': '#E8E0D4', '--paper-card': '#F0EADC', '--ink': '#5A4A38', '--ink-soft': '#A89478',
+    '--gold': '#B8913E', '--gold-deep': '#97802E', '--burgundy': '#8A5A48',
+    '--gold-line': 'rgba(184, 145, 62, 0.4)', '--accent': '#9CB08A'
+  }};
 
 export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: string }> = {
   gold: {
@@ -343,10 +418,85 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     local: '/bg/cinema.jpg',
     remote: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1600&q=80',
     veil: 'linear-gradient(180deg, rgba(15, 13, 11, 0.55), rgba(15, 13, 11, 0.38) 45%, rgba(15, 13, 11, 0.6))'
+  },
+  rosearch: {
+    local: '/bg/rosearch.jpg',
+    remote: '/bg/rosearch.jpg',
+    veil: 'none'
+  },
+  blushgate: {
+    local: '/bg/blushgate.jpg',
+    remote: '/bg/blushgate.jpg',
+    veil: 'none'
+  },
+  petal: {
+    local: '/bg/petal.jpg',
+    remote: '/bg/petal.jpg',
+    veil: 'none'
+  },
+  drapery: {
+    local: '/bg/drapery.jpg',
+    remote: '/bg/drapery.jpg',
+    veil: 'none'
+  },
+  greylinen: {
+    local: '/bg/greylinen.jpg',
+    remote: '/bg/greylinen.jpg',
+    veil: 'none'
+  },
+  candle: {
+    local: '/bg/candle.jpg',
+    remote: '/bg/candle.jpg',
+    veil: 'none'
+  },
+  banquet: {
+    local: '/bg/banquet.jpg',
+    remote: '/bg/banquet.jpg',
+    veil: 'none'
+  },
+  couple: {
+    local: '/bg/couple.jpg',
+    remote: '/bg/couple.jpg',
+    veil: 'none'
+  },
+  nightgown: {
+    local: '/bg/nightgown.jpg',
+    remote: '/bg/nightgown.jpg',
+    veil: 'none'
+  },
+  pinkart: {
+    local: '/bg/pinkart.jpg',
+    remote: '/bg/pinkart.jpg',
+    veil: 'none'
+  },
+  darkbloom: {
+    local: '/bg/darkbloom.jpg',
+    remote: '/bg/darkbloom.jpg',
+    veil: 'none'
+  },
+  swanwaltz: {
+    local: '/bg/swanwaltz.jpg',
+    remote: '/bg/swanwaltz.jpg',
+    veil: 'none'
+  },
+  nightflora: {
+    local: '/bg/nightflora.jpg',
+    remote: '/bg/nightflora.jpg',
+    veil: 'none'
+  },
+  dusk: {
+    local: '/bg/dusk.jpg',
+    remote: '/bg/dusk.jpg',
+    veil: 'none'
+  },
+  plaincream: {
+    local: '/bg/plaincream.jpg',
+    remote: '/bg/plaincream.jpg',
+    veil: 'none'
   }
 };
 
-const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'royal'];
+const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'nightgown', 'darkbloom', 'nightflora', 'dusk'];
 
 export function designWash(id: DesignId): string {
   return DARK_PAPER_DESIGNS.includes(id)
@@ -360,7 +510,21 @@ export const FRAME_ZONE: Partial<Record<DesignId, { x0: number; y0: number; x1: 
   embroidery: { x0: 12, y0: 15, x1: 84, y1: 86 },
   swan: { x0: 14, y0: 28, x1: 86, y1: 80 },
   linenarch: { x0: 18, y0: 27, x1: 82, y1: 83 },
-  ribbon: { x0: 14, y0: 24, x1: 88, y1: 80 }
+  ribbon: { x0: 14, y0: 24, x1: 88, y1: 80 },
+  rosearch: { x0: 8, y0: 28, x1: 92, y1: 75 },
+  blushgate: { x0: 8, y0: 27, x1: 92, y1: 77 },
+  petal: { x0: 8, y0: 34, x1: 92, y1: 76 },
+  drapery: { x0: 35, y0: 34, x1: 96, y1: 82 },
+  greylinen: { x0: 8, y0: 30, x1: 92, y1: 76 },
+  candle: { x0: 8, y0: 30, x1: 92, y1: 72 },
+  banquet: { x0: 10, y0: 30, x1: 90, y1: 76 },
+  couple: { x0: 6, y0: 26, x1: 62, y1: 70 },
+  nightgown: { x0: 22, y0: 34, x1: 70, y1: 78 },
+  pinkart: { x0: 8, y0: 30, x1: 92, y1: 75 },
+  darkbloom: { x0: 34, y0: 36, x1: 95, y1: 72 },
+  swanwaltz: { x0: 14, y0: 30, x1: 86, y1: 76 },
+  nightflora: { x0: 20, y0: 34, x1: 64, y1: 82 },
+  dusk: { x0: 18, y0: 26, x1: 84, y1: 80 }
 };
 
 export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'> = {
@@ -385,5 +549,8 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   ribbon: 'script',
   memories: 'cool',
   album: 'flat',
-  cinema: 'cool'
+  cinema: 'cool',
+  rosearch: 'script', blushgate: 'cool', petal: 'modern', drapery: 'script', greylinen: 'modern',
+  candle: 'script', banquet: 'cool', couple: 'script', nightgown: 'script', pinkart: 'modern',
+  darkbloom: 'cool', swanwaltz: 'modern', nightflora: 'cool', dusk: 'cool', plaincream: 'modern'
 };

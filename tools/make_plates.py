@@ -15,6 +15,21 @@ FILES = [
     ('swan', 'swan.jpg'),
     ('linenarch', 'linenarch.jpg'),
     ('ribbon', 'ribbon.jpg'),
+    ('rosearch', 'WhatsApp Image 2026-09-09 at 23.31.59 (1).jpeg'),
+    ('blushgate', 'WhatsApp Image 2026-09-09 at 23.31.59 (2).jpeg'),
+    ('petal', 'WhatsApp Image 2026-09-09 at 23.31.59.jpeg'),
+    ('drapery', 'WhatsApp Image 2026-09-09 at 23.32.00 (1).jpeg'),
+    ('greylinen', 'WhatsApp Image 2026-09-09 at 23.32.00 (2).jpeg'),
+    ('candle', 'WhatsApp Image 2026-09-09 at 23.32.00 (3).jpeg'),
+    ('banquet', 'WhatsApp Image 2026-09-09 at 23.32.00 (4).jpeg'),
+    ('couple', 'WhatsApp Image 2026-09-09 at 23.32.00 (5).jpeg'),
+    ('nightgown', 'WhatsApp Image 2026-09-09 at 23.32.00 (6).jpeg'),
+    ('pinkart', 'WhatsApp Image 2026-09-09 at 23.32.00 (7).jpeg'),
+    ('darkbloom', 'WhatsApp Image 2026-09-09 at 23.32.00 (9).jpeg'),
+    ('swanwaltz', 'WhatsApp Image 2026-09-09 at 23.32.01 (1).jpeg'),
+    ('nightflora', 'WhatsApp Image 2026-09-09 at 23.32.01 (2).jpeg'),
+    ('dusk', 'WhatsApp Image 2026-09-09 at 23.32.01.jpeg'),
+    ('plaincream', 'WhatsApp Image 2026-09-09 at 21.18.34.jpeg'),
 ]
 
 # mətn əritmə zonaları (kəsilmədən SONRA, nisbət 0..1): (x0, y0, x1, y1, luminance_threshold_delta)
@@ -24,6 +39,21 @@ INPAINT = {
     'swan': (0.10, 0.30, 0.90, 0.82, 70),
     'linenarch': (0.16, 0.26, 0.84, 0.86, 70),
     'ribbon': (0.08, 0.36, 0.92, 0.80, 80),
+    'rosearch': (0.06, 0.32, 0.94, 0.70, 70),
+    'blushgate': (0.06, 0.32, 0.94, 0.70, 70),
+    'petal': (0.06, 0.32, 0.94, 0.70, 70),
+    'drapery': (0.40, 0.30, 0.96, 0.72, 75),
+    'greylinen': (0.06, 0.32, 0.94, 0.70, 70),
+    'candle': (0.06, 0.32, 0.94, 0.70, 70),
+    'banquet': (0.06, 0.32, 0.94, 0.70, 70),
+    'couple': (0.04, 0.28, 0.62, 0.74, 75),
+    'nightgown': (0.10, 0.28, 0.90, 0.74, 60),
+    'pinkart': (0.06, 0.32, 0.94, 0.70, 70),
+    'darkbloom': (0.34, 0.30, 0.96, 0.72, 80),
+    'swanwaltz': (0.06, 0.32, 0.94, 0.70, 70),
+    'nightflora': (0.18, 0.28, 0.82, 0.72, 60),
+    'dusk': (0.13, 0.28, 0.87, 0.72, 70),
+    'plaincream': None,
 }
 
 
@@ -71,11 +101,14 @@ def inpaint_text(im: Image.Image, zone, thr_delta) -> Image.Image:
     vals = [gp[x, y] for y in range(y0, y1, 2) for x in range(x0, x1, 2)]
     vals.sort()
     bg_level = vals[int(len(vals) * 0.9)] if vals else 255
+    dark_bg = bg_level < 110
     thr = bg_level - thr_delta
+    thr_hi = bg_level + thr_delta
     cnt = 0
     for y in range(y0, y1):
         for x in range(x0, x1):
-            if gp[x, y] < thr:
+            hit = gp[x, y] > thr_hi if dark_bg else gp[x, y] < thr
+            if hit:
                 mp[x, y] = 255
                 cnt += 1
     if cnt < 40:

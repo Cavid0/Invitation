@@ -21,7 +21,22 @@ export type DesignId =
   | 'ribbon'
   | 'memories'
   | 'album'
-  | 'cinema';
+  | 'cinema'
+  | 'rosearch'
+  | 'blushgate'
+  | 'petal'
+  | 'drapery'
+  | 'greylinen'
+  | 'candle'
+  | 'banquet'
+  | 'couple'
+  | 'nightgown'
+  | 'pinkart'
+  | 'darkbloom'
+  | 'swanwaltz'
+  | 'nightflora'
+  | 'dusk'
+  | 'plaincream';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -47,7 +62,10 @@ export const DESIGN_IDS: DesignId[] = [
   'goldrose', 'rings', 'emerald',
   'royal', 'garden', 'beach', 'champagne', 'boho', 'botanical',
   'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon',
-  'memories', 'album', 'cinema'
+  'memories', 'album', 'cinema',
+  'rosearch', 'blushgate', 'petal', 'drapery', 'greylinen',
+  'candle', 'banquet', 'couple', 'nightgown', 'pinkart',
+  'darkbloom', 'swanwaltz', 'nightflora', 'dusk', 'plaincream'
 ];
 
 /** Qalereya (istifadəçi şəkil yükləməsi) olan dizaynlar */

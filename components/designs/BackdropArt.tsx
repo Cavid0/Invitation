@@ -26,7 +26,22 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   ribbon: { a: '#FBEEF0', b: '#F7DEE4', c: '#EFCDD8', leaf: '#A8B4A0', bloom: '#E3A7B8' },
   memories: { a: '#141210', b: '#1E1B18', c: '#2A241E', leaf: '#8A7A5A', bloom: '#C9A24B' },
   album: { a: '#EFE9DC', b: '#E4DBC8', c: '#D8CCB0', leaf: '#8A9A6E', bloom: '#A89050' },
-  cinema: { a: '#0F0D0B', b: '#1A1614', c: '#262019', leaf: '#6E6248', bloom: '#D9BC7A' }
+  cinema: { a: '#0F0D0B', b: '#1A1614', c: '#262019', leaf: '#6E6248', bloom: '#D9BC7A' },
+  rosearch: { a: '#F7F3EE', b: '#EFDAD2', c: '#E2C4BA', leaf: '#A09080', bloom: '#B08A78' },
+  blushgate: { a: '#F3D8D6', b: '#E8C0BE', c: '#D8A4A4', leaf: '#9C8A84', bloom: '#C48A94' },
+  petal: { a: '#FDF2F4', b: '#F4E0E4', c: '#E8C8D0', leaf: '#A89098', bloom: '#D49AA8' },
+  drapery: { a: '#F0E6DF', b: '#D8C4BC', c: '#B89AA0', leaf: '#8A6A64', bloom: '#A86860' },
+  greylinen: { a: '#EAE5E1', b: '#DCD4CE', c: '#C8BCB4', leaf: '#8E8884', bloom: '#A89878' },
+  candle: { a: '#ECDDD5', b: '#DCC4B4', c: '#C8A894', leaf: '#9C8078', bloom: '#C48A78' },
+  banquet: { a: '#F4D6D5', b: '#E4C0BE', c: '#D09898', leaf: '#A89090', bloom: '#C48A94' },
+  couple: { a: '#F0E6DF', b: '#DCC0BC', c: '#B89AA0', leaf: '#8A6A64', bloom: '#B0868E' },
+  nightgown: { a: '#17090C', b: '#241016', c: '#33201E', leaf: '#7E2233', bloom: '#C9A24B' },
+  pinkart: { a: '#F4D6D4', b: '#E6C0BE', c: '#D09898', leaf: '#9C8886', bloom: '#D49AA6' },
+  darkbloom: { a: '#1F070B', b: '#33131A', c: '#482028', leaf: '#7E2233', bloom: '#D9BC7A' },
+  swanwaltz: { a: '#EFE8DE', b: '#E2D6C2', c: '#D0C0A6', leaf: '#8FA37F', bloom: '#B8913E' },
+  nightflora: { a: '#1A0D0E', b: '#2A1618', c: '#3C2426', leaf: '#7E2233', bloom: '#D9BC7A' },
+  dusk: { a: '#2A1412', b: '#3A201C', c: '#4E2C24', leaf: '#7E4A34', bloom: '#EFD2BC' },
+  plaincream: { a: '#E8E0D4', b: '#DCD2BE', c: '#CCC0A6', leaf: '#A89478', bloom: '#B8913E' }
 };
 
 function Rose({ bloom, dark }: { bloom: string; dark: string }) {
