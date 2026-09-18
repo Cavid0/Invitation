@@ -210,12 +210,6 @@ function BuilderPage() {
       .catch(() => {});
   }
 
-  useEffect(() => {
-    const id = setTimeout(() => searchAddress(placeQuery), 600);
-    return () => clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [placeQuery]);
-
   const autoSlug = useMemo(
     () => slugify([groom, bride].filter(Boolean).join('-') || 'devetname'),
     [groom, bride]
@@ -456,18 +450,24 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
             <div className="map-box">
               <div ref={mapEl} style={{ height: '100%', width: '100%' }} />
             </div>
-            <input
-              type="text" style={{ marginTop: 10 }}
-              placeholder={t.searchPh}
-              value={placeQuery}
-              onChange={(e) => setPlaceQuery(e.target.value)}
-              onPaste={(e) => {
-                const text = e.clipboardData.getData('text');
-                if (text.trim()) setTimeout(() => searchAddress(text.trim()), 0);
-              }}
-              onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchAddress(placeQuery); } }}
-              onBlur={() => { if (placeQuery.trim()) searchAddress(placeQuery); }}
-            />
+            <div className="map-search-row">
+              <input
+                type="text"
+                placeholder={t.searchPh}
+                value={placeQuery}
+                onChange={(e) => setPlaceQuery(e.target.value)}
+                onPaste={(e) => {
+                  const text = e.clipboardData.getData('text').trim();
+                  if (!text) return;
+                  const auto = /^https?:\/\//i.test(text)
+                    || /goo\.gl|maps\.app|google\.[a-z.]+\/maps/i.test(text)
+                    || /-?\d{1,3}\.\d+,\s*-?\d{1,3}\.\d+/.test(text);
+                  if (auto) setTimeout(() => searchAddress(text), 0);
+                }}
+                onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchAddress(placeQuery); } }}
+              />
+              <button type="button" className="btn-mini map-search-btn" onClick={() => searchAddress(placeQuery)}>{t.searchBtn}</button>
+            </div>
             <p className="hint">{t.mapHint}</p>
           </div>
 

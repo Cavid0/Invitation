@@ -275,7 +275,11 @@ a { color: inherit; }
   overflow: hidden;
   border: 1.5px solid rgba(185, 150, 79, 0.35);
   position: relative;
+  z-index: 0;
 }
+.map-search-row { display: flex; gap: 8px; margin-top: 10px; }
+.map-search-row input { flex: 1; min-width: 0; }
+.map-search-btn { flex-shrink: 0; }
 .map-box .leaflet-container { height: 100%; width: 100%; background: #E8E2D5; }
 .map-pin {
   display: grid;
