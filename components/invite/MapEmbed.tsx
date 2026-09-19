@@ -1,22 +1,50 @@
 'use client';
 
-export default function MapEmbed({ lat, lng, mapsUrl, lang }: { lat: number; lng: number; mapsUrl: string; lang: string }) {
-  // OSM minimal embed — yalnız təmiz xəritə + pin (Google embed-in dağınıq kartları yoxdur)
-  const dLat = 0.0045;
-  const dLng = 0.009;
-  const embedSrc =
-    `https://www.openstreetmap.org/export/embed.html?bbox=` +
-    `${(lng - dLng).toFixed(6)},${(lat - dLat).toFixed(6)},${(lng + dLng).toFixed(6)},${(lat + dLat).toFixed(6)}` +
-    `&layer=mapnik&marker=${lat.toFixed(6)},${lng.toFixed(6)}`;
+import { useEffect, useRef } from 'react';
+import 'leaflet/dist/leaflet.css';
+
+export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
+  lat: number;
+  lng: number;
+  mapsUrl: string;
+  lang: string;
+  dark?: boolean;
+}) {
+  // Leaflet + CARTO tiles — kart/balon YOX, yalnız xəritə + bizim pinimiz
+  const elRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    let map: import('leaflet').Map | null = null;
+    (async () => {
+      const L = await import('leaflet');
+      if (cancelled || !elRef.current) return;
+      map = L.map(elRef.current, {
+        center: [lat, lng],
+        zoom: 16,
+        zoomControl: false,
+        scrollWheelZoom: false,
+        attributionControl: true
+      });
+      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
+        subdomains: 'abcd',
+        maxZoom: 19,
+        detectRetina: true,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
+      }).addTo(map);
+      const pin = L.divIcon({ className: 'map-pin-guest', html: '<span class="map-pin-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
+      L.marker([lat, lng], { icon: pin, keyboard: false, interactive: false }).addTo(map);
+      setTimeout(() => map?.invalidateSize(), 200);
+    })();
+    return () => {
+      cancelled = true;
+      map?.remove();
+    };
+  }, [lat, lng, dark]);
+
   return (
     <div className="map-embed">
-      <iframe
-        src={embedSrc}
-        title={lang === 'az' ? 'Məkan xəritəsi' : 'Venue map'}
-        loading="lazy"
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+      <div ref={elRef} className="map-embed-canvas" />
       <a
         className="map-embed-link"
         href={mapsUrl}

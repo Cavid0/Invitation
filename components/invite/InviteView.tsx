@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DesignId, WeddingData } from '@/lib/config';
 import { formatEventDate } from '@/lib/config';
-import { DESIGN_TOKENS, DESIGN_FONT, DESIGN_BG, FRAME_ZONE } from '@/lib/designs';
+import { DESIGN_TOKENS, DESIGN_FONT, DESIGN_BG, FRAME_ZONE, isDarkMapDesign } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
 import BackdropArt from '@/components/designs/BackdropArt';
 import DesignEmblem from '@/components/designs/DesignEmblem';
@@ -24,6 +24,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
   const t = tr(data.lang);
   const names = `${data.groom} & ${data.bride}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${data.lat.toFixed(6)},${data.lng.toFixed(6)}`;
+  const wazeUrl = `https://waze.com/ul?ll=${data.lat.toFixed(6)},${data.lng.toFixed(6)}`;
 
   const looksLikeUrl = (s?: string) => !!s && (/https?:\/\//i.test(s) || /\b[a-z0-9-]+\.(com|net|org|az|io|gl|app|ru|me)\b/i.test(s) || /^maps\.app\.goo\.gl/i.test(s.trim()));
   const safeVenue = looksLikeUrl(data.venueName) ? '' : (data.venueName || '');
@@ -189,10 +190,15 @@ export default function InviteView({ data, preview = false, enter = false, hideM
             </svg>
             <span>{safePlace || safeVenue}</span>
           </p>
-          {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} />}
-          <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-            📍 {t.mapsBtn}
-          </a>
+          {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} dark={isDarkMapDesign(data.design)} />}
+          <div className="venue-actions">
+            <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+              📍 {t.mapsBtn}
+            </a>
+            <a className="btn-map" href={wazeUrl} target="_blank" rel="noopener noreferrer">
+              🚗 {t.wazeBtn}
+            </a>
+          </div>
         </section>
 
         <footer className="inv-footer reveal">

@@ -24,7 +24,6 @@ FILES = [
     ('nightgown', 'WhatsApp Image 2026-09-09 at 23.32.00 (6).jpeg'),
     ('swanwaltz', 'WhatsApp Image 2026-09-09 at 23.32.01 (1).jpeg'),
     ('dusk', 'WhatsApp Image 2026-09-09 at 23.32.01.jpeg'),
-    ('plaincream', 'WhatsApp Image 2026-09-09 at 21.18.34.jpeg'),
 ]
 
 # mətn əritmə zonaları (kəsilmədən SONRA, nisbət 0..1): (x0, y0, x1, y1, luminance_threshold_delta)
@@ -43,7 +42,6 @@ INPAINT = {
     'nightgown': (0.10, 0.28, 0.90, 0.74, 60),
     'swanwaltz': (0.06, 0.32, 0.94, 0.70, 70),
     'dusk': (0.13, 0.28, 0.87, 0.72, 70),
-    'plaincream': None,
 }
 
 

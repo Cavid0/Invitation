@@ -275,12 +275,8 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--paper': '#2A1412', '--paper-card': '#3A201C', '--ink': '#4A2A20', '--ink-soft': '#A88474',
     '--gold': '#C98A5E', '--gold-deep': '#A86A44', '--burgundy': '#58201E',
     '--gold-line': 'rgba(201, 138, 94, 0.4)', '--accent': '#C9A24B'
-  },
-  plaincream: {
-    '--paper': '#E8E0D4', '--paper-card': '#F0EADC', '--ink': '#5A4A38', '--ink-soft': '#A89478',
-    '--gold': '#B8913E', '--gold-deep': '#97802E', '--burgundy': '#8A5A48',
-    '--gold-line': 'rgba(184, 145, 62, 0.4)', '--accent': '#9CB08A'
-  }};
+  }
+};
 
 export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: string }> = {
   gold: {
@@ -438,11 +434,6 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     local: '/bg/dusk.jpg',
     remote: '/bg/dusk.jpg',
     veil: 'none'
-  },
-  plaincream: {
-    local: '/bg/plaincream.jpg',
-    remote: '/bg/plaincream.jpg',
-    veil: 'none'
   }
 };
 
@@ -452,6 +443,11 @@ export function designWash(id: DesignId): string {
   return DARK_PAPER_DESIGNS.includes(id)
     ? 'linear-gradient(180deg, rgba(26, 20, 14, 0.99), rgba(15, 11, 8, 0.99))'
     : 'linear-gradient(180deg, rgba(248, 242, 231, 0.99), rgba(238, 228, 209, 0.99))';
+}
+
+/** Qonaq xəritəsində tünd tiles (CARTO Dark Matter) işlədən şablonlar */
+export function isDarkMapDesign(id: DesignId): boolean {
+  return ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'nightgown', 'dusk', 'memories', 'cinema'].includes(id);
 }
 
 /** Çərçivə/arka İÇİ mətn sahəsi (şəkil nisbətində %) — bot analizindən. null = adi layout */
@@ -497,5 +493,5 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   cinema: 'cool',
   rosearch: 'script', blushgate: 'cool', petal: 'modern', greylinen: 'modern',
   candle: 'script', banquet: 'cool', nightgown: 'script',
-  swanwaltz: 'modern', dusk: 'cool', plaincream: 'modern'
+  swanwaltz: 'modern', dusk: 'cool'
 };

@@ -30,8 +30,7 @@ export type DesignId =
   | 'banquet'
   | 'nightgown'
   | 'swanwaltz'
-  | 'dusk'
-  | 'plaincream';
+  | 'dusk';
 export type Lang = 'az' | 'en';
 
 export interface WeddingData {
@@ -60,7 +59,7 @@ export const DESIGN_IDS: DesignId[] = [
   'memories', 'album', 'cinema',
   'rosearch', 'blushgate', 'petal', 'greylinen',
   'candle', 'banquet', 'nightgown',
-  'swanwaltz', 'dusk', 'plaincream'
+  'swanwaltz', 'dusk'
 ];
 
 /** Qalereya (istifadəçi şəkil yükləməsi) olan dizaynlar */
