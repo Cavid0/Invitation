@@ -480,6 +480,7 @@ a { color: inherit; }
   font-family: inherit;
   outline: none;
 }
+.map-embed-canvas.dark .leaflet-container { background: #212121; }
 .map-pin-guest { display: grid; place-items: center; }
 .map-pin-guest .map-pin-dot {
   display: block;

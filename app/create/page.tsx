@@ -108,8 +108,8 @@ function BuilderPage() {
       const L = await import('leaflet');
       if (cancelled || !mapEl.current || mapRef.current) return;
       map = L.map(mapEl.current, { center: [lat, lng], zoom: 12, zoomControl: false });
-    L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=az&x={x}&y={y}&z={z}', {
-      attribution: '© Google', maxZoom: 20, subdomains: ['0', '1', '2', '3']
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community', maxZoom: 19
     }).addTo(map);
     markerRef.current = L.marker([lat, lng], { icon: await getPinIcon(), draggable: true }).addTo(map);
     markerRef.current.on('dragend', () => {
@@ -153,7 +153,7 @@ function BuilderPage() {
       lastSearched.current = ''; // eyni sorğu ilə yenidən «Axtar» işləsin
       setSearchFail(true);
     };
-    const isLink = /^https?:\/\//i.test(q) || /goo\.gl|maps\.app\.goo\.gl|google\.[a-z.]+\/maps/i.test(q);
+    const isLink = /^https?:\/\//i.test(q) || /goo\.gl|maps\.app\.goo\.gl|google\.[a-z.]+\/maps|waze\.com/i.test(q);
     if (isLink) {
       fetch(`/api/resolve-map?url=${encodeURIComponent(q)}`)
         .then((r) => (r.ok ? r.json() : null))
@@ -469,7 +469,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
                   const text = e.clipboardData.getData('text').trim();
                   if (!text) return;
                   const auto = /^https?:\/\//i.test(text)
-                    || /goo\.gl|maps\.app|google\.[a-z.]+\/maps/i.test(text)
+                    || /goo\.gl|maps\.app|google\.[a-z.]+\/maps|waze\.com/i.test(text)
                     || /-?\d{1,3}\.\d+,\s*-?\d{1,3}\.\d+/.test(text);
                   if (auto) setTimeout(() => searchAddress(text), 0);
                 }}

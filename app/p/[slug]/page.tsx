@@ -19,13 +19,12 @@ function ogMeta(data: WeddingData | null): Metadata {
   if (data.time) parts.push(data.time);
   if (data.venueName) parts.push(data.venueName);
   const desc = parts.join(' • ') || (data.lang === 'en' ? 'Wedding Invitation' : 'Toy dəvətnaməsi');
-  const design = (DESIGN_IDS as string[]).includes(data.design) ? data.design : 'modern';
-  const img = `/bg/${design}.jpg`;
+  // şəkli opengraph-image.tsx fayl-konvensiyası generasiya edir — burada yalnız mətn
   return {
     title,
     description: desc,
-    openGraph: { title, description: desc, images: [img], type: 'website' },
-    twitter: { card: 'summary_large_image', title, description: desc, images: [img] }
+    openGraph: { title, description: desc, type: 'website' },
+    twitter: { card: 'summary_large_image', title, description: desc }
   };
 }
 

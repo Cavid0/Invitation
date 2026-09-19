@@ -1,0 +1,92 @@
+import { ImageResponse } from 'next/og';
+import { readFile } from 'fs/promises';
+import path from 'path';
+import { kvGetInvite } from '@/lib/kv';
+import { DESIGN_TOKENS } from '@/lib/designs';
+import type { DesignId } from '@/lib/config';
+
+export const size = { width: 1200, height: 630 };
+export const contentType = 'image/png';
+
+function isLightColor(hex: string): boolean {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
+  if (!m) return true;
+  const n = parseInt(m[1], 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55;
+}
+
+export default async function ogImage({ params }: { params: { slug: string } }) {
+  const data = await kvGetInvite(params.slug);
+  const design: DesignId = data?.design ?? 'modern';
+  const tk = DESIGN_TOKENS[design] || DESIGN_TOKENS.modern;
+  const ink = tk['--ink'] || '#1C1B1A';
+  const gold = tk['--gold'] || '#A98B4F';
+  const inkLight = isLightColor(ink);
+  const veil = inkLight ? 'rgba(10, 8, 6, 0.38)' : 'rgba(255, 255, 255, 0.32)';
+  const shadow = inkLight ? '0 4px 22px rgba(0, 0, 0, 0.75)' : '0 4px 22px rgba(255, 255, 255, 0.65)';
+
+  const names = data ? `${data.groom} & ${data.bride}` : 'Dəvətnamə';
+  const eyebrow = data?.lang === 'en' ? 'WEDDING INVITATION' : 'TOY DƏVƏTNAMƏSİ';
+  const date = data?.dateISO ? data.dateISO.split('-').reverse().join('.') : '';
+  const dateTime = [date, data?.time].filter(Boolean).join(' • ');
+  const venue = data?.venueName || '';
+
+  const read = (rel: string) => readFile(path.join(process.cwd(), 'public', rel));
+  let plate = '';
+  try {
+    plate = `data:image/jpeg;base64,${(await read(`bg/${design}.jpg`)).toString('base64')}`;
+  } catch {
+    /* plate yoxdursa rəngsiz davam */
+  }
+  const [script, serif] = await Promise.all([
+    read('fonts/alex-brush.ttf'),
+    read('fonts/cormorant-500.ttf')
+  ]);
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: '100%',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          position: 'relative',
+          backgroundImage: plate ? `url(${plate})` : undefined,
+          backgroundColor: '#F5F1E8',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center'
+        }}
+      >
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: veil, display: 'flex' }} />
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 1 }}>
+          <div style={{ fontFamily: 'Serif', fontSize: 30, letterSpacing: 10, color: gold, textShadow: shadow }}>
+            {eyebrow}
+          </div>
+          <div style={{ fontFamily: 'Script', fontSize: 128, color: ink, textShadow: shadow, marginTop: 8 }}>
+            {names}
+          </div>
+          <div style={{ height: 2, width: 180, backgroundColor: gold, marginTop: 20, marginBottom: 24, display: 'flex' }} />
+          {dateTime ? (
+            <div style={{ fontFamily: 'Serif', fontSize: 44, color: ink, textShadow: shadow }}>{dateTime}</div>
+          ) : null}
+          {venue ? (
+            <div style={{ fontFamily: 'Serif', fontSize: 40, color: ink, textShadow: shadow, marginTop: 12 }}>{venue}</div>
+          ) : null}
+        </div>
+      </div>
+    ),
+    {
+      ...size,
+      fonts: [
+        { name: 'Script', data: script, style: 'normal' },
+        { name: 'Serif', data: serif, style: 'normal' }
+      ]
+    }
+  );
+}

@@ -26,12 +26,19 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
         scrollWheelZoom: false,
         attributionControl: true
       });
-      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, {
-        subdomains: 'abcd',
-        maxZoom: 19,
-        detectRetina: true,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-      }).addTo(map);
+      L.tileLayer(
+        dark
+          ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
+          : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+        {
+          maxZoom: 19,
+          attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community | &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>'
+        }
+      ).addTo(map);
+      if (dark) {
+        // tünd şablonlarda etiket qatı — şəffaf yazılar
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
+      }
       const pin = L.divIcon({ className: 'map-pin-guest', html: '<span class="map-pin-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
       L.marker([lat, lng], { icon: pin, keyboard: false, interactive: false }).addTo(map);
       setTimeout(() => map?.invalidateSize(), 200);
@@ -44,7 +51,7 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
 
   return (
     <div className="map-embed">
-      <div ref={elRef} className="map-embed-canvas" />
+      <div ref={elRef} className={dark ? "map-embed-canvas dark" : "map-embed-canvas"} />
       <a
         className="map-embed-link"
         href={mapsUrl}
