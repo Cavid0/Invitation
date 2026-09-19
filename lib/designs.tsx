@@ -261,11 +261,6 @@ export const DESIGN_TOKENS: Record<DesignId, Vars> = {
     '--gold': '#C48A94', '--gold-deep': '#A86874', '--burgundy': '#8A4448',
     '--gold-line': 'rgba(196, 138, 148, 0.38)', '--accent': '#9CB08A'
   },
-  nightgown: {
-    '--paper': '#17090C', '--paper-card': '#241016', '--ink': '#F2E2C8', '--ink-soft': '#B08A70',
-    '--gold': '#C9A24B', '--gold-deep': '#A9852F', '--burgundy': '#7E2233',
-    '--gold-line': 'rgba(201, 162, 75, 0.42)', '--accent': '#C48A9A'
-  },
   swanwaltz: {
     '--paper': '#EFE8DE', '--paper-card': '#F6F1E9', '--ink': '#2E2C29', '--ink-soft': '#98908A',
     '--gold': '#B8913E', '--gold-deep': '#97802E', '--burgundy': '#8A5A54',
@@ -420,11 +415,6 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
     remote: '/bg/banquet.jpg',
     veil: 'none'
   },
-  nightgown: {
-    local: '/bg/nightgown.jpg',
-    remote: '/bg/nightgown.jpg',
-    veil: 'none'
-  },
   swanwaltz: {
     local: '/bg/swanwaltz.jpg',
     remote: '/bg/swanwaltz.jpg',
@@ -437,7 +427,7 @@ export const DESIGN_BG: Record<DesignId, { local: string; remote: string; veil: 
   }
 };
 
-const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'nightgown', 'dusk'];
+const DARK_PAPER_DESIGNS: DesignId[] = ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'dusk'];
 
 export function designWash(id: DesignId): string {
   return DARK_PAPER_DESIGNS.includes(id)
@@ -447,7 +437,7 @@ export function designWash(id: DesignId): string {
 
 /** Qonaq xəritəsində tünd tiles (CARTO Dark Matter) işlədən şablonlar */
 export function isDarkMapDesign(id: DesignId): boolean {
-  return ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'nightgown', 'dusk', 'memories', 'cinema'].includes(id);
+  return ['gold', 'burgundy', 'goldrose', 'emerald', 'royal', 'dusk', 'memories', 'cinema'].includes(id);
 }
 
 /** Çərçivə/arka İÇİ mətn sahəsi (şəkil nisbətində %) — bot analizindən. null = adi layout */
@@ -463,7 +453,6 @@ export const FRAME_ZONE: Partial<Record<DesignId, { x0: number; y0: number; x1: 
   greylinen: { x0: 8, y0: 30, x1: 92, y1: 76 },
   candle: { x0: 8, y0: 30, x1: 92, y1: 72 },
   banquet: { x0: 10, y0: 30, x1: 90, y1: 76 },
-  nightgown: { x0: 22, y0: 34, x1: 70, y1: 78 },
   swanwaltz: { x0: 14, y0: 30, x1: 86, y1: 76 },
   dusk: { x0: 18, y0: 26, x1: 84, y1: 80 }
 };
@@ -492,6 +481,6 @@ export const DESIGN_FONT: Record<DesignId, 'cool' | 'flat' | 'modern' | 'script'
   album: 'flat',
   cinema: 'cool',
   rosearch: 'script', blushgate: 'cool', petal: 'modern', greylinen: 'modern',
-  candle: 'script', banquet: 'cool', nightgown: 'script',
+  candle: 'script', banquet: 'cool',
   swanwaltz: 'modern', dusk: 'cool'
 };

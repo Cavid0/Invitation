@@ -49,33 +49,42 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     let haUserPaused = false;
     let fadeIv: ReturnType<typeof setInterval> | null = null;
 
+    // node YALNIZ running kontekstdə start edilir — iOS-də suspended-də start
+    // edilmiş node resume-dan sonra səssiz qalır (məlum qirk)
+    const startNode = () => {
+      if (waStarted || !ctx || !gain || !buffer) return;
+      node = ctx.createBufferSource();
+      node.buffer = buffer;
+      node.loop = true;
+      if (startAt > 0) {
+        node.loopStart = startAt;
+        node.loopEnd = buffer.duration;
+      }
+      node.connect(gain);
+      node.start(0, startAt > 0 && startAt < buffer.duration ? startAt : 0);
+      waStarted = true;
+      const now = ctx.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+      gain.gain.linearRampToValueAtTime(0.8, now + 1.2);
+    };
+
     const waPlay = () => {
       if (!ctx || !gain || !buffer) return;
-      if (!waStarted) {
-        node = ctx.createBufferSource();
-        node.buffer = buffer;
-        node.loop = true;
-        if (startAt > 0) {
-          node.loopStart = startAt;
-          node.loopEnd = buffer.duration;
-        }
-        node.connect(gain);
-        node.start(0, startAt > 0 && startAt < buffer.duration ? startAt : 0);
-        waStarted = true;
-        const now = ctx.currentTime;
-        gain.gain.cancelScheduledValues(now);
-        gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
-        gain.gain.linearRampToValueAtTime(0.8, now + 1.2);
-      }
       waUserPaused = false;
-      if (ctx.state === 'suspended') {
-        ctx
-          .resume()
-          .then(() => { if (!cancelled) setClasses(!!ctx && ctx.state === 'running'); })
-          .catch(() => { if (!cancelled) setClasses(false); });
-      } else {
+      if (ctx.state === 'running') {
+        startNode();
         setClasses(true);
+        return;
       }
+      ctx
+        .resume()
+        .then(() => {
+          if (cancelled) return;
+          startNode();
+          setClasses(!!ctx && ctx.state === 'running');
+        })
+        .catch(() => { if (!cancelled) setClasses(false); });
     };
 
     const waPause = (bySystem?: boolean) => {

@@ -39,6 +39,13 @@ export default function InviteView({ data, preview = false, enter = false, hideM
   }, [names, data.lang, preview]);
 
   useEffect(() => {
+    if (preview) return;
+    // altda ola biləcək zolaq body fonu ilə eyni rəngdə olsun — görünməz olur
+    const tk = DESIGN_TOKENS[data.design] || DESIGN_TOKENS.modern;
+    document.body.style.background = tk['--paper'] || '#FAF7F2';
+  }, [data.design, preview]);
+
+  useEffect(() => {
     if (preview) {
       rootRef.current?.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
       return;

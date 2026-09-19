@@ -694,11 +694,11 @@ a { color: inherit; }
   position: fixed;
   inset: 0;
 }
-.invite:not(.is-preview):is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .design-bg {
+.invite:not(.is-preview):is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .design-bg {
   position: fixed;
   inset: 0;
 }
-.invite.is-preview:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) {
+.invite.is-preview:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) {
   height: 100%;
   min-height: 100%;
 }
@@ -776,20 +776,20 @@ a { color: inherit; }
 .invite[data-design='ribbon'] .emblem-section { display: none; }
 
 /* yeni WhatsApp şablonları — 5 orijinal kimi: kartlar şəffaf, şəkil özü dizayndır */
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card {
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card {
   background: transparent;
   border: none;
   box-shadow: none;
   border-radius: 0;
   outline: none;
 }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card::before,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card::after,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card::before,
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card::after { display: none; }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .cd-cell { background: transparent; border: none; border-radius: 0; }
-.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='nightgown'], [data-design='swanwaltz'], [data-design='dusk']) .emblem-section { display: none; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card::before,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .countdown-card::after,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card::before,
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .venue-card::after { display: none; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .cd-cell { background: transparent; border: none; border-radius: 0; }
+.invite:is([data-design='rosearch'], [data-design='blushgate'], [data-design='petal'], [data-design='greylinen'], [data-design='candle'], [data-design='banquet'], [data-design='swanwaltz'], [data-design='dusk']) .emblem-section { display: none; }
 
 /* frame-zone içində adaptiv ölçü — dar zonalar üçün (daşma qarşısı) */
 .frame-zone .countdown-card,

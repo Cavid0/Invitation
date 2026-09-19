@@ -33,7 +33,6 @@ const TONE: Record<DesignId, { a: string; b: string; c: string; leaf: string; bl
   greylinen: { a: '#EAE5E1', b: '#DCD4CE', c: '#C8BCB4', leaf: '#8E8884', bloom: '#A89878' },
   candle: { a: '#ECDDD5', b: '#DCC4B4', c: '#C8A894', leaf: '#9C8078', bloom: '#C48A78' },
   banquet: { a: '#F4D6D5', b: '#E4C0BE', c: '#D09898', leaf: '#A89090', bloom: '#C48A94' },
-  nightgown: { a: '#17090C', b: '#241016', c: '#33201E', leaf: '#7E2233', bloom: '#C9A24B' },
   swanwaltz: { a: '#EFE8DE', b: '#E2D6C2', c: '#D0C0A6', leaf: '#8FA37F', bloom: '#B8913E' },
   dusk: { a: '#2A1412', b: '#3A201C', c: '#4E2C24', leaf: '#7E4A34', bloom: '#EFD2BC' }
 };

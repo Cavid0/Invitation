@@ -28,7 +28,6 @@ export type DesignId =
   | 'greylinen'
   | 'candle'
   | 'banquet'
-  | 'nightgown'
   | 'swanwaltz'
   | 'dusk';
 export type Lang = 'az' | 'en';
@@ -58,7 +57,7 @@ export const DESIGN_IDS: DesignId[] = [
   'pinkbow', 'embroidery', 'swan', 'linenarch', 'ribbon',
   'memories', 'album', 'cinema',
   'rosearch', 'blushgate', 'petal', 'greylinen',
-  'candle', 'banquet', 'nightgown',
+  'candle', 'banquet',
   'swanwaltz', 'dusk'
 ];
 
