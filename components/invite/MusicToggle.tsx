@@ -70,19 +70,22 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     };
 
     const waPlay = () => {
-      if (!ctx || !gain || !buffer) return;
+      if (!ctx || !gain) return;
       waUserPaused = false;
       if (ctx.state === 'running') {
+        if (!buffer) return;
         startNode();
         setClasses(true);
         return;
       }
+      // suspended — iOS unlock: resume MÜTLƏQ jest daxilində çağrılır (touchend/pointerdown).
+      // Buffer hələ yüklənməyibsə belə ctx AÇILIR; buffer gələndə səs dərhal başlayır.
       ctx
         .resume()
         .then(() => {
-          if (cancelled) return;
-          startNode();
-          setClasses(!!ctx && ctx.state === 'running');
+          if (cancelled || !ctx || ctx.state !== 'running') return;
+          if (buffer && !waStarted) startNode();
+          if (buffer && waStarted) setClasses(true);
         })
         .catch(() => { if (!cancelled) setClasses(false); });
     };
@@ -148,38 +151,49 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       }
     };
 
+    // iOS unlock naxışı: AudioContext MOUNT anında sinxron yaranır — istifadəçinin
+    // İLK toxunuşu gələndə ctx artıq hazırdır və jest daxilində resume olunur.
+    // (ctx fetch-dən sonra yaransaydı, ilk jest boş keçərdi — iOS-da sonsuz sükut səbəbi idi)
+    const AC: typeof AudioContext | undefined =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (AC) {
+      const ac = new AC();
+      const g = ac.createGain();
+      g.gain.value = 0.0001;
+      g.connect(ac.destination);
+      ctx = ac;
+      gain = g;
+      engineRef.current = engine;
+    }
+
     (async () => {
       try {
+        if (!ctx) throw new Error('no-audio-context');
+        const c = ctx;
         const res = await fetch(src);
         if (!res.ok) throw new Error(`fetch-${res.status}`);
         const raw = await res.arrayBuffer();
         if (cancelled) return;
-        const AC: typeof AudioContext | undefined =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-        if (!AC) throw new Error('no-audio-context');
-        const ac = new AC();
-        let buf = await ac.decodeAudioData(raw);
+        let buf = await c.decodeAudioData(raw);
         // mono downmix — telefon yaddaşına qənaət
         if (buf.numberOfChannels > 1) {
-          const mono = ac.createBuffer(1, buf.length, buf.sampleRate);
+          const mono = c.createBuffer(1, buf.length, buf.sampleRate);
           const c0 = buf.getChannelData(0);
           const c1 = buf.getChannelData(1);
           const out = mono.getChannelData(0);
           for (let i = 0; i < buf.length; i++) out[i] = (c0[i] + c1[i]) / 2;
           buf = mono;
         }
-        if (cancelled) { try { ac.close(); } catch { /* */ } return; }
+        if (cancelled) return;
         buffer = buf;
-        gain = ac.createGain();
-        gain.gain.value = 0;
-        gain.connect(ac.destination);
-        ctx = ac;
-        engineRef.current = engine;
+        // ctx artıq açıqdırsa (ilk jest unlock edibsə) səs dərhal başlayır;
+        // açılmayıbsa növbəti toxunuş (touchend) unlock edir
         if (stateRef.current.want) waPlay();
       } catch {
         // xarici URL CORS / dekod xətası → HTMLAudio fallback (o halda kilit kartı çıxa bilər)
         if (cancelled) return;
+        if (ctx) { try { ctx.close(); } catch { /* */ } ctx = null; gain = null; }
         ha = new Audio(src);
         ha.loop = true;
         ha.preload = 'auto';
@@ -208,16 +222,20 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     return () => clearTimeout(id);
   }, []);
 
-  // davamlı retry: hər toxunuş istəyən amma dayanan mahnını yenidən başladır
-  // (once: true yarışı bitir: erkən zərf toxunuşu dinləyicini məqsədsiz istehlak edirdi)
+  // davamlı unlock/retry: hər toxunuşda resume (jest daxilində) + hazır olan mahnını başladır.
+  // iOS Safari pointerdown-i audio üçün jest saymır — ona görə touchend də dinlənilir.
   const retryPlay = () => {
     const engine = engineRef.current;
     if (stateRef.current.want && engine && !engine.playing()) engine.play();
   };
 
   useEffect(() => {
+    window.addEventListener('touchend', retryPlay, { passive: true });
     window.addEventListener('pointerdown', retryPlay);
-    return () => window.removeEventListener('pointerdown', retryPlay);
+    return () => {
+      window.removeEventListener('touchend', retryPlay);
+      window.removeEventListener('pointerdown', retryPlay);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
