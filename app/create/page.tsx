@@ -45,10 +45,7 @@ function BuilderPage() {
   const [searchFail, setSearchFail] = useState(false);
   const [musicUrl, setMusicUrl] = useState('');
   const [musicStart, setMusicStart] = useState(0);
-  const [musicCheck, setMusicCheck] = useState<{ status: 'idle' | 'checking' | 'ok' | 'bad'; msg?: string }>({ status: 'idle' });
   const [previewPlaying, setPreviewPlaying] = useState<string | null>(null);
-  const [blobOk, setBlobOk] = useState(false);
-  const [audioUploading, setAudioUploading] = useState(false);
   const [previewDur, setPreviewDur] = useState(0);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
   const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
@@ -284,59 +281,11 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     const m = MUSIC_BY_CODE[code];
     if (!m) return;
     setMusicUrl(m.src);
-    setMusicCheck({ status: 'idle' });
     const probe = new Audio();
     probe.preload = 'metadata';
     probe.src = m.src;
     probe.onloadedmetadata = () => { setPreviewDur(Number.isFinite(probe.duration) ? probe.duration : 0); };
   }
-
-  async function checkMusicUrl() {
-    const u = musicUrl.trim();
-    if (!u) return;
-    setMusicCheck({ status: 'checking' });
-    try {
-      const res = await fetch(`/api/check-audio?url=${encodeURIComponent(u)}`);
-      const j = await res.json();
-      setMusicCheck(j.ok ? { status: 'ok' } : { status: 'bad', msg: j.reason });
-    } catch {
-      setMusicCheck({ status: 'bad', msg: 'şəbəkə xətası' });
-    }
-  }
-
-  async function uploadAudio(file: File) {
-    if (file.size > 4_500_000) { setError(t.musicTooBig); return; }
-    setAudioUploading(true);
-    setError('');
-    try {
-      const fd = new FormData();
-      fd.append('file', file);
-      const res = await fetch('/api/upload-audio', { method: 'POST', body: fd });
-      const j = await res.json();
-      if (j.ok && j.pathname) {
-        setMusicUrl(`blob:${j.pathname}`);
-        setMusicCheck({ status: 'idle' });
-        const probe = new Audio(j.url);
-        probe.preload = 'metadata';
-        probe.onloadedmetadata = () => { setPreviewDur(Number.isFinite(probe.duration) ? probe.duration : 0); };
-      } else if (j.reason === 'boyuk') {
-        setError(t.musicTooBig);
-      } else {
-        setError(t.musicUploadFail);
-      }
-    } catch {
-      setError(t.musicUploadFail);
-    } finally {
-      setAudioUploading(false);
-    }
-  }
-
-  useEffect(() => {
-    fetch('/api/upload-audio')
-      .then((r) => r.json())
-      .then((j) => setBlobOk(Boolean(j.configured)))
-      .catch(() => setBlobOk(false));
-  }, []);
 
   const data: WeddingData = {
     groom: groom.trim(), bride: bride.trim(),
@@ -515,33 +464,6 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
                 <p className="hint">{t.musicStartHint}</p>
               </div>
             )}
-            <div className="field music-url-row">
-              <label htmlFor="mu">{t.musicUrlLabel}</label>
-              <input id="mu" type="url" value={musicUrl} onChange={(e) => { setMusicUrl(e.target.value); setMusicCheck({ status: 'idle' }); setPreviewDur(0); }} placeholder={t.musicUrlPlaceholder} />
-              <div className="music-actions">
-                <button type="button" className="btn-mini" onClick={checkMusicUrl} disabled={!musicUrl.trim() || musicCheck.status === 'checking'}>
-                  {musicCheck.status === 'checking' ? t.musicChecking : t.musicCheckBtn}
-                </button>
-                <button type="button" className="btn-mini" onClick={() => playPreview(musicUrl.trim())} disabled={!musicUrl.trim()}>
-                  {previewPlaying === musicUrl.trim() ? t.musicStopBtn : t.musicListenBtn}
-                </button>
-                {blobOk && (
-                  <label className="btn-mini btn-upload">
-                    {audioUploading ? t.musicUploading : t.musicUploadBtn}
-                    <input
-                      type="file"
-                      accept="audio/*"
-                      disabled={audioUploading}
-                      style={{ position: 'absolute', inset: 0, opacity: 0, cursor: 'pointer' }}
-                      onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadAudio(f); e.target.value = ''; }}
-                    />
-                  </label>
-                )}
-              </div>
-              {musicCheck.status === 'ok' && <p className="music-status ok">✓ {t.musicOk}</p>}
-              {musicCheck.status === 'bad' && <p className="music-status bad">✗ {t.musicBad}{musicCheck.msg ? ` — ${musicCheck.msg}` : ''}</p>}
-              {!blobOk && <p className="hint">{t.musicBlobHint}</p>}
-            </div>
           </div>
         </section>
 

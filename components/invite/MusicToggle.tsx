@@ -7,7 +7,7 @@ import { tr } from '@/lib/i18n';
 
 type Engine = {
   play: () => void;
-  pause: () => void;
+  pause: (bySystem?: boolean) => void;
   playing: () => boolean;
   started: () => boolean;
   userPaused: () => boolean;
@@ -18,7 +18,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
   const t = tr(lang);
   const btnRef = useRef<HTMLButtonElement>(null);
   const engineRef = useRef<Engine | null>(null);
-  const stateRef = useRef({ unlocked: false, want: false });
+  const stateRef = useRef({ want: false });
 
   const setClasses = (playing: boolean) => {
     const btn = btnRef.current;
@@ -78,9 +78,9 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       }
     };
 
-    const waPause = () => {
+    const waPause = (bySystem?: boolean) => {
       if (!ctx) return;
-      waUserPaused = true;
+      waUserPaused = !bySystem;
       ctx
         .suspend()
         .then(() => { if (!cancelled) setClasses(false); })
@@ -110,9 +110,9 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
         })
         .catch(() => { if (!cancelled) setClasses(false); });
     };
-    const haPause = () => {
+    const haPause = (bySystem?: boolean) => {
       if (!ha) return;
-      haUserPaused = true;
+      haUserPaused = !bySystem;
       ha.pause();
       if (fadeIv) { clearInterval(fadeIv); fadeIv = null; }
       setClasses(false);
@@ -120,7 +120,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
 
     const engine: Engine = {
       play: () => (ctx ? waPlay() : haPlay()),
-      pause: () => (ctx ? waPause() : haPause()),
+      pause: (bySystem?: boolean) => (ctx ? waPause(bySystem) : haPause(bySystem)),
       playing: () => (ctx ? ctx.state === 'running' && !waUserPaused : !!ha && !ha.paused && !ha.ended),
       started: () => (ctx ? waStarted : haStarted),
       userPaused: () => (ctx ? waUserPaused : haUserPaused),
@@ -179,7 +179,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
         ha.addEventListener('canplay', haSeek);
         ha.addEventListener('loadedmetadata', haSeek);
         engineRef.current = engine;
-        if (stateRef.current.want && stateRef.current.unlocked) haPlay();
+        if (stateRef.current.want) haPlay();
       }
     })();
 
@@ -199,15 +199,16 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     return () => clearTimeout(id);
   }, []);
 
-  const unlock = () => {
-    if (stateRef.current.unlocked) return;
-    stateRef.current.unlocked = true;
-    if (stateRef.current.want) engineRef.current?.play();
+  // davamlı retry: hər toxunuş istəyən amma dayanan mahnını yenidən başladır
+  // (once: true yarışı bitir: erkən zərf toxunuşu dinləyicini məqsədsiz istehlak edirdi)
+  const retryPlay = () => {
+    const engine = engineRef.current;
+    if (stateRef.current.want && engine && !engine.playing()) engine.play();
   };
 
   useEffect(() => {
-    window.addEventListener('pointerdown', unlock, { once: true });
-    return () => window.removeEventListener('pointerdown', unlock);
+    window.addEventListener('pointerdown', retryPlay);
+    return () => window.removeEventListener('pointerdown', retryPlay);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -217,14 +218,14 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       const engine = engineRef.current;
       if (!engine) return;
       if (document.hidden) {
-        if (engine.playing()) engine.pause();
+        if (engine.playing()) engine.pause(true);
       } else if (engine.started() && !engine.userPaused()) {
         engine.play();
       }
     };
     const onHide = () => {
       const engine = engineRef.current;
-      if (engine && engine.playing()) engine.pause();
+      if (engine && engine.playing()) engine.pause(true);
     };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pagehide', onHide);
@@ -236,7 +237,11 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
 
   const toggle = () => {
     const engine = engineRef.current;
-    if (!engine) return;
+    if (!engine) {
+      // mühərrik hələ yüklənir — istək qeydə alınır, hazır olanda başlayar
+      stateRef.current.want = true;
+      return;
+    }
     if (engine.playing()) {
       stateRef.current.want = false;
       engine.pause();

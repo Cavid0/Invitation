@@ -25,12 +25,13 @@ body {
   color: var(--ink);
   background: var(--paper);
   min-height: 100vh;
+  min-height: 100svh;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 body.locked { overflow: hidden; height: 100vh; }
-.invite-loader { min-height: 100vh; background: #0D0A0B; }
+.invite-loader { min-height: 100vh; min-height: 100svh; background: #0D0A0B; }
 
 button, input, select, textarea { font-family: inherit; }
 a { color: inherit; }
@@ -218,6 +219,13 @@ a { color: inherit; }
   transition: border-color 0.2s ease;
 }
 .field input:focus { border-color: var(--gold-deep); }
+@media (max-width: 640px) {
+  /* iOS focus avto-zoomunu dayandırır — xanalar daşmadan sabit qalır */
+  .field input[type='text'],
+  .field input[type='date'],
+  .field input[type='time'],
+  .field input[type='url'] { font-size: 16px; }
+}
 .field .hint { font-size: 0.74rem; color: var(--ink-soft); margin-top: 7px; line-height: 1.5; }
 
 /* pickers */
@@ -357,6 +365,7 @@ a { color: inherit; }
 .invite {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   background: var(--paper);
   color: var(--ink);
   transition: background 0.4s ease, color 0.4s ease;
@@ -993,8 +1002,6 @@ a { color: inherit; }
 .mc-play { font-size: 0.62rem; color: var(--gold-deep); letter-spacing: 0.04em; }
 .mc-name { font-family: var(--font-serif, serif); font-size: 0.82rem; line-height: 1.15; color: var(--ink); font-weight: 600; }
 .mc-artist { font-size: 0.64rem; color: var(--ink-soft); }
-.music-url-row { margin-top: 6px; }
-.music-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .btn-mini {
   position: relative;
   display: inline-flex; align-items: center; justify-content: center;
@@ -1010,10 +1017,6 @@ a { color: inherit; }
 }
 .btn-mini:disabled { opacity: 0.4; cursor: default; }
 .btn-mini:hover:not(:disabled) { border-color: var(--gold-deep); background: rgba(185, 150, 79, 0.1); }
-.btn-upload { overflow: hidden; }
-.music-status { font-size: 0.75rem; margin-top: 6px; }
-.music-status.ok { color: #2E6B3E; font-weight: 600; }
-.music-status.bad { color: #A33B4E; font-weight: 600; }
 
 /* ============ CATALOG ============ */
 .catalog {

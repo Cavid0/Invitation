@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 const getInvite = cache((slug: string) => kvGetInvite(slug));
 
-function ogMeta(data: WeddingData | null): Metadata {
+function ogMeta(data: WeddingData | null, slug: string): Metadata {
   if (!data) {
     return { title: 'Dəvətnamə — Wedding Invitation' };
   }
@@ -19,18 +19,19 @@ function ogMeta(data: WeddingData | null): Metadata {
   if (data.time) parts.push(data.time);
   if (data.venueName) parts.push(data.venueName);
   const desc = parts.join(' • ') || (data.lang === 'en' ? 'Wedding Invitation' : 'Toy dəvətnaməsi');
-  // şəkli opengraph-image.tsx fayl-konvensiyası generasiya edir — burada yalnız mətn
+  // WhatsApp query-string og:image-i sevmir — sorğu-sız .png marşrutu (/og/[slug]/route.ts)
+  const img = `/og/${slug}.png`;
   return {
     title,
     description: desc,
-    openGraph: { title, description: desc, type: 'website' },
-    twitter: { card: 'summary_large_image', title, description: desc }
+    openGraph: { title, description: desc, images: [img], type: 'website' },
+    twitter: { card: 'summary_large_image', title, description: desc, images: [img] }
   };
 }
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const data = await getInvite(params.slug);
-  return ogMeta(data);
+  return ogMeta(data, params.slug);
 }
 
 export default async function InvitePage({ params }: { params: { slug: string } }) {

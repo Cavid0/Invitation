@@ -4,8 +4,7 @@ import { kvGetInvite } from '@/lib/kv';
 import { DESIGN_TOKENS } from '@/lib/designs';
 import type { DesignId } from '@/lib/config';
 
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
+export const dynamic = 'force-dynamic';
 
 function isLightColor(hex: string): boolean {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex || '');
@@ -31,8 +30,14 @@ async function fetchAsset(path: string): Promise<ArrayBuffer | null> {
   }
 }
 
-export default async function ogImage({ params }: { params: { slug: string } }) {
-  const data = await kvGetInvite(params.slug);
+export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+  let slug = params.slug || '';
+  if (slug.endsWith('.png')) slug = slug.slice(0, -4);
+  if (!/^[a-z0-9-]{1,60}$/.test(slug)) {
+    return new Response('bad-slug', { status: 400 });
+  }
+
+  const data = await kvGetInvite(slug);
   const design: DesignId = data?.design ?? 'modern';
   const tk = DESIGN_TOKENS[design] || DESIGN_TOKENS.modern;
   const ink = tk['--ink'] || '#1C1B1A';
@@ -55,7 +60,7 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
   let plate = '';
   if (plateBuf) plate = `data:image/jpeg;base64,${Buffer.from(plateBuf).toString('base64')}`;
 
-  return new ImageResponse(
+  const img = new ImageResponse(
     (
       <div
         style={{
@@ -91,7 +96,8 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
       </div>
     ),
     {
-      ...size,
+      width: 1200,
+      height: 630,
       ...(script && serif
         ? {
             fonts: [
@@ -102,4 +108,11 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
         : {})
     }
   );
+
+  return new Response(img.body, {
+    headers: {
+      'Content-Type': 'image/png',
+      'Cache-Control': 'public, max-age=3600, s-maxage=3600'
+    }
+  });
 }
