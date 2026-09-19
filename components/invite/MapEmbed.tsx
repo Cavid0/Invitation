@@ -29,16 +29,19 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
       L.tileLayer(
         dark
           ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}'
-          : 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
           attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community | &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>'
         }
       ).addTo(map);
-      if (dark) {
-        // tünd şablonlarda etiket qatı — şəffaf yazılar
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 }).addTo(map);
-      }
+      // etiket qatı — şəffaf yazılar (hər iki tonda)
+      L.tileLayer(
+        dark
+          ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'
+          : 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        { maxZoom: 19 }
+      ).addTo(map);
       const pin = L.divIcon({ className: 'map-pin-guest', html: '<span class="map-pin-dot"></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
       L.marker([lat, lng], { icon: pin, keyboard: false, interactive: false }).addTo(map);
       setTimeout(() => map?.invalidateSize(), 200);

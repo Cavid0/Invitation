@@ -47,11 +47,13 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
   const dateTime = [date, data?.time].filter(Boolean).join(' • ');
   const venue = data?.venueName || '';
 
+  const [plateBuf, script, serif] = await Promise.all([
+    fetchAsset(`/bg/${design}.jpg`),
+    fetchAsset('/fonts/alex-brush.ttf'),
+    fetchAsset('/fonts/cormorant-500.ttf')
+  ]);
   let plate = '';
-  const plateBuf = await fetchAsset(`/bg/${design}.jpg`);
   if (plateBuf) plate = `data:image/jpeg;base64,${Buffer.from(plateBuf).toString('base64')}`;
-  const script = await fetchAsset('/fonts/alex-brush.ttf');
-  const serif = await fetchAsset('/fonts/cormorant-500.ttf');
 
   return new ImageResponse(
     (

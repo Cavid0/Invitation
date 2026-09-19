@@ -5,46 +5,20 @@ import type { Lang } from '@/lib/config';
 import { DEFAULT_MUSIC, musicFromStorageValue, musicPlaybackSrc } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 
+type Engine = {
+  play: () => void;
+  pause: () => void;
+  playing: () => boolean;
+  started: () => boolean;
+  userPaused: () => boolean;
+  destroy: () => void;
+};
+
 export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicUrl: string; lang: Lang; musicStart?: number }) {
   const t = tr(lang);
   const btnRef = useRef<HTMLButtonElement>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-  const stateRef = useRef({ unlocked: false, want: false, wasPlaying: false });
-
-  useEffect(() => {
-    const audio = new Audio(musicPlaybackSrc(musicFromStorageValue(musicUrl || DEFAULT_MUSIC)));
-    const startAt = musicStart > 0 ? musicStart : 0;
-    const seekToStart = () => {
-      if (startAt > 0 && audio.currentTime < startAt - 1) {
-        try { audio.currentTime = startAt; } catch { /* metadata hazır deyil */ }
-      }
-    };
-    audio.loop = true;
-    // xarici linklərdə trafikə qənaət: yalnız metadata oxunur
-    audio.preload = musicUrl && !musicUrl.startsWith('/') && !musicUrl.startsWith('blob:') ? 'metadata' : 'auto';
-    audio.volume = 0;
-    // yüklənməyən səs → ölü buton əvəzinə butonu tam gizlət
-    audio.onerror = () => {
-      const btn = btnRef.current;
-      if (btn) btn.style.display = 'none';
-    };
-    // başlanğıc nöqtəsi + loop-un oradan davamı
-    audio.addEventListener('canplay', seekToStart);
-    audio.addEventListener('loadedmetadata', seekToStart);
-    audio.addEventListener('timeupdate', () => {
-      // loop=true başa çatanda 0-a qayıdır → təyin olunmuş nöqtəyə qaytar
-      if (startAt > 0 && !audio.paused && audio.duration && audio.currentTime < startAt - 1 && audio.currentTime < 1.5) {
-        try { audio.currentTime = startAt; } catch { /* */ }
-      }
-    });
-    audioRef.current = audio;
-    (audio as HTMLAudioElement & { __seekToStart?: () => void }).__seekToStart = seekToStart;
-    return () => {
-      audio.pause();
-      audio.onerror = null;
-      audioRef.current = null;
-    };
-  }, [musicUrl, musicStart]);
+  const engineRef = useRef<Engine | null>(null);
+  const stateRef = useRef({ unlocked: false, want: false });
 
   const setClasses = (playing: boolean) => {
     const btn = btnRef.current;
@@ -54,27 +28,173 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     btn.setAttribute('aria-label', playing ? t.musicOn : t.musicOff);
   };
 
-  const fadeIn = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const seek = (audio as HTMLAudioElement & { __seekToStart?: () => void }).__seekToStart;
-    if (musicStart > 0 && seek) seek();
-    audio
-      .play()
-      .then(() => {
-        const iv = setInterval(() => {
-          if (audio.volume < 0.8) audio.volume = Math.min(0.8, audio.volume + 0.1);
-          else clearInterval(iv);
-        }, 120);
-        setClasses(true);
-      })
-      .catch(() => setClasses(false));
-  };
+  // Mühərrik: Web Audio (kilit ekranı kartı YOX) — CORS/dekod xətasında HTMLAudio fallback
+  useEffect(() => {
+    let cancelled = false;
+    const src = musicPlaybackSrc(musicFromStorageValue(musicUrl || DEFAULT_MUSIC));
+    const startAt = musicStart > 0 ? musicStart : 0;
+    const hideBtn = () => {
+      const btn = btnRef.current;
+      if (btn) btn.style.display = 'none';
+    };
 
+    let ctx: AudioContext | null = null;
+    let gain: GainNode | null = null;
+    let node: AudioBufferSourceNode | null = null;
+    let buffer: AudioBuffer | null = null;
+    let waStarted = false;
+    let waUserPaused = false;
+    let ha: HTMLAudioElement | null = null;
+    let haStarted = false;
+    let haUserPaused = false;
+    let fadeIv: ReturnType<typeof setInterval> | null = null;
+
+    const waPlay = () => {
+      if (!ctx || !gain || !buffer) return;
+      if (!waStarted) {
+        node = ctx.createBufferSource();
+        node.buffer = buffer;
+        node.loop = true;
+        if (startAt > 0) {
+          node.loopStart = startAt;
+          node.loopEnd = buffer.duration;
+        }
+        node.connect(gain);
+        node.start(0, startAt > 0 && startAt < buffer.duration ? startAt : 0);
+        waStarted = true;
+        const now = ctx.currentTime;
+        gain.gain.cancelScheduledValues(now);
+        gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
+        gain.gain.linearRampToValueAtTime(0.8, now + 1.2);
+      }
+      waUserPaused = false;
+      if (ctx.state === 'suspended') {
+        ctx
+          .resume()
+          .then(() => { if (!cancelled) setClasses(!!ctx && ctx.state === 'running'); })
+          .catch(() => { if (!cancelled) setClasses(false); });
+      } else {
+        setClasses(true);
+      }
+    };
+
+    const waPause = () => {
+      if (!ctx) return;
+      waUserPaused = true;
+      ctx
+        .suspend()
+        .then(() => { if (!cancelled) setClasses(false); })
+        .catch(() => {});
+    };
+
+    const haSeek = () => {
+      if (ha && startAt > 0 && ha.currentTime < startAt - 1) {
+        try { ha.currentTime = startAt; } catch { /* metadata hazır deyil */ }
+      }
+    };
+    const haPlay = () => {
+      if (!ha) return;
+      haUserPaused = false;
+      haSeek();
+      ha
+        .play()
+        .then(() => {
+          if (cancelled) return;
+          haStarted = true;
+          if (fadeIv) clearInterval(fadeIv);
+          fadeIv = setInterval(() => {
+            if (!ha || ha.volume >= 0.8) { if (fadeIv) { clearInterval(fadeIv); fadeIv = null; } return; }
+            ha.volume = Math.min(0.8, ha.volume + 0.1);
+          }, 120);
+          setClasses(true);
+        })
+        .catch(() => { if (!cancelled) setClasses(false); });
+    };
+    const haPause = () => {
+      if (!ha) return;
+      haUserPaused = true;
+      ha.pause();
+      if (fadeIv) { clearInterval(fadeIv); fadeIv = null; }
+      setClasses(false);
+    };
+
+    const engine: Engine = {
+      play: () => (ctx ? waPlay() : haPlay()),
+      pause: () => (ctx ? waPause() : haPause()),
+      playing: () => (ctx ? ctx.state === 'running' && !waUserPaused : !!ha && !ha.paused && !ha.ended),
+      started: () => (ctx ? waStarted : haStarted),
+      userPaused: () => (ctx ? waUserPaused : haUserPaused),
+      destroy: () => {
+        if (node) {
+          try { node.stop(); } catch { /* */ }
+          try { node.disconnect(); } catch { /* */ }
+          node = null;
+        }
+        if (ctx) {
+          try { ctx.close(); } catch { /* */ }
+          ctx = null;
+        }
+        if (ha) { ha.pause(); ha.onerror = null; ha = null; }
+        if (fadeIv) { clearInterval(fadeIv); fadeIv = null; }
+      }
+    };
+
+    (async () => {
+      try {
+        const res = await fetch(src);
+        if (!res.ok) throw new Error(`fetch-${res.status}`);
+        const raw = await res.arrayBuffer();
+        if (cancelled) return;
+        const AC: typeof AudioContext | undefined =
+          window.AudioContext ||
+          (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+        if (!AC) throw new Error('no-audio-context');
+        const ac = new AC();
+        let buf = await ac.decodeAudioData(raw);
+        // mono downmix — telefon yaddaşına qənaət
+        if (buf.numberOfChannels > 1) {
+          const mono = ac.createBuffer(1, buf.length, buf.sampleRate);
+          const c0 = buf.getChannelData(0);
+          const c1 = buf.getChannelData(1);
+          const out = mono.getChannelData(0);
+          for (let i = 0; i < buf.length; i++) out[i] = (c0[i] + c1[i]) / 2;
+          buf = mono;
+        }
+        if (cancelled) { try { ac.close(); } catch { /* */ } return; }
+        buffer = buf;
+        gain = ac.createGain();
+        gain.gain.value = 0;
+        gain.connect(ac.destination);
+        ctx = ac;
+        engineRef.current = engine;
+        if (stateRef.current.want) waPlay();
+      } catch {
+        // xarici URL CORS / dekod xətası → HTMLAudio fallback (o halda kilit kartı çıxa bilər)
+        if (cancelled) return;
+        ha = new Audio(src);
+        ha.loop = true;
+        ha.preload = 'auto';
+        ha.volume = 0;
+        ha.onerror = hideBtn;
+        ha.addEventListener('canplay', haSeek);
+        ha.addEventListener('loadedmetadata', haSeek);
+        engineRef.current = engine;
+        if (stateRef.current.want && stateRef.current.unlocked) haPlay();
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (engineRef.current === engine) engineRef.current = null;
+      engine.destroy();
+    };
+  }, [musicUrl, musicStart]);
+
+  // birbaşa avtoplay cəhdi — bloklanarsa ilk toxunuş (unlock) başladır
   useEffect(() => {
     const id = setTimeout(() => {
       stateRef.current.want = true;
-      fadeIn(); // birbaşa avtoplay cəhdi — bloklanarsa ilk toxunuş (unlock) başladır
+      engineRef.current?.play();
     }, 600);
     return () => clearTimeout(id);
   }, []);
@@ -82,7 +202,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
   const unlock = () => {
     if (stateRef.current.unlocked) return;
     stateRef.current.unlocked = true;
-    if (stateRef.current.want) fadeIn();
+    if (stateRef.current.want) engineRef.current?.play();
   };
 
   useEffect(() => {
@@ -91,30 +211,20 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // arxa plana keçəndə mahnı dayanır; geri qayıdanda davam edir
+  // yalnız brauzerdə çalır: arxa plana keçəndə dayanır, qayıdanda qaldığı yerdən davam edir
   useEffect(() => {
     const onVis = () => {
-      const audio = audioRef.current;
-      if (!audio) return;
+      const engine = engineRef.current;
+      if (!engine) return;
       if (document.hidden) {
-        if (!audio.paused) {
-          stateRef.current.wasPlaying = true;
-          audio.pause();
-          setClasses(false);
-        }
-      } else if (stateRef.current.wasPlaying) {
-        stateRef.current.wasPlaying = false;
-        stateRef.current.want = true;
-        fadeIn();
+        if (engine.playing()) engine.pause();
+      } else if (engine.started() && !engine.userPaused()) {
+        engine.play();
       }
     };
     const onHide = () => {
-      const audio = audioRef.current;
-      if (audio && !audio.paused) {
-        stateRef.current.wasPlaying = true;
-        audio.pause();
-        setClasses(false);
-      }
+      const engine = engineRef.current;
+      if (engine && engine.playing()) engine.pause();
     };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('pagehide', onHide);
@@ -122,18 +232,17 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       document.removeEventListener('visibilitychange', onVis);
       window.removeEventListener('pagehide', onHide);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const toggle = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (audio.paused) {
-      stateRef.current.want = true;
-      fadeIn();
+    const engine = engineRef.current;
+    if (!engine) return;
+    if (engine.playing()) {
+      stateRef.current.want = false;
+      engine.pause();
     } else {
-      audio.pause();
-      setClasses(false);
+      stateRef.current.want = true;
+      engine.play();
     }
   };
 

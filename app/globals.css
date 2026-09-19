@@ -476,11 +476,12 @@ a { color: inherit; }
 .map-embed-canvas .leaflet-container {
   height: 100%;
   width: 100%;
-  background: #E8E2D5;
+  background: #EDEDEA;
   font-family: inherit;
   outline: none;
 }
 .map-embed-canvas.dark .leaflet-container { background: #212121; }
+.map-embed-canvas:not(.dark) .leaflet-tile { filter: sepia(0.12); }
 .map-pin-guest { display: grid; place-items: center; }
 .map-pin-guest .map-pin-dot {
   display: block;
@@ -534,8 +535,8 @@ a { color: inherit; }
 
 #musicBtn {
   position: fixed;
-  top: 14px;
-  right: 14px;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: calc(env(safe-area-inset-right, 0px) + 14px);
   z-index: 60;
   width: 40px;
   height: 40px;
@@ -561,6 +562,16 @@ a { color: inherit; }
 @keyframes spkPulse {
   0%, 100% { opacity: 0.45; }
   50% { opacity: 1; }
+}
+@media (max-width: 420px) {
+  #musicBtn {
+    width: 36px;
+    height: 36px;
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: calc(env(safe-area-inset-right, 0px) + 10px);
+  }
+  #musicBtn svg { width: 19px; height: 19px; }
+  .inv-eyebrow { padding-left: 10px; padding-right: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
