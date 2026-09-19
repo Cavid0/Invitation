@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://wedus.vercel.app'),
   title: 'Dəvətnamə — Wedding Invitation',
   description: 'Öz dəvətnaməni yarat, dizayn və açılışı seç, linki paylaş',
 };

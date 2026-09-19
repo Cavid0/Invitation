@@ -1,59 +1,40 @@
-'use client';
+import type { Metadata } from 'next';
+import { cache } from 'react';
+import { DESIGN_IDS } from '@/lib/config';
+import type { WeddingData } from '@/lib/config';
+import { kvGetInvite } from '@/lib/kv';
+import InviteShell from './InviteShell';
 
-import { useEffect, useState } from 'react';
-import dynamicImport from 'next/dynamic';
-import { decodeData, WeddingData } from '@/lib/config';
+export const dynamic = 'force-dynamic';
 
-const Loader = () => <div style={{ minHeight: '100dvh', background: '#0D0A0B' }} />;
+const getInvite = cache((slug: string) => kvGetInvite(slug));
 
-const OpeningStage = dynamicImport(() => import('@/components/openings/OpeningStage'), {
-  ssr: false,
-  loading: Loader
-});
-
-const InviteView = dynamicImport(() => import('@/components/invite/InviteView'), {
-  ssr: false,
-  loading: Loader
-});
-
-export default function InvitePage() {
-  const [data, setData] = useState<WeddingData | null>(null);
-
-  useEffect(() => {
-    const slug = window.location.pathname.split('/').pop() || '';
-    const raw = window.location.hash.replace(/^#/, '');
-    const fromHash = decodeData(raw);
-    if (fromHash && (fromHash.groom || fromHash.bride)) {
-      setData(fromHash);
-      return;
-    }
-    let cancelled = false;
-    fetch(`/api/invite?slug=${encodeURIComponent(slug)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (cancelled) return;
-        const d = j?.data as WeddingData | undefined;
-        if (d && (d.groom || d.bride)) setData(d);
-        else window.location.replace('/');
-      })
-      .catch(() => {
-        if (!cancelled) window.location.replace('/');
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  if (!data) return <Loader />;
-  return <InvitationExperience data={data} />;
+function ogMeta(data: WeddingData | null): Metadata {
+  if (!data) {
+    return { title: 'Dəvətnamə — Wedding Invitation' };
+  }
+  const title = `${data.groom} & ${data.bride}`;
+  const parts: string[] = [];
+  if (data.dateISO) parts.push(data.dateISO.split('-').reverse().join('.'));
+  if (data.time) parts.push(data.time);
+  if (data.venueName) parts.push(data.venueName);
+  const desc = parts.join(' • ') || (data.lang === 'en' ? 'Wedding Invitation' : 'Toy dəvətnaməsi');
+  const design = (DESIGN_IDS as string[]).includes(data.design) ? data.design : 'modern';
+  const img = `/bg/${design}.jpg`;
+  return {
+    title,
+    description: desc,
+    openGraph: { title, description: desc, images: [img], type: 'website' },
+    twitter: { card: 'summary_large_image', title, description: desc, images: [img] }
+  };
 }
 
-function InvitationExperience({ data }: { data: WeddingData }) {
-  const [stageDone, setStageDone] = useState(false);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const data = await getInvite(params.slug);
+  return ogMeta(data);
+}
 
-  return stageDone ? (
-    <InviteView data={data} enter />
-  ) : (
-    <OpeningStage data={data} onDone={() => setStageDone(true)} />
-  );
+export default async function InvitePage({ params }: { params: { slug: string } }) {
+  const data = await getInvite(params.slug);
+  return <InviteShell initial={data} />;
 }

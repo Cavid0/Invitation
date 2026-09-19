@@ -677,7 +677,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
 
 export default function CreatePage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '100dvh', background: '#0D0A0B' }} />}>
+    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0D0A0B' }} />}>
       <BuilderPage />
     </Suspense>
   );

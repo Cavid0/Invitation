@@ -26,7 +26,7 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
         scrollWheelZoom: false,
         attributionControl: true
       });
-      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'light_all'}/{z}/{x}/{y}{r}.png`, {
+      L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, {
         subdomains: 'abcd',
         maxZoom: 19,
         detectRetina: true,

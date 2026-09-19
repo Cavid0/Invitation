@@ -193,10 +193,12 @@ export default function InviteView({ data, preview = false, enter = false, hideM
           {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} dark={isDarkMapDesign(data.design)} />}
           <div className="venue-actions">
             <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-              📍 {t.mapsBtn}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-6.6-5.3-6.6-10.4A6.6 6.6 0 0 1 12 4.4a6.6 6.6 0 0 1 6.6 6.2C18.6 15.7 12 21 12 21z" /><circle cx="12" cy="10.6" r="2.3" /></svg>
+              {t.mapsBtn}
             </a>
             <a className="btn-map" href={wazeUrl} target="_blank" rel="noopener noreferrer">
-              🚗 {t.wazeBtn}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.7 11.6 20.3 4.2l-7.4 16.6-2.2-6.6-6.6-2.2z" /><path d="M10.7 14.2 20.3 4.2" /></svg>
+              {t.wazeBtn}
             </a>
           </div>
         </section>

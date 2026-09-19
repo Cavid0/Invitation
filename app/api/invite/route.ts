@@ -1,32 +1,10 @@
 import { NextResponse } from 'next/server';
 import type { WeddingData } from '@/lib/config';
+import { rest, restEnv } from '@/lib/kv';
 
 export const dynamic = 'force-dynamic';
 
 const TTL_SECONDS = 31536000;
-
-function restEnv(): { url: string; token: string } | null {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url: url.replace(/\/$/, ''), token } : null;
-}
-
-async function rest(cmd: (string | number)[]): Promise<string | null> {
-  const env = restEnv();
-  if (!env) throw new Error('no-kv');
-  const res = await fetch(env.url, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${env.token}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(cmd),
-    cache: 'no-store'
-  });
-  if (!res.ok) throw new Error(`kv-${res.status}`);
-  const j = await res.json();
-  return j?.result ?? null;
-}
 
 export async function POST(req: Request) {
   if (!restEnv()) return NextResponse.json({ ok: false, error: 'no-kv' }, { status: 503 });

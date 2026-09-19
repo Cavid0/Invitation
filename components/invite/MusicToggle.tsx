@@ -2,17 +2,17 @@
 
 import { useEffect, useRef } from 'react';
 import type { Lang } from '@/lib/config';
-import { DEFAULT_MUSIC, musicPlaybackSrc } from '@/lib/config';
+import { DEFAULT_MUSIC, musicFromStorageValue, musicPlaybackSrc } from '@/lib/config';
 import { tr } from '@/lib/i18n';
 
 export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicUrl: string; lang: Lang; musicStart?: number }) {
   const t = tr(lang);
   const btnRef = useRef<HTMLButtonElement>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const stateRef = useRef({ unlocked: false, want: false });
+  const stateRef = useRef({ unlocked: false, want: false, wasPlaying: false });
 
   useEffect(() => {
-    const audio = new Audio(musicPlaybackSrc(musicUrl || DEFAULT_MUSIC));
+    const audio = new Audio(musicPlaybackSrc(musicFromStorageValue(musicUrl || DEFAULT_MUSIC)));
     const startAt = musicStart > 0 ? musicStart : 0;
     const seekToStart = () => {
       if (startAt > 0 && audio.currentTime < startAt - 1) {
@@ -74,7 +74,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
   useEffect(() => {
     const id = setTimeout(() => {
       stateRef.current.want = true;
-      if (stateRef.current.unlocked) fadeIn();
+      fadeIn(); // birbaşa avtoplay cəhdi — bloklanarsa ilk toxunuş (unlock) başladır
     }, 600);
     return () => clearTimeout(id);
   }, []);
@@ -88,6 +88,40 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
   useEffect(() => {
     window.addEventListener('pointerdown', unlock, { once: true });
     return () => window.removeEventListener('pointerdown', unlock);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // arxa plana keçəndə mahnı dayanır; geri qayıdanda davam edir
+  useEffect(() => {
+    const onVis = () => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      if (document.hidden) {
+        if (!audio.paused) {
+          stateRef.current.wasPlaying = true;
+          audio.pause();
+          setClasses(false);
+        }
+      } else if (stateRef.current.wasPlaying) {
+        stateRef.current.wasPlaying = false;
+        stateRef.current.want = true;
+        fadeIn();
+      }
+    };
+    const onHide = () => {
+      const audio = audioRef.current;
+      if (audio && !audio.paused) {
+        stateRef.current.wasPlaying = true;
+        audio.pause();
+        setClasses(false);
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    window.addEventListener('pagehide', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onVis);
+      window.removeEventListener('pagehide', onHide);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -105,11 +139,11 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
 
   return (
     <button ref={btnRef} id="musicBtn" className="paused" type="button" onClick={toggle} aria-label={t.musicOff}>
-      <svg viewBox="0 0 24 24" className="wave">
-        <rect x="4" y="9" width="2.6" height="6" rx="1.3" fill="var(--gold)" />
-        <rect x="9" y="6" width="2.6" height="12" rx="1.3" fill="var(--gold)" />
-        <rect x="14" y="8" width="2.6" height="8" rx="1.3" fill="var(--gold)" />
-        <rect x="19" y="10" width="2.6" height="4" rx="1.3" fill="var(--gold)" />
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.6v4.8h2.9l4.3 3.7c.5.45 1.3.06 1.3-.58V6.48c0-.64-.8-1.03-1.3-.58L6.9 9.6H4z" fill="currentColor" />
+        <path className="arc" d="M15.5 9.4a4 4 0 0 1 0 5.2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <path className="arc a2" d="M17.9 7.1a7.5 7.5 0 0 1 0 9.8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <line className="slash" x1="15.2" y1="8.7" x2="20.6" y2="15.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
       </svg>
     </button>
   );
