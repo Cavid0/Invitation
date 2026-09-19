@@ -1,6 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { readFile } from 'fs/promises';
-import path from 'path';
+import { headers } from 'next/headers';
 import { kvGetInvite } from '@/lib/kv';
 import { DESIGN_TOKENS } from '@/lib/designs';
 import type { DesignId } from '@/lib/config';
@@ -16,6 +15,20 @@ function isLightColor(hex: string): boolean {
   const g = (n >> 8) & 255;
   const b = n & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55;
+}
+
+// Vercel lambda-da public/ fayl sistemi ilə oxunmur — öz origin-dən fetch
+async function fetchAsset(path: string): Promise<ArrayBuffer | null> {
+  try {
+    const h = headers();
+    const host = h.get('host') || 'wedus.vercel.app';
+    const proto = /^(localhost|127\.)/.test(host) ? 'http' : 'https';
+    const r = await fetch(`${proto}://${host}${path}`, { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.arrayBuffer();
+  } catch {
+    return null;
+  }
 }
 
 export default async function ogImage({ params }: { params: { slug: string } }) {
@@ -34,17 +47,11 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
   const dateTime = [date, data?.time].filter(Boolean).join(' • ');
   const venue = data?.venueName || '';
 
-  const read = (rel: string) => readFile(path.join(process.cwd(), 'public', rel));
   let plate = '';
-  try {
-    plate = `data:image/jpeg;base64,${(await read(`bg/${design}.jpg`)).toString('base64')}`;
-  } catch {
-    /* plate yoxdursa rəngsiz davam */
-  }
-  const [script, serif] = await Promise.all([
-    read('fonts/alex-brush.ttf'),
-    read('fonts/cormorant-500.ttf')
-  ]);
+  const plateBuf = await fetchAsset(`/bg/${design}.jpg`);
+  if (plateBuf) plate = `data:image/jpeg;base64,${Buffer.from(plateBuf).toString('base64')}`;
+  const script = await fetchAsset('/fonts/alex-brush.ttf');
+  const serif = await fetchAsset('/fonts/cormorant-500.ttf');
 
   return new ImageResponse(
     (
@@ -83,10 +90,14 @@ export default async function ogImage({ params }: { params: { slug: string } }) 
     ),
     {
       ...size,
-      fonts: [
-        { name: 'Script', data: script, style: 'normal' },
-        { name: 'Serif', data: serif, style: 'normal' }
-      ]
+      ...(script && serif
+        ? {
+            fonts: [
+              { name: 'Script', data: script, style: 'normal' },
+              { name: 'Serif', data: serif, style: 'normal' }
+            ]
+          }
+        : {})
     }
   );
 }
