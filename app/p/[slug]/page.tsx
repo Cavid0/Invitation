@@ -31,7 +31,7 @@ function ogMeta(data: WeddingData | null, slug: string): Metadata {
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const data = await getInvite(params.slug);
-  return ogMeta(data, params.slug);
+  return { ...ogMeta(data, params.slug), robots: { index: false } };
 }
 
 export default async function InvitePage({ params }: { params: { slug: string } }) {

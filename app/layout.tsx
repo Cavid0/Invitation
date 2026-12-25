@@ -3,8 +3,21 @@ import './globals.css';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wedus.vercel.app'),
-  title: 'Dəvətnamə — Wedding Invitation',
-  description: 'Öz dəvətnaməni yarat, dizayn və açılışı seç, linki paylaş',
+  title: 'Onlayn toy dəvətnaməsi hazırla | Dəvətnamə',
+  description:
+    'Pulsuz onlayn toy dəvətnaməsi: 34 dizayn, açılan zərf, geri sayım, xəritə və musiqi. Adları yazın, elektron dəvətnamənin linkini qonaqlara göndərin.',
+  keywords: [
+    'dəvətnamə', 'devetname', 'toy dəvətnaməsi', 'toy devetnamesi', 'onlayn dəvətnamə', 'onlayn devetname',
+    'elektron dəvətnamə', 'rəqəmsal dəvətnamə', 'dəvətnamə hazırlamaq', 'online wedding invitation', 'digital wedding invitation'
+  ],
+  openGraph: {
+    title: 'Onlayn toy dəvətnaməsi hazırla',
+    description: '34 dizayn, açılan zərf, geri sayım, xəritə və musiqi. Bir linklə qonaqlara göndərin.',
+    url: '/',
+    siteName: 'Dəvətnamə',
+    locale: 'az_AZ',
+    type: 'website'
+  }
 };
 
 export const viewport: Viewport = {
