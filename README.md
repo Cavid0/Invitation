@@ -1,10 +1,8 @@
-# Dəvətnamə: Online Wedding Invitation Maker (Toy Dəvətnaməsi)
+# Dəvətnamə: Online Wedding Invitation Maker
 
 A free, open web app for creating an online wedding invitation and sharing it as a single link. Pick a design, add the names, date and venue, choose a song, and send the link to your guests.
 
 **Live site:** [wedus.vercel.app](https://wedus.vercel.app)
-
-**Azərbaycanca:** Onlayn toy dəvətnaməsi (devetname) hazırlamaq üçün pulsuz sayt. Dizaynı seçin, adları və tarixi yazın, elektron dəvətnamənin linkini qonaqlara göndərin: [wedus.vercel.app](https://wedus.vercel.app)
 
 ## Why this exists
 
