@@ -28,7 +28,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     btn.setAttribute('aria-label', playing ? t.musicOn : t.musicOff);
   };
 
-  // Mühərrik: Web Audio (kilit ekranı kartı YOX) — CORS/dekod xətasında HTMLAudio fallback
   useEffect(() => {
     let cancelled = false;
     const src = musicPlaybackSrc(musicFromStorageValue(musicUrl || DEFAULT_MUSIC));
@@ -49,8 +48,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     let haUserPaused = false;
     let fadeIv: ReturnType<typeof setInterval> | null = null;
 
-    // node YALNIZ running kontekstdə start edilir — iOS-də suspended-də start
-    // edilmiş node resume-dan sonra səssiz qalır (məlum qirk)
     const startNode = () => {
       if (waStarted || !ctx || !gain || !buffer) return;
       node = ctx.createBufferSource();
@@ -78,8 +75,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
         setClasses(true);
         return;
       }
-      // suspended — iOS unlock: resume MÜTLƏQ jest daxilində çağrılır (touchend/pointerdown).
-      // Buffer hələ yüklənməyibsə belə ctx AÇILIR; buffer gələndə səs dərhal başlayır.
+
       ctx
         .resume()
         .then(() => {
@@ -101,7 +97,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
 
     const haSeek = () => {
       if (ha && startAt > 0 && ha.currentTime < startAt - 1) {
-        try { ha.currentTime = startAt; } catch { /* metadata hazır deyil */ }
+        try { ha.currentTime = startAt; } catch {  }
       }
     };
     const haPlay = () => {
@@ -138,12 +134,12 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       userPaused: () => (ctx ? waUserPaused : haUserPaused),
       destroy: () => {
         if (node) {
-          try { node.stop(); } catch { /* */ }
-          try { node.disconnect(); } catch { /* */ }
+          try { node.stop(); } catch {  }
+          try { node.disconnect(); } catch {  }
           node = null;
         }
         if (ctx) {
-          try { ctx.close(); } catch { /* */ }
+          try { ctx.close(); } catch {  }
           ctx = null;
         }
         if (ha) { ha.pause(); ha.onerror = null; ha = null; }
@@ -151,9 +147,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       }
     };
 
-    // iOS unlock naxışı: AudioContext MOUNT anında sinxron yaranır — istifadəçinin
-    // İLK toxunuşu gələndə ctx artıq hazırdır və jest daxilində resume olunur.
-    // (ctx fetch-dən sonra yaransaydı, ilk jest boş keçərdi — iOS-da sonsuz sükut səbəbi idi)
     const AC: typeof AudioContext | undefined =
       window.AudioContext ||
       (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
@@ -176,7 +169,7 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
         const raw = await res.arrayBuffer();
         if (cancelled) return;
         let buf = await c.decodeAudioData(raw);
-        // mono downmix — telefon yaddaşına qənaət
+
         if (buf.numberOfChannels > 1) {
           const mono = c.createBuffer(1, buf.length, buf.sampleRate);
           const c0 = buf.getChannelData(0);
@@ -187,13 +180,11 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
         }
         if (cancelled) return;
         buffer = buf;
-        // ctx artıq açıqdırsa (ilk jest unlock edibsə) səs dərhal başlayır;
-        // açılmayıbsa növbəti toxunuş (touchend) unlock edir
+
         if (stateRef.current.want) waPlay();
       } catch {
-        // xarici URL CORS / dekod xətası → HTMLAudio fallback (o halda kilit kartı çıxa bilər)
         if (cancelled) return;
-        if (ctx) { try { ctx.close(); } catch { /* */ } ctx = null; gain = null; }
+        if (ctx) { try { ctx.close(); } catch {  } ctx = null; gain = null; }
         ha = new Audio(src);
         ha.loop = true;
         ha.preload = 'auto';
@@ -213,7 +204,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     };
   }, [musicUrl, musicStart]);
 
-  // birbaşa avtoplay cəhdi — bloklanarsa ilk toxunuş (unlock) başladır
   useEffect(() => {
     const id = setTimeout(() => {
       stateRef.current.want = true;
@@ -222,8 +212,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
     return () => clearTimeout(id);
   }, []);
 
-  // davamlı unlock/retry: hər toxunuşda resume (jest daxilində) + hazır olan mahnını başladır.
-  // iOS Safari pointerdown-i audio üçün jest saymır — ona görə touchend də dinlənilir.
   const retryPlay = () => {
     const engine = engineRef.current;
     if (stateRef.current.want && engine && !engine.playing()) engine.play();
@@ -236,10 +224,9 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
       window.removeEventListener('touchend', retryPlay);
       window.removeEventListener('pointerdown', retryPlay);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
-  // yalnız brauzerdə çalır: arxa plana keçəndə dayanır, qayıdanda qaldığı yerdən davam edir
   useEffect(() => {
     const onVis = () => {
       const engine = engineRef.current;
@@ -265,7 +252,6 @@ export default function MusicToggle({ musicUrl, lang, musicStart = 0 }: { musicU
   const toggle = () => {
     const engine = engineRef.current;
     if (!engine) {
-      // mühərrik hələ yüklənir — istək qeydə alınır, hazır olanda başlayar
       stateRef.current.want = true;
       return;
     }

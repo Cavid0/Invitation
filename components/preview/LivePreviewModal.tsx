@@ -1,108 +1,60 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import type { DesignId, OpeningId, WeddingData } from '@/lib/config';
-import { DEFAULT_MUSIC } from '@/lib/config';
+import { useEffect, useRef, useState } from 'react';
+import { OPENING_IDS } from '@/lib/config';
+import type { DesignId, Lang, OpeningId, WeddingData } from '@/lib/config';
+import { DESIGN_NAMES } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
-import OpeningStage from '@/components/openings/OpeningStage';
 import InviteView from '@/components/invite/InviteView';
+import OpeningStage from '@/components/openings/OpeningStage';
 import PhoneFrame from '@/components/shared/PhoneFrame';
-import './preview-modal.css';
-
-export const DEMO_DATA_BASE = {
-  groom: 'Bəy',
-  bride: 'Gəlin',
-  dateISO: '2026-10-11',
-  time: '18:00',
-  venueName: 'Toy Zalı',
-  lat: 40.409264,
-  lng: 49.867092,
-  placeQuery: 'Bakı',
-  musicUrl: DEFAULT_MUSIC
-};
+import { useDemoData } from './demo';
+import './preview.css';
 
 interface LivePreviewModalProps {
   design: DesignId;
-  opening?: OpeningId;
-  lang: 'az' | 'en';
-  withOpening?: boolean;
-  lat?: number;
-  lng?: number;
-  venueName?: string;
+  opening: OpeningId;
+  lang: Lang;
   live?: Partial<WeddingData>;
+  onOpening: (opening: OpeningId) => void;
   onClose: () => void;
   onSelect: () => void;
 }
 
-export default function LivePreviewModal({ design, opening: initialOpening, lang, withOpening = false, lat, lng, venueName, live, onClose, onSelect }: LivePreviewModalProps) {
+export default function LivePreviewModal({ design, opening, lang, live, onOpening, onClose, onSelect }: LivePreviewModalProps) {
   const t = tr(lang);
-  const [opening, setOpening] = useState<OpeningId>(initialOpening ?? 'envelope');
-  const [phase, setPhase] = useState<'opening' | 'invite'>(withOpening && initialOpening ? 'opening' : 'invite');
-  const [cameFromOpening, setCameFromOpening] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [run, setRun] = useState(0);
+  const [opened, setOpened] = useState(false);
+  const data: WeddingData = { ...useDemoData(live), opening, design, lang };
 
   useEffect(() => {
-    document.body.classList.add('locked');
-    return () => document.body.classList.remove('locked');
+    dialog.current?.showModal();
   }, []);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [onClose]);
-
-  const data: WeddingData = {
-    ...DEMO_DATA_BASE,
-    ...(typeof lat === 'number' && typeof lng === 'number' ? { lat, lng } : {}),
-    ...(venueName ? { venueName } : {}),
-    ...(live || {}),
-    opening,
-    design,
-    lang
+  const choose = (id: OpeningId) => {
+    onOpening(id);
+    setOpened(false);
+    setRun((n) => n + 1);
   };
 
   return (
-    <div className="lpm-overlay" role="dialog" aria-modal="true">
-      <div className="lpm-top">
-        <button className="lpm-close" type="button" onClick={onClose} aria-label="Close">✕</button>
-      </div>
-
-      <PhoneFrame className="lpm-phone">
-        {phase === 'opening' ? (
-          <div className="lpm-screen lpm-stage-host">
-            <OpeningStage data={data} onDone={() => { setCameFromOpening(true); setPhase('invite'); }} />
-          </div>
-        ) : (
-          <div className="lpm-screen">
-            <InviteView data={data} preview enter={cameFromOpening} hideMap />
-          </div>
-        )}
+    <dialog ref={dialog} className="modal" aria-label={DESIGN_NAMES[design]} onClose={onClose}>
+      <button className="modal-close" type="button" onClick={onClose} aria-label={t.close}>×</button>
+      <PhoneFrame>
+        <div className="pv-screen">
+          <InviteView data={data} preview hideMap />
+        </div>
+        {!opened && <OpeningStage key={run} data={data} onDone={() => setOpened(true)} />}
       </PhoneFrame>
-
-      <div className="lpm-actions">
-        {withOpening && (
-          <div className="lpm-replay-row">
-            {(['envelope', 'curtain', 'gift', 'door'] as OpeningId[]).map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`lpm-open-chip ${opening === id ? 'on' : ''}`}
-                onClick={() => {
-                  setOpening(id);
-                  setPhase('opening');
-                }}
-              >
-                {t[`opening_${id}` as keyof typeof t] as string}
-              </button>
-            ))}
-          </div>
-        )}
-        <button className="btn-gold" type="button" onClick={onSelect}>
-          {t.catalogSelect}
-        </button>
+      <div className="tabs" role="group" aria-label={t.openingTitleLabel}>
+        {OPENING_IDS.map((id) => (
+          <button key={id} type="button" className={opening === id ? 'on' : ''} aria-pressed={opening === id} onClick={() => choose(id)}>
+            {t[`opening_${id}`]}
+          </button>
+        ))}
       </div>
-    </div>
+      <button className="btn" type="button" onClick={onSelect}>{t.catalogSelect}</button>
+    </dialog>
   );
 }

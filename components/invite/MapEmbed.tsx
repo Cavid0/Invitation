@@ -10,7 +10,6 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
   lang: string;
   dark?: boolean;
 }) {
-  // Leaflet + CARTO tiles — kart/balon YOX, yalnız xəritə + bizim pinimiz
   const elRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -35,7 +34,7 @@ export default function MapEmbed({ lat, lng, mapsUrl, lang, dark }: {
           attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community | &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OSM</a>'
         }
       ).addTo(map);
-      // etiket qatı — şəffaf yazılar (hər iki tonda)
+
       L.tileLayer(
         dark
           ? 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'

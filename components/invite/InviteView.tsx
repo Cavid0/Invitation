@@ -1,9 +1,10 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DesignId, WeddingData } from '@/lib/config';
-import { formatEventDate } from '@/lib/config';
+import { GALLERY_DESIGNS, formatEventDate } from '@/lib/config';
 import { DESIGN_TOKENS, DESIGN_FONT, DESIGN_BG, FRAME_ZONE, isDarkMapDesign } from '@/lib/designs';
+import { isHeroDesign } from '@/lib/heroArt';
 import { tr } from '@/lib/i18n';
 import BackdropArt from '@/components/designs/BackdropArt';
 import DesignEmblem from '@/components/designs/DesignEmblem';
@@ -12,15 +13,16 @@ import Countdown from './Countdown';
 import MusicToggle from './MusicToggle';
 import MapEmbed from './MapEmbed';
 import GalleryView from './GalleryView';
+import HeroInvite from './HeroInvite';
+import './invite.css';
 
 interface InviteViewProps {
   data: WeddingData;
   preview?: boolean;
-  enter?: boolean;
   hideMap?: boolean;
 }
 
-export default function InviteView({ data, preview = false, enter = false, hideMap = false }: InviteViewProps) {
+export default function InviteView({ data, preview = false, hideMap = false }: InviteViewProps) {
   const t = tr(data.lang);
   const names = `${data.groom} & ${data.bride}`;
   const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${data.lat.toFixed(6)},${data.lng.toFixed(6)}`;
@@ -40,7 +42,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
 
   useEffect(() => {
     if (preview) return;
-    // altda ola biləcək zolaq body fonu ilə eyni rəngdə olsun — görünməz olur
+
     const tk = DESIGN_TOKENS[data.design] || DESIGN_TOKENS.modern;
     document.body.style.background = tk['--paper'] || '#FAF7F2';
   }, [data.design, preview]);
@@ -79,7 +81,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
     const im = new Image();
     im.onload = () => { if (alive) setImgSize({ w: im.naturalWidth, h: im.naturalHeight }); };
     im.onerror = () => { if (alive) setImgSize(null); };
-    im.src = DESIGN_BG[data.design]?.local || '';
+    im.src = DESIGN_BG[data.design]?.src || '';
     return () => { alive = false; };
   }, [data.design, zone]);
 
@@ -97,7 +99,7 @@ export default function InviteView({ data, preview = false, enter = false, hideM
     const rect = (bgEl || root).getBoundingClientRect();
     const boxW = rect.width || window.innerWidth;
     const boxH = rect.height || window.innerHeight;
-    // object-fit: cover riyaziyyatı
+
     const scale = Math.max(boxW / imgSize.w, boxH / imgSize.h);
     const dispW = imgSize.w * scale;
     const dispH = imgSize.h * scale;
@@ -133,88 +135,88 @@ export default function InviteView({ data, preview = false, enter = false, hideM
     };
   }, [applyFrameZone, zone]);
 
-  const leafTone = useMemo(() => {
-    const map: Record<string, string> = {
-      lilac: 'var(--accent)',
-      emerald: '#2C5A42'
-    };
-    return map[data.design] || '#8FA37F';
-  }, [data.design]);
+  const vars = DESIGN_TOKENS[data.design];
+  const hasGallery = GALLERY_DESIGNS.includes(data.design);
+  const design = data.design;
 
-  const vars = {
-    ...DESIGN_TOKENS[data.design],
-    '--accent-leaf': leafTone
-  } as React.CSSProperties;
+  const details = (
+    <>
+      <section className="venue-card reveal">
+        <h2 className="venue-title">{t.venueCard}</h2>
+        <p className="venue-date">{dateStr}</p>
+        <p className="venue-place">{safeVenue || safePlace}</p>
+        <div className="venue-divider" aria-hidden="true" />
+        <p className="venue-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          <span>{t.doorsOpen} {data.time || '18:00'}</span>
+        </p>
+        <p className="venue-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z" />
+            <circle cx="12" cy="10" r="2.6" />
+          </svg>
+          <span>{safePlace || safeVenue}</span>
+        </p>
+        {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} dark={isDarkMapDesign(data.design)} />}
+        <div className="venue-actions">
+          <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-6.6-5.3-6.6-10.4A6.6 6.6 0 0 1 12 4.4a6.6 6.6 0 0 1 6.6 6.2C18.6 15.7 12 21 12 21z" /><circle cx="12" cy="10.6" r="2.3" /></svg>
+            {t.mapsBtn}
+          </a>
+          <a className="btn-map" href={wazeUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.7 11.6 20.3 4.2l-7.4 16.6-2.2-6.6-6.6-2.2z" /><path d="M10.7 14.2 20.3 4.2" /></svg>
+            {t.wazeBtn}
+          </a>
+        </div>
+      </section>
 
-  const initials = `${(data.groom.trim()[0] || 'B').toUpperCase()}&${(data.bride.trim()[0] || 'G').toUpperCase()}`;
+      <footer className="inv-footer reveal">
+        <p>{t.footerLine}</p>
+        <p><span className="amp">{names}</span></p>
+        <p className="inv-footer-date">{dateStr}</p>
+      </footer>
+    </>
+  );
+
+  if (isHeroDesign(design)) {
+    return (
+      <div ref={rootRef} className={`invite studio ${preview ? 'is-preview' : ''}`} data-design={design} style={vars}>
+        {!preview && <Hearts color={vars['--gold']} />}
+        <HeroInvite design={design} data={data} date={dateStr} place={[safeVenue, safePlace].filter(Boolean).join(', ')} />
+        <main className="invite-main">{details}</main>
+        {!preview && <MusicToggle musicUrl={data.musicUrl} lang={data.lang} musicStart={data.musicStart ?? 0} />}
+      </div>
+    );
+  }
 
   return (
-    <div
-      ref={rootRef}
-      className={`invite ${preview ? 'is-preview' : ''} ${enter ? 'invite-enter' : ''}`}
-      data-design={data.design}
-      style={vars}
-    >
-      {!preview && <Hearts color="var(--gold)" />}
-      <BackdropArt design={data.design} />
+    <div ref={rootRef} className={`invite ${preview ? 'is-preview' : ''}`} data-design={design} style={vars}>
+      {!preview && <Hearts color={vars['--gold']} />}
+      <BackdropArt design={design} />
 
       <main className={`invite-main ${zone ? 'frame-zone' : ''}`}>
         <header className="inv-header reveal in">
           <p className="inv-eyebrow">{t.guestsEyebrow}</p>
-          <h1 className={`inv-names ${DESIGN_FONT[data.design]}`}>{names}</h1>
+          <h1 className={`inv-names ${DESIGN_FONT[design]}`}>{names}</h1>
           <p className="inv-subtitle">{t.transSubtitle}</p>
           <div className="ornament" aria-hidden="true">
-            <OrnamentSvg design={data.design} />
+            <OrnamentSvg design={design} />
           </div>
         </header>
 
-        <section className="emblem-section reveal">
-          <DesignEmblem design={data.design} initials={initials} />
-        </section>
-
-        {(data.design === 'memories' || data.design === 'album' || data.design === 'cinema') && (
-          <GalleryView design={data.design} gallery={data.gallery} />
+        {!zone && !hasGallery && (
+          <section className="emblem-section reveal">
+            <DesignEmblem design={design} />
+          </section>
         )}
 
+        {hasGallery && <GalleryView design={design} gallery={data.gallery} />}
+
         <Countdown dateISO={data.dateISO} time={data.time} lang={data.lang} />
-
-        <section className="venue-card reveal">
-          <h2 className="venue-title">{data.lang === 'az' ? 'Məkan' : 'Venue'}</h2>
-          <p className="venue-date">{dateStr}</p>
-          <p className="venue-place">{safeVenue || safePlace}</p>
-          <div className="venue-divider" aria-hidden="true" />
-          <p className="venue-row">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">
-              <rect x="3" y="5" width="18" height="16" rx="3" />
-              <path d="M3 10h18M8 3v4M16 3v4" />
-            </svg>
-            <span>{data.lang === 'az' ? `Giriş saat ${data.time || '18:00'}` : `Doors open ${data.time || '18:00'}`}</span>
-          </p>
-          <p className="venue-row">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold-deep)" strokeWidth="1.8" strokeLinecap="round">
-              <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z" />
-              <circle cx="12" cy="10" r="2.6" />
-            </svg>
-            <span>{safePlace || safeVenue}</span>
-          </p>
-          {!hideMap && <MapEmbed lat={data.lat} lng={data.lng} mapsUrl={mapsUrl} lang={data.lang} dark={isDarkMapDesign(data.design)} />}
-          <div className="venue-actions">
-            <a className="btn-map" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s-6.6-5.3-6.6-10.4A6.6 6.6 0 0 1 12 4.4a6.6 6.6 0 0 1 6.6 6.2C18.6 15.7 12 21 12 21z" /><circle cx="12" cy="10.6" r="2.3" /></svg>
-              {t.mapsBtn}
-            </a>
-            <a className="btn-map" href={wazeUrl} target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.7 11.6 20.3 4.2l-7.4 16.6-2.2-6.6-6.6-2.2z" /><path d="M10.7 14.2 20.3 4.2" /></svg>
-              {t.wazeBtn}
-            </a>
-          </div>
-        </section>
-
-        <footer className="inv-footer reveal">
-          <p>{t.footerLine}</p>
-          <p><span className="amp">{names}</span></p>
-          <p className="inv-footer-date">{dateStr}</p>
-        </footer>
+        {details}
       </main>
 
       {!preview && <MusicToggle musicUrl={data.musicUrl} lang={data.lang} musicStart={data.musicStart ?? 0} />}

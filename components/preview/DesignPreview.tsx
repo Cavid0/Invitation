@@ -1,19 +1,17 @@
 'use client';
 
-import type { DesignId, WeddingData } from '@/lib/config';
-import { DESIGN_TOKENS } from '@/lib/designs';
-import { DEMO_DATA_BASE } from './LivePreviewModal';
+import type { DesignId, Lang, WeddingData } from '@/lib/config';
 import InviteView from '@/components/invite/InviteView';
 import PhoneFrame from '@/components/shared/PhoneFrame';
+import { useDemoData } from './demo';
 import './preview.css';
 
-export default function DesignPreview({ design, live }: { design: DesignId; live?: Partial<WeddingData> }) {
-  const data: WeddingData = { ...DEMO_DATA_BASE, ...live, opening: 'envelope', design, lang: 'az' };
-
+export default function DesignPreview({ design, lang, live, still = false }: { design: DesignId; lang: Lang; live?: Partial<WeddingData>; still?: boolean }) {
+  const demo = useDemoData(live);
   return (
     <PhoneFrame>
-      <div className="dp-screen" data-design={design} style={DESIGN_TOKENS[design]}>
-        <InviteView data={data} preview />
+      <div className={`pv-screen ${still ? 'still' : ''}`}>
+        <InviteView data={{ ...demo, opening: 'envelope', design, lang }} preview hideMap={still} />
       </div>
     </PhoneFrame>
   );

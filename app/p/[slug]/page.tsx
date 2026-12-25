@@ -19,7 +19,7 @@ function ogMeta(data: WeddingData | null, slug: string): Metadata {
   if (data.time) parts.push(data.time);
   if (data.venueName) parts.push(data.venueName);
   const desc = parts.join(' • ') || (data.lang === 'en' ? 'Wedding Invitation' : 'Toy dəvətnaməsi');
-  // WhatsApp query-string og:image-i sevmir — sorğu-sız .png marşrutu (/og/[slug]/route.ts)
+
   const img = `/og/${slug}.png`;
   return {
     title,

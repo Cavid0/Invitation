@@ -1,59 +1,29 @@
-.phone {
-  margin: 0;
-  width: 100%;
-  max-width: 250px;
-  border-radius: 34px;
-  padding: 9px;
-  background: linear-gradient(160deg, #3A352F, #191512 55%, #2A241D);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 240, 200, 0.22),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.6),
-    0 20px 34px rgba(0, 0, 0, 0.45),
-    0 4px 10px rgba(0, 0, 0, 0.3);
-  position: relative;
+.phone { container-type: inline-size; width: 100%; }
+.phone-body {
+  padding: 3.2%;
+  border-radius: 14cqw;
+  background: #1B211E;
+  box-shadow: 0 1px 0 #59645E inset, 0 22px 40px -18px #1F2D2773;
 }
-.phone::before,
-.phone::after {
-  content: '';
-  position: absolute;
-  right: -2px;
-  width: 2.5px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #4A443C, #241F19);
-}
-.phone::before { top: 22%; height: 12%; }
-.phone::after { top: 38%; height: 8%; }
-
 .phone-screen {
   position: relative;
-  border-radius: 26px;
-  overflow: hidden;
+  container-type: size;
   aspect-ratio: 9 / 19;
-  background: #FAF7F2;
+  border-radius: 11cqw;
+  overflow: hidden;
+  background: #DDD;
+  isolation: isolate;
 }
-@supports not (aspect-ratio: 9 / 19) {
-  .phone-screen { height: 470px; }
-}
-.phone-notch {
+.phone-screen::after {
+  content: '';
   position: absolute;
-  top: 7px;
+  z-index: 80;
+  top: 1.5%;
   left: 50%;
-  transform: translateX(-50%);
-  width: 34%;
-  height: 13px;
-  border-radius: 999px;
-  background: #17130F;
-  z-index: 5;
-}
-.phone-home {
-  position: absolute;
-  bottom: 5px;
-  left: 50%;
-  transform: translateX(-50%);
   width: 30%;
-  height: 3.5px;
-  border-radius: 999px;
-  background: rgba(120, 110, 95, 0.5);
-  z-index: 5;
+  aspect-ratio: 6 / 1;
+  border-radius: 99px;
+  background: #1B211E;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
-.phone-label { display: none; }

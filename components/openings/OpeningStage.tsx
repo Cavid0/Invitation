@@ -1,71 +1,57 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type { WeddingData } from '@/lib/config';
+import { openingTone } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
-import { designWash } from '@/lib/designs';
-import { initParticles } from './particles';
-import type { ParticleSystem } from './particles';
-import OpeningEnvelope from './OpeningEnvelope';
-import OpeningCurtain from './OpeningCurtain';
-import OpeningGift from './OpeningGift';
-import OpeningDoor from './OpeningDoor';
+import OpeningScene from './OpeningScene';
+import { playOpening } from './timeline';
 import './openings.css';
 
-export default function OpeningStage({ data, onDone }: { data: WeddingData; onDone: () => void }) {
+export default function OpeningStage({ data, onReady, onDone }: { data: WeddingData; onReady?: () => void; onDone: () => void }) {
   const stageRef = useRef<HTMLDivElement>(null);
-  const fxRef = useRef<HTMLCanvasElement>(null);
-  const spark = useRef<ParticleSystem | null>(null);
-  const [leaving, setLeaving] = useState(false);
-  const t = useMemo(() => tr(data.lang), [data.lang]);
+  const running = useRef<Animation[]>([]);
+  const t = tr(data.lang);
 
   useEffect(() => {
-    const canvas = fxRef.current;
-    if (!canvas) return;
-    const engine = initParticles(canvas);
-    spark.current = engine.spark;
-    return () => engine.destroyAll();
+    onReady?.();
+    return () => running.current.forEach((a) => a.cancel());
   }, []);
 
-  useEffect(() => {
-    document.body.classList.add('locked');
-    return () => document.body.classList.remove('locked');
-  }, []);
-
-  const finish = () => {
-    if (leaving) return;
-    setLeaving(true);
-    setTimeout(onDone, 600);
-  };
-
-  const monogram = `${(data.groom.trim()[0] || 'B').toUpperCase()}&${(data.bride.trim()[0] || 'G').toUpperCase()}`;
-
-  const scene = useMemo(() => {
-    switch (data.opening) {
-      case 'envelope':
-        return <OpeningEnvelope monogram={monogram} spark={spark} onDone={finish} />;
-      case 'curtain':
-        return <OpeningCurtain spark={spark} onDone={finish} />;
-      case 'gift':
-        return <OpeningGift spark={spark} onDone={finish} />;
-      case 'door':
-        return <OpeningDoor spark={spark} onDone={finish} />;
-      default:
-        return null;
+  const open = () => {
+    if (!stageRef.current) return;
+    if (running.current.length) {
+      running.current.forEach((a) => a.finish());
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data.opening, monogram]);
+    running.current = playOpening(stageRef.current, data.opening);
+    Promise.all(running.current.map((a) => a.finished)).then(onDone).catch(() => {});
+  };
 
   return (
     <div
       ref={stageRef}
-      className={`stage ${leaving ? 'leaving' : ''}`}
-      style={{ '--stage-wash': designWash(data.design) } as React.CSSProperties}
+      className="stage"
+      data-tone={openingTone(data.design)}
+      role="button"
+      tabIndex={0}
+      aria-label={t.openHintTap}
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          open();
+        }
+      }}
     >
-      {scene}
-      {!leaving && <div className="hint-pill">{t.openHintTap}</div>}
-      <canvas ref={fxRef} className="fx" />
+      <OpeningScene
+        opening={data.opening}
+        tone={openingTone(data.design)}
+        groom={data.groom}
+        bride={data.bride}
+        subtitle={t.transSubtitle}
+      />
+      <div className={`hint hint-${data.opening}`}>{t.openHintTap}</div>
     </div>
   );
 }

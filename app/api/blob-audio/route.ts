@@ -3,7 +3,6 @@ import { get } from '@vercel/blob';
 
 export const runtime = 'nodejs';
 
-/** Private blob-dan audio axını: /api/blob-audio?path=wedding-music/xxx.mp3 */
 export async function GET(req: NextRequest) {
   if (!process.env.BLOB_READ_WRITE_TOKEN) {
     return new NextResponse('blob-konfiq-yoxdur', { status: 501 });

@@ -8,12 +8,15 @@ import LivePreviewModal from '@/components/preview/LivePreviewModal';
 import SiteFooter from '@/components/shared/SiteFooter';
 import { GALLERY_DESIGNS, GALLERY_MAX_SLOTS, GALLERY_MAX_ITEM_KB, GALLERY_MAX_TOTAL_KB } from '@/lib/config';
 import {
-  MUSIC_PRESETS, MUSIC_BY_CODE, musicStorageValue,
+  MUSIC_PRESETS, musicStorageValue,
   OPENING_IDS, DESIGN_IDS,
-  WeddingData, OpeningId, DesignId,
+  WeddingData, OpeningId, Lang,
   slugify, buildShareLink, parseGoogleMapsUrl
 } from '@/lib/config';
+import { DESIGN_NAMES, openingTone } from '@/lib/designs';
 import { tr } from '@/lib/i18n';
+import OpeningScene from '@/components/openings/OpeningScene';
+import '@/components/openings/openings.css';
 
 let pinIcon: import('leaflet').Icon | null = null;
 async function getPinIcon() {
@@ -31,7 +34,7 @@ async function getPinIcon() {
 function BuilderPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [lang, setLang] = useState<'az' | 'en'>('az');
+  const [lang, setLang] = useState<Lang>('az');
   const t = useMemo(() => tr(lang), [lang]);
 
   const [groom, setGroom] = useState('');
@@ -48,8 +51,8 @@ function BuilderPage() {
   const [previewPlaying, setPreviewPlaying] = useState<string | null>(null);
   const [previewDur, setPreviewDur] = useState(0);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
-  const [opening, setOpening] = useState<OpeningId>((searchParams.get('opening') as OpeningId) || 'envelope');
-  const [design, setDesign] = useState<DesignId>((searchParams.get('design') as DesignId) || 'modern');
+  const [opening, setOpening] = useState<OpeningId>(() => OPENING_IDS.find((id) => id === searchParams.get('opening')) ?? 'envelope');
+  const design = DESIGN_IDS.find((id) => id === searchParams.get('design')) ?? 'modern';
   const [gallery, setGallery] = useState<string[]>([]);
   const [galleryErr, setGalleryErr] = useState('');
 
@@ -71,7 +74,7 @@ function BuilderPage() {
       dataUrl = canvas.toDataURL('image/jpeg', q);
     }
     const next = [...gallery];
-    next[slot] = dataUrl;
+    next[Math.min(slot, next.length)] = dataUrl;
     const totalKb = next.reduce((s, x) => s + (x ? x.length * 0.75 / 1024 : 0), 0);
     if (totalKb > GALLERY_MAX_TOTAL_KB) {
       setGalleryErr(t.galleryTooBig);
@@ -81,9 +84,7 @@ function BuilderPage() {
   }
 
   function removeGalleryPhoto(slot: number) {
-    const next = [...gallery];
-    next[slot] = undefined as unknown as string;
-    setGallery(next.filter((x) => x !== undefined));
+    setGallery(gallery.filter((_, i) => i !== slot));
   }
   const [slug, setSlug] = useState('');
   const [slugTouched, setSlugTouched] = useState(false);
@@ -105,20 +106,20 @@ function BuilderPage() {
       const L = await import('leaflet');
       if (cancelled || !mapEl.current || mapRef.current) return;
       map = L.map(mapEl.current, { center: [lat, lng], zoom: 12, zoomControl: false });
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community', maxZoom: 19
-    }).addTo(map);
-    markerRef.current = L.marker([lat, lng], { icon: await getPinIcon(), draggable: true }).addTo(map);
-    markerRef.current.on('dragend', () => {
-      const p = markerRef.current!.getLatLng();
-      setLat(p.lat); setLng(p.lng); setPlaceQuery('');
-      reverseGeo(p.lat, p.lng);
-    });
-    map.on('click', (e: L.LeafletMouseEvent) => {
-      setLat(e.latlng.lat); setLng(e.latlng.lng); setPlaceQuery('');
-      markerRef.current!.setLatLng(e.latlng);
-      reverseGeo(e.latlng.lat, e.latlng.lng);
-    });
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Esri, Maxar, Earthstar Geographics, and the GIS User Community', maxZoom: 19
+      }).addTo(map);
+      markerRef.current = L.marker([lat, lng], { icon: await getPinIcon(), draggable: true }).addTo(map);
+      markerRef.current.on('dragend', () => {
+        const p = markerRef.current!.getLatLng();
+        setLat(p.lat); setLng(p.lng); setPlaceQuery('');
+        reverseGeo(p.lat, p.lng);
+      });
+      map.on('click', (e: L.LeafletMouseEvent) => {
+        setLat(e.latlng.lat); setLng(e.latlng.lng); setPlaceQuery('');
+        markerRef.current!.setLatLng(e.latlng);
+        reverseGeo(e.latlng.lat, e.latlng.lng);
+      });
       mapRef.current = map;
       setTimeout(() => map?.invalidateSize(), 250);
     })();
@@ -127,7 +128,7 @@ function BuilderPage() {
       map?.remove();
       mapRef.current = null;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   function reverseGeo(la: number, ln: number) {
@@ -147,7 +148,7 @@ function BuilderPage() {
     if (!q.trim() || q === lastSearched.current) return;
     lastSearched.current = q;
     const fail = () => {
-      lastSearched.current = ''; // eyni sorğu ilə yenidən «Axtar» işləsin
+      lastSearched.current = '';
       setSearchFail(true);
     };
     const isLink = /^https?:\/\//i.test(q) || /goo\.gl|maps\.app\.goo\.gl|google\.[a-z.]+\/maps|waze\.com/i.test(q);
@@ -188,7 +189,7 @@ function BuilderPage() {
         .catch(() => {});
       return;
     }
-    // 1) Bakı + Abşeron, 2) bütün Azərbaycan, 3) tapılmazsa pin toxunulmaz qalır
+
     const bakuBox = '&viewbox=49.55,40.62,50.32,40.20&bounded=1';
     const azOnly = '&countrycodes=az';
     const apply = (arr: Array<{ lat: string; lon: string; display_name: string }>) => {
@@ -222,70 +223,48 @@ function BuilderPage() {
   );
   const finalSlug = slugTouched ? slugify(slug) : autoSlug;
 
-const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
-  envelope: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="6" width="18" height="13" rx="1.5" />
-      <path d="M3.5 7 12 13.5 20.5 7" />
-      <circle cx="12" cy="15.2" r="1.9" fill="currentColor" stroke="none" opacity="0.85" />
-    </svg>
-  ),
-  curtain: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3 5h18" />
-      <path d="M5 5c0 6-1 10-2 14h6c-1-4-2-8-2-14" />
-      <path d="M19 5c0 6 1 10 2 14h-6c1-4 2-8 2-14" />
-      <path d="M12 5v14" strokeDasharray="2 2.4" />
-    </svg>
-  ),
-  gift: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="4" y="10" width="16" height="10" rx="1.2" />
-      <rect x="3" y="6.5" width="18" height="3.5" rx="1" />
-      <path d="M12 6.5V20" />
-      <path d="M12 6.5C9 6.5 7 5 8.5 3.5S12 5 12 6.5Zm0 0c3 0 5-1.5 3.5-3S12 5 12 6.5Z" />
-    </svg>
-  ),
-  door: (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 21V6.5L12 3l8 3.5V21" />
-      <path d="M4 21h16" />
-      <path d="M8 8.5v9" strokeDasharray="1.6 2.2" />
-      <circle cx="14.6" cy="12.6" r="0.9" fill="currentColor" stroke="none" />
-    </svg>
-  )
-};
-
   function fmtMs(sec: number): string {
     const s = Math.max(0, Math.floor(sec));
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   }
 
-  function playPreview(src: string) {
-    if (previewAudioRef.current) {
-      previewAudioRef.current.pause();
-      previewAudioRef.current = null;
-    }
-    if (previewPlaying === src) { setPreviewPlaying(null); return; }
-    const a = new Audio(src);
-    a.volume = 0.7;
-    a.onloadedmetadata = () => { setPreviewDur(Number.isFinite(a.duration) ? a.duration : 0); };
-    if (musicStart > 0) a.currentTime = musicStart;
-    a.play().catch(() => {});
-    a.onended = () => setPreviewPlaying(null);
-    previewAudioRef.current = a;
+  function stopPreview() {
+    previewAudioRef.current?.pause();
+    previewAudioRef.current = null;
+    setPreviewPlaying(null);
+  }
+
+  function chooseSong(src: string) {
+    const wasPlaying = previewPlaying === src;
+    stopPreview();
+    if (musicUrl !== src) setMusicStart(0);
+    setMusicUrl(src);
+    if (wasPlaying) return;
+    const audio = new Audio(src);
+    audio.volume = 0.7;
+    audio.onloadedmetadata = () => setPreviewDur(Number.isFinite(audio.duration) ? audio.duration : 0);
+    audio.onended = () => setPreviewPlaying(null);
+    if (musicUrl === src && musicStart > 0) audio.currentTime = musicStart;
+    audio.play().catch(() => setPreviewPlaying(null));
+    previewAudioRef.current = audio;
     setPreviewPlaying(src);
   }
 
-  function usePresetCode(code: string) {
-    const m = MUSIC_BY_CODE[code];
-    if (!m) return;
-    setMusicUrl(m.src);
-    const probe = new Audio();
-    probe.preload = 'metadata';
-    probe.src = m.src;
-    probe.onloadedmetadata = () => { setPreviewDur(Number.isFinite(probe.duration) ? probe.duration : 0); };
-  }
+  useEffect(() => () => previewAudioRef.current?.pause(), []);
+
+  const live: Partial<WeddingData> = {
+    groom: groom.trim(),
+    bride: bride.trim(),
+    dateISO,
+    time,
+    venueName: venueName.trim(),
+    lat,
+    lng,
+    placeQuery: placeQuery.trim(),
+    gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
+  };
+
+  const maxStart = previewDur > 0 ? Math.max(10, Math.floor(previewDur) - 10) : 300;
 
   const data: WeddingData = {
     groom: groom.trim(), bride: bride.trim(),
@@ -298,12 +277,18 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     ...(GALLERY_DESIGNS.includes(design) && gallery.length ? { gallery } : {})
   };
 
+  function fail(message: string, field: string) {
+    setError(message);
+    document.getElementById(field)?.focus();
+  }
+
   async function create() {
-    if (!groom.trim() || !bride.trim()) return setError(t.errNames);
-    if (!dateISO) return setError(t.errDate);
-    if (!venueName.trim()) return setError(t.errVenue);
-    if (!finalSlug) return setError(t.errSlug);
+    if (!groom.trim() || !bride.trim()) return fail(t.errNames, groom.trim() ? 'bride' : 'groom');
+    if (!dateISO) return fail(t.errDate, 'date');
+    if (!venueName.trim()) return fail(t.errVenue, 'venue');
+    if (!finalSlug) return fail(t.errSlug, 'slug');
     if (creating) return;
+    stopPreview();
     setError('');
     setCreating(true);
     let link = '';
@@ -316,7 +301,7 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
       const j = await res.json();
       if (j?.ok && j.slug) link = `${window.location.origin}/p/${j.slug}`;
     } catch {
-      // fall through to hash link
+      link = '';
     }
     if (!link) link = buildShareLink(window.location.origin, finalSlug, data);
     setCreated(link);
@@ -339,84 +324,59 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
     : `We invite you to the most special day of our lives! 💛 ${created}`;
 
   return (
-    <div className="builder">
-      <div className="builder-inner">
-        <div className="builder-top">
-          <button className="back-link" onClick={() => router.push('/')}>← {t.galleryTitle}</button>
-          <button className="lang-btn" onClick={() => setLang(lang === 'az' ? 'en' : 'az')}>{t.langBtn}</button>
-        </div>
+    <div className="site">
+      <header className="top wrap">
+        <button className="text-btn" type="button" onClick={() => router.push('/')}>← {t.back}</button>
+        <button className="text-btn" type="button" onClick={() => setLang(lang === 'az' ? 'en' : 'az')}>{t.langBtn}</button>
+      </header>
 
-        <div className="builder-hero">
-          <div className="builder-seal">
-            <svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg"><path d="M20 33 C11 26 4.5 21 4.5 13.5 4.5 8.6 8.2 6 11.9 6 c3.4 0 6.2 1.9 8.1 4.6 C21.9 7.9 24.7 6 28.1 6 31.8 6 35.5 8.6 35.5 13.5 35.5 21 29 26 20 33 Z" fill="#C9A24B" /></svg>
+      <main className="wrap build">
+        <aside className="side" aria-label={t.preview}>
+          <DesignPreview design={design} lang={lang} live={live} />
+          <div className="item-row">
+            <strong>{DESIGN_NAMES[design]}</strong>
+            <button className="btn small" type="button" onClick={() => router.push('/#designs')}>{t.change}</button>
           </div>
-          <h1>{t.createTitle}</h1>
-        </div>
-
-        <aside className="builder-preview-col" aria-label="preview">
-          <div className="locked-info-inline">
-            <span className="locked-name">{t[`design_${design}` as keyof typeof t] as string}</span>
-            <span className="locked-lock">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" strokeWidth="2"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
-              {t.designLocked}
-            </span>
-          </div>
-          <DesignPreview
-            design={design}
-            live={{
-              groom: groom.trim(), bride: bride.trim(),
-              dateISO, time,
-              venueName: venueName.trim(),
-              lat, lng, placeQuery: placeQuery.trim(),
-              musicUrl: musicUrl.trim(),
-              musicStart: musicStart > 0 ? musicStart : undefined,
-              gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
-            }}
-          />
         </aside>
-        <div className="builder-form">
 
-        <section className="bcard">
-          <h2 className="bcard-title"><span className="n">1</span> {t.stepInfo}</h2>
-          <div className="grid2">
-            <div className="field">
-              <label htmlFor="groom">{t.groom}</label>
-              <input id="groom" type="text" value={groom} onChange={(e) => setGroom(e.target.value)} placeholder={t.groomPh} />
-            </div>
-            <div className="field">
-              <label htmlFor="bride">{t.bride}</label>
-              <input id="bride" type="text" value={bride} onChange={(e) => setBride(e.target.value)} placeholder={t.bridePh} />
-            </div>
-          </div>
-          <div className="grid2 grid2-dt">
-            <div className="field">
-              <label htmlFor="d">{t.date}</label>
-              <input id="d" type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} min="2024-01-01" />
-            </div>
-            <div className="field">
-              <label htmlFor="tm">{t.time}</label>
-              <input id="tm" type="time" value={time} onChange={(e) => setTime(e.target.value)} />
-            </div>
-          </div>
-          <div className="field">
-            <label htmlFor="vn">{t.venue}</label>
-            <input id="vn" type="text" value={venueName} onChange={(e) => setVenueName(e.target.value)} placeholder={t.venuePh} />
-          </div>
+        <form className="form" noValidate onSubmit={(e) => { e.preventDefault(); create(); }}>
+          <h1>{t.createTitle}</h1>
 
-          <div className="field">
-            <label>{t.location}</label>
-            <div className="map-box">
-              <div ref={mapEl} style={{ height: '100%', width: '100%' }} />
+          <section>
+            <h2>{t.couple}</h2>
+            <div className="two">
+              <label>{t.groom}
+                <input id="groom" type="text" autoComplete="off" value={groom} onChange={(e) => setGroom(e.target.value)} />
+              </label>
+              <label>{t.bride}
+                <input id="bride" type="text" autoComplete="off" value={bride} onChange={(e) => setBride(e.target.value)} />
+              </label>
             </div>
-            <div className="map-search-row">
+          </section>
+
+          <section>
+            <h2>{t.dateVenue}</h2>
+            <div className="two">
+              <label>{t.date}
+                <input id="date" type="date" value={dateISO} onChange={(e) => setDateISO(e.target.value)} />
+              </label>
+              <label>{t.time}
+                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+              </label>
+            </div>
+            <label>{t.venue}
+              <input id="venue" type="text" value={venueName} onChange={(e) => setVenueName(e.target.value)} placeholder={t.venuePh} />
+            </label>
+            <label htmlFor="address">{t.address}</label>
+            <div className="join">
               <input
+                id="address"
                 type="text"
                 placeholder={t.searchPh}
                 value={placeQuery}
                 onChange={(e) => { setPlaceQuery(e.target.value); setSearchFail(false); }}
                 onPaste={(e) => {
                   const text = e.clipboardData.getData('text').trim();
-                  if (!text) return;
                   const auto = /^https?:\/\//i.test(text)
                     || /goo\.gl|maps\.app|google\.[a-z.]+\/maps|waze\.com/i.test(text)
                     || /-?\d{1,3}\.\d+,\s*-?\d{1,3}\.\d+/.test(text);
@@ -424,182 +384,132 @@ const OPENING_ICONS: Record<OpeningId, JSX.Element> = {
                 }}
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); searchAddress(placeQuery); } }}
               />
-              <button type="button" className="btn-mini map-search-btn" onClick={() => searchAddress(placeQuery)}>{t.searchBtn}</button>
+              <button type="button" className="btn quiet" onClick={() => searchAddress(placeQuery)}>{t.searchBtn}</button>
             </div>
-            {searchFail && <p className="hint search-fail">{t.searchNotFound}</p>}
-            <p className="hint">{t.mapHint}</p>
-          </div>
+            {searchFail && <p className="err" role="alert">{t.searchNotFound}</p>}
+            <div className="map-box"><div ref={mapEl} /></div>
+            <p className="note">{t.addressHint}</p>
+          </section>
 
-          <div className="field">
-            <label htmlFor="mu">{t.music}</label>
-            <div className="music-presets">
+          <section>
+            <h2>{t.music}</h2>
+            <div className="songs">
               {MUSIC_PRESETS.map((m) => (
-                <button
-                  key={m.code}
-                  type="button"
-                  className={`music-chip${musicUrl === m.src ? ' active' : ''}${previewPlaying === m.src ? ' playing' : ''}`}
-                  onClick={() => { usePresetCode(m.code); playPreview(m.src); }}
-                >
-                  <span className="mc-play">{previewPlaying === m.src ? '❚❚' : '▶'}</span>
-                  <span className="mc-name">{m.title}</span>
-                  <span className="mc-artist">{m.artist}</span>
+                <button key={m.code} type="button" className={musicUrl === m.src ? 'on' : ''} aria-pressed={musicUrl === m.src} onClick={() => chooseSong(m.src)}>
+                  <i aria-hidden="true" />
+                  <span>{m.title}<small>{m.artist}</small></span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d={previewPlaying === m.src ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.5v11l9-5.5z'} fill="currentColor" />
+                  </svg>
                 </button>
               ))}
             </div>
-            <p className="hint">{t.musicHint}</p>
             {musicUrl && (
-              <div className="music-start-row">
-                <div className="ms-head">
-                  <span>{t.musicStartLabel}</span>
-                  <b>{fmtMs(musicStart)}</b>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={previewDur > 0 ? Math.max(10, Math.floor(previewDur) - 10) : 300}
-                  step={5}
-                  value={Math.min(musicStart, previewDur > 0 ? Math.floor(previewDur) - 10 : 300)}
-                  onChange={(e) => setMusicStart(Number(e.target.value))}
-                />
-                <p className="hint">{t.musicStartHint}</p>
-              </div>
+              <label className="start">
+                <span>{t.musicStartLabel} <b>{fmtMs(musicStart)}</b></span>
+                <input type="range" min={0} max={maxStart} step={5} value={Math.min(musicStart, maxStart)} onChange={(e) => setMusicStart(Number(e.target.value))} />
+                <small>{t.musicStartHint}</small>
+              </label>
             )}
-          </div>
-        </section>
+          </section>
 
-        <section className="bcard">
-          <h2 className="bcard-title"><span className="n">2</span> {t.openingTitleLabel}</h2>
-          <div className="opening-grid">
-            {OPENING_IDS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                className={`opening-card ${opening === id ? 'on' : ''}`}
-                onClick={() => setOpening(id)}
-              >
-                <span className="opening-ico" aria-hidden="true">{OPENING_ICONS[id]}</span>
-                <span className="opening-card-name">{t[`opening_${id}` as keyof typeof t] as string}</span>
-                <span className="opening-card-desc">{t[`openingDesc_${id}` as keyof typeof t] as string}</span>
-              </button>
-            ))}
-          </div>
-          <button className="tcard-btn ghost opening-test" type="button" onClick={() => setTestOpen(true)}>
-            {t.catalogLive}
-          </button>
-        </section>
-
-        {GALLERY_DESIGNS.includes(design) && (
-          <section className="bcard">
-            <h2 className="bcard-title"><span className="n">3</span> {t.galleryUpload}</h2>
-            <p className="gallery-hint">{t.galleryHint}</p>
-            <div className="gallery-slots">
-              {Array.from({ length: GALLERY_MAX_SLOTS }).map((_, i) => (
-                <label key={i} className={`gallery-slot ${gallery[i] ? 'filled' : ''}`} style={gallery[i] ? { backgroundImage: `url(${gallery[i]})` } : undefined}>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const f = e.target.files?.[0];
-                      if (f) addGalleryPhoto(i, f);
-                      e.target.value = '';
-                    }}
-                  />
-                  {!gallery[i] && <span>+</span>}
-                  {gallery[i] && (
-                    <button
-                      type="button"
-                      className="gallery-slot-x"
-                      aria-label="remove"
-                      onClick={(ev) => { ev.preventDefault(); removeGalleryPhoto(i); }}
-                    >
-                      ×
-                    </button>
-                  )}
-                </label>
+          <section>
+            <h2>{t.openingTitleLabel}</h2>
+            <p className="note">{t.openingHint}</p>
+            <div className="opens">
+              {OPENING_IDS.map((id) => (
+                <button key={id} type="button" className={opening === id ? 'on' : ''} aria-pressed={opening === id} onClick={() => setOpening(id)}>
+                  <span className="mini" aria-hidden="true">
+                    <span className="stage" data-tone={openingTone(design)}>
+                      <OpeningScene opening={id} tone={openingTone(design)} groom={groom} bride={bride} subtitle="" />
+                    </span>
+                  </span>
+                  {t[`opening_${id}`]}
+                </button>
               ))}
             </div>
-            {galleryErr && <p className="gallery-err">{galleryErr}</p>}
+            <button className="btn quiet" type="button" onClick={() => setTestOpen(true)}>{t.tryOpening}</button>
           </section>
-        )}
 
-        <section className="bcard">
-          <h2 className="bcard-title"><span className="n">4</span> {t.stepLink}</h2>
-          <div className="field">
-            <label htmlFor="sl">your-site.com/p/...</label>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <span style={{ color: 'var(--ink-soft)', fontSize: '0.95rem' }}>/p/</span>
-              <input
-                id="sl" type="text" value={slugTouched ? slug : autoSlug}
-                onChange={(e) => { setSlugTouched(true); setSlug(e.target.value); }}
-                placeholder="bey-gelin"
-              />
-            </div>
-            <p className="hint">{t.linkHint}</p>
-          </div>
-          {!created && (
-            <button className="btn-gold" type="button" onClick={create} disabled={creating}>{creating ? '…' : t.create}</button>
+          {GALLERY_DESIGNS.includes(design) && (
+            <section>
+              <h2>{t.galleryUpload}</h2>
+              <p className="note">{t.galleryHint}</p>
+              <div className="slots">
+                {Array.from({ length: GALLERY_MAX_SLOTS }, (_, i) => (
+                  <label key={i} className="slot" style={gallery[i] ? { backgroundImage: `url(${gallery[i]})` } : undefined}>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      aria-label={`${t.galleryUpload} ${i + 1}`}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) addGalleryPhoto(i, file);
+                        e.target.value = '';
+                      }}
+                    />
+                    {gallery[i]
+                      ? <button type="button" aria-label={t.remove} onClick={(e) => { e.preventDefault(); removeGalleryPhoto(i); }}>×</button>
+                      : <span aria-hidden="true">+</span>}
+                  </label>
+                ))}
+              </div>
+              {galleryErr && <p className="err" role="alert">{galleryErr}</p>}
+            </section>
           )}
-          {error && <p className="err">{error}</p>}
-        </section>
 
-        {created && (
-          <section className="bcard" id="result-card">
-            <h2 className="bcard-title">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="#C9A24B"><path d="M12 21C6 16 2 12.5 2 8.6 2 5.8 4.2 4 6.6 4c2 0 3.6 1.1 4.4 2.7h2C13.8 5.1 15.4 4 17.4 4 19.8 4 22 5.8 22 8.6c0 3.9-4 7.4-10 12.4z" /></svg>
-              {t.yourLink}
-            </h2>
-            <div className="link-result">
-              <input id="linkOut" readOnly value={created} onClick={(e) => (e.target as HTMLInputElement).select()} />
+          <section>
+            <h2>{t.stepLink}</h2>
+            <label htmlFor="slug">{t.linkHint}</label>
+            <div className="slug">
+              <span>/p/</span>
+              <input id="slug" type="text" autoCapitalize="none" value={slugTouched ? slug : autoSlug} onChange={(e) => { setSlugTouched(true); setSlug(e.target.value); }} />
             </div>
-            <div className="btn-row">
-              <button className="btn-soft" type="button" onClick={copyLink}>{copied ? t.copied : t.copy}</button>
-              <a
-                className="btn-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
-                href={`https://wa.me/?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </div>
-            <div className="btn-row">
-              <a className="btn-soft" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }} href={created} target="_blank" rel="noopener noreferrer">{t.preview}</a>
-              <button className="btn-soft" type="button" onClick={() => { setCreated(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.again}</button>
-            </div>
+            {!created && <button className="btn wide" type="submit" disabled={creating}>{creating ? '…' : t.create}</button>}
+            {error && <p className="err" role="alert">{error}</p>}
           </section>
-        )}
+
+          {created && (
+            <section id="result-card">
+              <h2>{t.yourLink}</h2>
+              <input id="linkOut" aria-label={t.yourLink} readOnly value={created} onClick={(e) => e.currentTarget.select()} />
+              <div className="two result">
+                <button className="btn" type="button" onClick={copyLink}>{copied ? t.copied : t.copy}</button>
+                <a className="btn quiet" href={`https://wa.me/?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                <a className="btn quiet" href={created} target="_blank" rel="noopener noreferrer">{t.preview}</a>
+                <button className="btn quiet" type="button" onClick={() => { setCreated(''); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>{t.again}</button>
+              </div>
+            </section>
+          )}
+        </form>
+      </main>
+
+      <SiteFooter lang={lang} />
+
+      <div className="bar">
+        <button className="btn quiet" type="button" onClick={() => setTestOpen(true)}>{t.preview}</button>
+        <button className="btn" type="button" onClick={create} disabled={creating}>{creating ? '…' : t.createShort}</button>
+        {error && <p className="err" aria-hidden="true">{error}</p>}
       </div>
 
-        {testOpen && (
-          <LivePreviewModal
-            design={design}
-            opening={opening}
-            withOpening
-            lang={lang}
-            lat={lat}
-            lng={lng}
-            live={{
-              groom: groom.trim(), bride: bride.trim(),
-              dateISO, time,
-              venueName: venueName.trim() || undefined,
-              musicUrl: musicUrl.trim(),
-              musicStart: musicStart > 0 ? musicStart : undefined,
-              gallery: GALLERY_DESIGNS.includes(design) ? gallery : undefined
-            }}
-            onClose={() => setTestOpen(false)}
-            onSelect={() => setTestOpen(false)}
-          />
-        )}
-        <SiteFooter lang={lang} />
-        <button className="builder-eye" type="button" aria-label={t.previewShow} onClick={() => setTestOpen(true)}>
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
-        </button>
-      </div>
+      {testOpen && (
+        <LivePreviewModal
+          design={design}
+          opening={opening}
+          lang={lang}
+          live={live}
+          onOpening={setOpening}
+          onClose={() => setTestOpen(false)}
+          onSelect={() => setTestOpen(false)}
+        />
+      )}
     </div>
   );
 }
 
 export default function CreatePage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', background: '#0D0A0B' }} />}>
+    <Suspense>
       <BuilderPage />
     </Suspense>
   );

@@ -84,7 +84,6 @@ export default function GalleryView({ design, gallery }: { design: DesignId; gal
     );
   }
 
-  // memories — mozaika 2-1-2
   return (
     <section className="gal-memories reveal">
       <div className="gal-row">

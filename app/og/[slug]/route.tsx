@@ -16,7 +16,6 @@ function isLightColor(hex: string): boolean {
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 > 0.55;
 }
 
-// Vercel lambda-da public/ fayl sistemi ilə oxunmur — öz origin-dən fetch
 async function fetchAsset(path: string): Promise<ArrayBuffer | null> {
   try {
     const h = headers();
@@ -72,25 +71,25 @@ export async function GET(_req: Request, { params }: { params: { slug: string } 
           justifyContent: 'center',
           position: 'relative',
           backgroundImage: plate ? `url(${plate})` : undefined,
-          backgroundColor: '#F5F1E8',
+          backgroundColor: tk['--paper'],
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       >
-        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: veil, display: 'flex' }} />
+        <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: plate ? veil : 'transparent', display: 'flex' }} />
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 1 }}>
-          <div style={{ fontFamily: 'Serif', fontSize: 30, letterSpacing: 10, color: gold, textShadow: shadow }}>
+          <div style={{ fontFamily: 'Serif', fontSize: 30, letterSpacing: 10, color: gold, textShadow: plate ? shadow : 'none' }}>
             {eyebrow}
           </div>
-          <div style={{ fontFamily: 'Script', fontSize: 128, color: ink, textShadow: shadow, marginTop: 8 }}>
+          <div style={{ fontFamily: 'Script', fontSize: 128, color: ink, textShadow: plate ? shadow : 'none', marginTop: 8 }}>
             {names}
           </div>
           <div style={{ height: 2, width: 180, backgroundColor: gold, marginTop: 20, marginBottom: 24, display: 'flex' }} />
           {dateTime ? (
-            <div style={{ fontFamily: 'Serif', fontSize: 44, color: ink, textShadow: shadow }}>{dateTime}</div>
+            <div style={{ fontFamily: 'Serif', fontSize: 44, color: ink, textShadow: plate ? shadow : 'none' }}>{dateTime}</div>
           ) : null}
           {venue ? (
-            <div style={{ fontFamily: 'Serif', fontSize: 40, color: ink, textShadow: shadow, marginTop: 12 }}>{venue}</div>
+            <div style={{ fontFamily: 'Serif', fontSize: 40, color: ink, textShadow: plate ? shadow : 'none', marginTop: 12 }}>{venue}</div>
           ) : null}
         </div>
       </div>

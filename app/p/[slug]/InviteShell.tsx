@@ -7,8 +7,7 @@ import { decodeData, WeddingData } from '@/lib/config';
 const Loader = () => <div className="invite-loader" />;
 
 const OpeningStage = dynamicImport(() => import('@/components/openings/OpeningStage'), {
-  ssr: false,
-  loading: Loader
+  ssr: false
 });
 
 const InviteView = dynamicImport(() => import('@/components/invite/InviteView'), {
@@ -50,11 +49,18 @@ export default function InviteShell({ initial }: { initial: WeddingData | null }
 }
 
 function InvitationExperience({ data }: { data: WeddingData }) {
-  const [stageDone, setStageDone] = useState(false);
+  const [stageReady, setStageReady] = useState(false);
+  const [opened, setOpened] = useState(false);
 
-  return stageDone ? (
-    <InviteView data={data} enter />
-  ) : (
-    <OpeningStage data={data} onDone={() => setStageDone(true)} />
+  useEffect(() => {
+    document.body.classList.toggle('locked', !opened);
+    return () => document.body.classList.remove('locked');
+  }, [opened]);
+
+  return (
+    <>
+      {stageReady ? <InviteView data={data} /> : <Loader />}
+      {!opened && <OpeningStage data={data} onReady={() => setStageReady(true)} onDone={() => setOpened(true)} />}
+    </>
   );
 }
