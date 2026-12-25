@@ -1,49 +1,32 @@
-# Dəvətnamə
+# Dəvətnamə: Digital Wedding Invitation Maker
 
-Rəqəmsal toy dəvətnaməsi hazırlamaq üçün sayt. Cütlük dizaynı seçir, məlumatları yazır və qonaqlara göndərmək üçün qısa link alır:
+A free, open web app for creating an online wedding invitation and sharing it as a single link. Pick a design, add the names, date and venue, choose a song, and send the link to your guests.
 
-```
-https://wedus.vercel.app/p/elnur-nuray
-```
+**Live site:** [wedus.vercel.app](https://wedus.vercel.app)
 
-Qonaq linkə girəndə əvvəlcə seçilmiş açılış (zərf, pərdə, hədiyyə və ya qapı), sonra dəvətnamə görünür: adlar, geri sayım, məkan, xəritə və musiqi.
+## Why this exists
 
-## İmkanlar
+Paper invitations take time to print and deliver, and they cannot show a map, play music or count down to the day. This project lets any couple make an animated invitation in a few minutes, without an account or design skills. Guests only need to open a link on their phone.
 
-- 34 dizayn. Üçündə (Memories, Album, Cinema) cütlük öz şəkillərini yükləyə bilir.
-- 4 açılış animasiyası. Animasiya gedərkən ikinci toxunuş onu ötürür.
-- Telefon çərçivəsində canlı önizləmə.
-- Ünvan axtarışı, xəritədə pin və Google Maps linkini tanıma.
-- Fon musiqisi və başlanğıc saniyəsinin seçimi.
-- Azərbaycan və ingilis dilləri.
+It is also a starting point for developers who want to build their own invitation website for weddings, engagements, birthdays or other events.
 
-## Texnologiyalar
+## Features
 
-Next.js 14 (App Router), React 18, TypeScript, CSS, Leaflet, Upstash Redis (Vercel KV). Xəritə plitələri Esri, ünvan axtarışı Nominatim üzərindən işləyir.
+- 34 invitation designs: simple, floral, dark and photo styles
+- 4 opening animations: envelope, curtain, gift box and door
+- Live preview inside a phone frame while you type
+- Countdown to the wedding day
+- Venue map with Google Maps and Waze buttons
+- Background music with a selectable start point
+- Photo upload in the Memories, Album and Cinema designs
+- Preview image when the link is shared on WhatsApp and social media
+- Azerbaijani and English interface
 
-## Qovluqlar
+## Built with
 
-```
-app/
-  page.tsx                kataloq
-  create/page.tsx         dəvətnamə qurucusu
-  p/[slug]/               qonaq səhifəsi
-  og/[slug]/route.tsx     paylaşım şəkli
-  api/                    saxlama, xəritə linki, köhnə səs faylları
-components/
-  invite/                 dəvətnamə görünüşü
-  openings/               açılış səhnələri və animasiya
-  preview/                önizləmə
-  designs/                fon və emblemlər
-  shared/                 telefon çərçivəsi, alt hissə
-lib/
-  config.ts               tiplər, dizayn siyahısı, link formatı
-  designs.ts              adlar, rənglər, fonlar, filtrlər
-  heroArt.ts              tam ekran dizaynların çizimləri
-  i18n.ts                 mətnlər
-```
+Next.js 14 (App Router), React 18, TypeScript, plain CSS, Leaflet and Upstash Redis. Map tiles come from Esri and address search uses Nominatim (OpenStreetMap).
 
-## Quraşdırma
+## Run it locally
 
 ```bash
 git clone https://github.com/Cavid0/Invitation.git
@@ -52,29 +35,57 @@ npm install
 npm run dev
 ```
 
-Sayt `http://localhost:3000` işə düşür.
+Open `http://localhost:3000`.
 
-**KV olmadan da işləyir**: linklər hash formatında verilir.
-Real qısa linklər üçün `.env.local` əlavə edin:
+The app works without a database: the invitation is then stored inside the link itself. For short links such as `/p/elnur-nuray`, create an Upstash Redis database and add its keys to `.env.local`:
 
 ```
 KV_REST_API_URL=https://...upstash.io
-KV_REST_API_TOKEN=AXX...
+KV_REST_API_TOKEN=...
 ```
 
-(bu dəyərləri Vercel → Storage → Upstash → Quickstart bölməsindən götürün)
+## Deploy to Vercel
 
-## Deploy (Vercel)
+1. Import the repository into Vercel.
+2. Under Storage, create an Upstash for Redis database and connect it to the project.
+3. Deploy. Vercel adds the environment variables for you.
 
-1. Repoyu Vercel-ə import edin
-2. **Storage → Create Database → Upstash → Upstash for Redis**
-   - Ad: `wedus-kv` · Region: `Frankfurt (eu-central-1)` · Plan: Free
-3. **Connect to Project** → Production + Preview
-4. Deploy: env dəyişənləri avtomatik əlavə olunur
+## Project structure
 
-## Link formatları
+```
+app/
+  page.tsx                design catalog
+  create/page.tsx         invitation builder
+  p/[slug]/               page the guest sees
+  og/[slug]/route.tsx     share image
+  api/                    saving, map links, older audio files
+components/
+  invite/                 invitation view
+  openings/               opening scenes and animation
+  preview/                live preview
+  designs/                backgrounds and emblems
+  shared/                 phone frame, footer
+lib/
+  config.ts               types, design list, link format
+  designs.ts              names, colors, backgrounds, filters
+  heroArt.ts              artwork for the full-screen designs
+  i18n.ts                 interface text
+```
 
-- `/p/elnur-nuray`: məlumat KV-də `inv:{slug}` açarı ilə 1 il saxlanır.
-- `/p/slug#c=...`: KV cavab verməyəndə məlumat linkin özündə daşınır.
+Invitations saved in the database are kept for one year. Design codes in `lib/config.ts` are part of existing links, so add new ones instead of renaming them.
 
-Köhnə linklər işləməyə davam edir, ona görə `lib/config.ts` içindəki dizayn kodlarını dəyişməyin.
+## Using the code
+
+You are welcome to use, change and build on this code for your own project. A link back is appreciated.
+
+This applies to the code only. Songs, photos and fonts belong to their owners, so replace them or check their licenses before you publish your own version.
+
+## Links
+
+- Website: [wedus.vercel.app](https://wedus.vercel.app)
+- GitHub: [github.com/Cavid0](https://github.com/Cavid0)
+- LinkedIn: [Cavid Shukurov](https://www.linkedin.com/in/cavid-shukurov-2129152b2)
+
+## Keywords
+
+digital wedding invitation, online wedding invitation, wedding invitation maker, wedding invitation website, animated wedding invitation, e-invite, save the date, wedding countdown, invitation template, Next.js wedding template, React wedding invitation, toy dəvətnaməsi, onlayn dəvətnamə, elektron dəvətnamə, rəqəmsal toy dəvətnaməsi, dəvətnamə hazırlamaq, düğün davetiyesi, online davetiye
