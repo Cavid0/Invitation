@@ -144,10 +144,10 @@ a { color: inherit; }
 }
 .btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
 .btn:disabled { opacity: .6; cursor: default; }
-.item { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 560px; }
-.shot { position: relative; transition: transform .25s; }
+.item { min-width: 0; }
+.shot { position: relative; cursor: pointer; transition: transform .25s; }
 .shot:hover { transform: translateY(-5px); }
-.shot-hit { position: absolute; inset: 0; border: 0; background: none; border-radius: 14%/7%; }
+.shot-hit { position: absolute; pointer-events: none; inset: 0; border: 0; background: none; border-radius: 14%/7%; }
 .item-row h3 { min-width: 0; font-size: 16px; font-weight: 600; }
 .note { margin-bottom: 16px; color: var(--site-soft); }
 .err { margin-top: 12px; color: #8A1F2B; font-weight: 600; }

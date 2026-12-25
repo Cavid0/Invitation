@@ -71,9 +71,9 @@ export default function CatalogPage() {
           <div className="grid">
             {DESIGN_FILTERS[filter].map((id) => (
               <article className="item" key={id}>
-                <div className="shot">
+                <div className="shot" onClick={() => setPreview(id)}>
                   <DesignPreview design={id} lang={lang} still />
-                  <button className="shot-hit" type="button" aria-label={`${DESIGN_NAMES[id]}: ${t.catalogLive}`} onClick={() => setPreview(id)} />
+                  <button className="shot-hit" type="button" aria-label={`${DESIGN_NAMES[id]}: ${t.catalogLive}`} />
                 </div>
                 <div className="item-row">
                   <h3>{DESIGN_NAMES[id]}</h3>

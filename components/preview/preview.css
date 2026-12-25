@@ -8,7 +8,10 @@
   scrollbar-width: none;
 }
 .pv-screen::-webkit-scrollbar { display: none; }
-.pv-screen.still { overflow: hidden; pointer-events: none; }
+.pv-screen.still,
+.pv-screen.still .invite .frame-zone { overscroll-behavior: auto; }
+.pv-screen.still { content-visibility: auto; }
+.pv-screen.still a { pointer-events: none; }
 .pv-screen .invite.is-preview { position: relative; min-height: 100%; }
 .pv-screen .invite.is-preview .invite-main:not(.frame-zone) { padding: 12.93cqw 6.03cqw 25.86cqw; gap: 9.48cqw; }
 .pv-screen .invite.is-preview .inv-names { font-size: 12.07cqw; }
